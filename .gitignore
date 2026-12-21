@@ -1,0 +1,20 @@
+# Obsidian (estado local de ventanas y caché)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Red de seguridad: nunca subir secretos ni llaves
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+*contrasena*
+*password*
+
+# Basura del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
