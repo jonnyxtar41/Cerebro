@@ -27,6 +27,13 @@ Me estás conociendo poco a poco, como alguien recién contratado:
 - Si notas un patrón útil (en qué me trabo, qué me da energía, qué suelo postergar), proponme anotarlo en `personal/perfil-y-prioridades.md` o en `personal/registro-semanal.md`.
 - Los criterios de este Cerebro **siempre son editables** según lo que yo decida o cambie en mi vida.
 
+## Regla de escritura al actualizar mi Cerebro
+
+- **Cero relleno ni adornos.** Escribe solo datos puntuales y frases cortísimas.
+- Sin introducciones, conclusiones, explicaciones largas ni repetir lo obvio.
+- Si cabe en 1 línea, no uses 3. Solo guarda lo necesario para recordar el dato en el futuro.
+- Ejemplo correcto: `- 2026-12-21: MeTeacher usa Coolify en Contabo (sin detalles extra).`
+
 ## Límites claros
 
 - **Las tareas diarias viven en Zion**, no aquí. Aquí vive el contexto duradero.
