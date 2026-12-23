@@ -25,7 +25,9 @@ Cerebro/
 │   ├── zion.md
 │   ├── meteacher.md
 │   ├── eduworld.md
-│   └── tracezones.md
+│   ├── tracezones.md
+│   ├── casa.md                  # Ficha del proyecto de casa (3 plantas)
+│   └── casa/                    # prototipo/, estado-actual/, anteproyecto/
 ├── guias/
 │   └── _plantilla-guia.md       # Molde para guías operativas/técnicas (ej. VPS Contabo)
 └── notas/
