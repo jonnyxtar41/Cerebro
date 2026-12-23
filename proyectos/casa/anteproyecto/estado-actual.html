@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estado Actual — 1.ª Planta (100.87 m²)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="title-row">
+        <h1 id="topbar-title">Estado Actual — 1.ª Planta <span class="badge-sub">Mi Lote · Etapa 1</span></h1>
+        <div class="view-switcher" role="group" aria-label="Cambiar tipo de plano">
+          <button type="button" id="btn-view-arch" class="view-btn is-active" aria-pressed="true">Arquitectónico</button>
+          <button type="button" id="btn-view-sanitary" class="view-btn" aria-pressed="false">Plano Sanitario</button>
+          <button type="button" id="btn-view-electric" class="view-btn" aria-pressed="false">Plano Eléctrico</button>
+        </div>
+      </div>
+      <p id="topbar-subtitle">Predial 048-5153-010-0-0-0-1 · Actual ~95.2 m² (8.03 m) · Catastro 100.87 m² (8.50 m) · Muros 0.09 m</p>
+    </div>
+    <div class="controls" aria-label="Capas del plano">
+      <label class="toggle"><input type="checkbox" id="toggle-dims" checked /><span class="dot" style="background:#475569"></span>Cotas</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-sanitary" checked /><span class="dot" style="background:#0284c7"></span>Sanitarios</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-electric" checked /><span class="dot" style="background:#d97706"></span>Eléctrico</label>
+      <label class="toggle"><input type="checkbox" id="toggle-grid" checked /><span class="dot" style="background:#94a3b8"></span>Cuadrícula</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
+
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-potable" checked /><span class="dot" style="background:#0284c7"></span>Agua potable</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-greywater" checked /><span class="dot" style="background:#0d9488"></span>Aguas grises</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-blackwater" checked /><span class="dot" style="background:#b45309"></span>Aguas negras</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-nodes" checked /><span class="dot" style="background:#dc2626"></span>Nodos / cajas</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-dim-arch" checked /><span class="dot" style="background:#64748b"></span>Atenuar fondo</label>
+
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-lights" checked /><span class="dot" style="background:#ca8a04"></span>Luminarias</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-switches" checked /><span class="dot" style="background:#7c3aed"></span>Encendidos</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-outlets" checked /><span class="dot" style="background:#0284c7"></span>Tomacorrientes</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-routes" checked /><span class="dot" style="background:#d97706"></span>Circuitos</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-dim-arch" checked /><span class="dot" style="background:#64748b"></span>Atenuar fondo</label>
+
+      <button type="button" id="btn-print" class="btn-print" title="Imprimir o guardar como PDF">Imprimir</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-card">
+      <div class="zoom-bar" aria-label="Controles de vista y medición">
+        <button type="button" id="zoom-out" title="Alejar (-)">−</button>
+        <span id="zoom-level" class="zoom-level">100%</span>
+        <button type="button" id="zoom-in" title="Acercar (+)">+</button>
+        <button type="button" id="zoom-reset" title="Ajustar vista (0)">Ajustar</button>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <button type="button" id="tool-measure" aria-pressed="false" title="Medir distancia entre 2 puntos (Esc para salir)">Medir</button>
+        <button type="button" id="tool-pin" aria-pressed="false" title="Fijar pines de coordenadas X,Y (o Shift+Clic / tecla C)">Fijar X,Y</button>
+      </div>
+
+      <div class="canvas-stage">
+        <svg id="plan-svg" role="img" aria-label="Plano a escala del estado actual de la primera planta"></svg>
+      </div>
+
+      <div id="pin-tray" class="pin-tray is-hidden" aria-label="Coordenadas fijadas"></div>
+
+      <div class="hud-bar" aria-live="polite">
+        <div class="hud-left">
+          <span id="hud-coords" class="hud-coords">X — · Y —</span>
+          <span id="hud-pinned-coord" class="hud-pinned is-hidden"></span>
+        </div>
+        <span id="hud-status" class="hud-status">Rueda: zoom · Arrastrar: mover · Clic: inspeccionar · Tecla C: fijar y copiar X,Y</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
+
+      <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section">
+        <h2 id="summary-heading">Ambientes interiores</h2>
+        <table class="summary-table">
+          <thead id="summary-head">
+            <tr><th>Ambiente</th><th>E–O × N–S</th><th>m²</th></tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+          <tfoot id="summary-foot"></tfoot>
+        </table>
+      </section>
+
+      <section class="panel-section">
+        <h2>Leyenda</h2>
+        <ul id="legend-list" class="legend"></ul>
+      </section>
+
+      <section class="panel-section">
+        <h2 id="notes-heading">Notas del levantamiento</h2>
+        <ul id="notes-list" class="notes"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="data/estado-actual-data.js"></script>
+  <script src="data/plano-sanitario-data.js"></script>
+  <script src="data/plano-electrico-data.js"></script>
+  <script src="js/svg-renderer.js"></script>
+  <script src="js/sanitary-renderer.js"></script>
+  <script src="js/electric-renderer.js"></script>
+  <script src="js/pan-zoom.js"></script>
+  <script src="js/measure-tool.js"></script>
+  <script src="js/coord-picker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

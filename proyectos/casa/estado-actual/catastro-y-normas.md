@@ -6,9 +6,13 @@ Fuente: documentos físicos (DECAM — Muy Ilustre Municipalidad de Guayaquil).
 - **Norma de edificación #:** `13159`
 - **Tipo de edificación:** Normal
 - **Tipo de predio:** Urbano
-- **Código predial:** `48 - 5153 - 10 - 0 - 0 - 1`
+- **Código predial:** `048 - 5153 - 010 - 0 - 0 - 0 - 1`
 - **Parroquia:** Pascuales Urbano
-- **Ciudadela:** Mi Lote (Etapa 1)
+- **Ciudadela:** Mi Lote (Etapa 1 — Zona 8)
+- **Manzana / Villa:** Mz. 53 (catastral `5153`), Villa / Solar `10`
+- **Forma del solar:** Irregular (esquinero; 2 frentes a calle: `9.12 m` y `10.50 m`)
+- **Servicios en sitio:** agua potable, alcantarillado, alumbrado, red telefónica, pavimentación, bordillo y acera (`Sí`)
+- **Registro y antecedentes:** Matrícula Inmobiliaria `484833` | Plano Urbanístico inscrito `No. 67` (08-jul-2015, Tomos Separados) | Entrega de Obra inscrita `No. 19857` (19-nov-2018, Rep. `2018-30533`) | Hipoteca abierta BIESS (`No. 17262`, 19-nov-2018)
 - **Subzona:** Reglamento Interno Mi Lote (Etapa 1)
 - **Zona:** Reglamento Interno Mi Lote (Etapa 1)-120
 - **Dirección:** Calle Vehicular y Vehicular
@@ -35,5 +39,5 @@ Fuente: documentos físicos (DECAM — Muy Ilustre Municipalidad de Guayaquil).
 - **Tumbado:** Sí
 - **Instalaciones eléctricas:** Empotrado
 
-## Pendiente por transcribir
-- Parte inferior de la Norma `#13159` (retiros, COS, CUS, altura/pisos máximos).
+## Referencia para replanteo
+- Pedir replanteo topográfico con base en **Plano Urbanístico No. 67 (08/07/2015)** — Zona 8, Manzana `5153`, Solar `10` (Matrícula `484833`).

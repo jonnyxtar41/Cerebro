@@ -4,28 +4,32 @@
 
 ## En qué estoy hoy (foto actual)
 
-- **Trabajo / proyectos principales:** Zion, MeTeacher, Eduworld, TraceZones *(y los que vaya sumando)*.
-- **Enfoque general:** tener visibilidad real de mi trabajo, mis proyectos y mi vida para no olvidar nada importante y avanzar con calma pero con foco.
+- **Rol principal:** emprendedor/constructor independiente con varios proyectos propios; trabajo dando clases de inglés en un colegio.
+- **Proyectos principales:**
+  - **Eduworld:** completo; próximo paso: subir a Google Play.
+  - **MeTeacher:** en espera.
+  - **TraceZones:** en desarrollo con 2 amigos (yo llevo ingeniería de software).
+  - **Zion (v0.1):** centralizar contexto de proyectos (y tablero de tareas/tableros).
 - **Herramientas base:**
-  - **Zion (v0.1):** tablero de proyectos y tareas (Kanban, lista, agenda, Gantt).
+  - **Zion (v0.1):** centralizar contexto de proyectos, tablero (Kanban, lista, agenda, Gantt).
   - **Cerebro:** este repositorio (contexto, decisiones, aprendizaje y realidad).
   - **Gestor de contraseñas:** para todo secreto, token o llave privada.
-  - **Obsidian / VS Code / Antigravity:** para editar y conversar con contexto.
+  - **Antigravity:** para editar y conversar con contexto.
 
 ## Metas vigentes
 
-*(Se irán definiendo poco a poco en nuestras conversaciones.)*
-
-- [ ] Completar primera foto de prioridades de los próximos 30 días.
+- [x] Foto inicial de realidad actual y proyectos base (2026-12-21).
+- [ ] Subir Eduworld a Google Play.
+- [ ] Definir prioridades y foco semanal (clases + proyectos).
 
 ## Preferencias de trabajo y decisión
 
 - Código siempre modular, con arquitectura clara y escalable (responsabilidades separadas).
 - Explicaciones directas, calmadas y sin jerga innecesaria.
-- Prefiero construir este sistema de forma gradual, sin sobrecomplicarlo desde el día 1.
+- Construir este sistema de forma gradual, sin sobrecomplicarlo desde el día 1.
 
 ## Patrones observados y criterios actuales (vivo, editable)
 
 > Aquí la IA y yo vamos anotando patrones reales que descubramos con el tiempo (fortalezas, fricciones, hábitos, señales de dispersión, criterios para decir "sí" o "no").
 
-- *(Por observar y completar poco a poco.)*
+- **2026-12-21 (en qué necesito más al agente):** priorizar y no dispersarme, recordar decisiones/contexto técnico de proyectos y ordenar mi semana (clases + proyectos).

@@ -1,0 +1,4950 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Estado Actual — 1.ª Planta (100.87 m²)</title>
+  <style>
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --muted-light: #64748b;
+  --border: #d5dde7;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --measure: #be123c;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.view-switcher {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.view-btn:hover {
+  color: var(--ink);
+}
+
+.view-btn.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.badge-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.title-block p {
+  margin: 2px 0 0;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.toggle:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.toggle input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.btn-print {
+  border: 1px solid #1e293b;
+  background: #1e293b;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.btn-print:hover {
+  background: #334155;
+}
+
+/* Espacio principal */
+.layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 338px;
+  gap: 14px;
+  padding: 14px 18px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.canvas-card,
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.canvas-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 520px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 100%);
+}
+
+.canvas-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.zoom-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+}
+
+.zoom-bar button {
+  border: 1px solid transparent;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.zoom-bar button:hover {
+  background: #e2e8f0;
+}
+
+.zoom-bar button.is-active {
+  background: var(--measure);
+  color: #ffffff;
+  border-color: #9f1239;
+}
+
+.bar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.zoom-level {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.77rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+#plan-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#plan-svg.is-panning {
+  cursor: grabbing;
+}
+
+#plan-svg.is-measuring {
+  cursor: crosshair;
+}
+
+.hud-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-top: 1px solid #e6ecf2;
+  background: rgba(248, 250, 252, 0.92);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hud-coords {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hud-status {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Panel lateral */
+.sidebar {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.sidebar > * {
+  flex: 0 0 auto;
+}
+
+.panel-section h2 {
+  margin: 0 0 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-light);
+}
+
+/* KPIs superiores */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.kpi-card {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 8px;
+  text-align: center;
+}
+
+.kpi-card .kpi-val {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kpi-card .kpi-lbl {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted-light);
+  margin-top: 1px;
+}
+
+/* Inspector */
+.info-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.81rem;
+  min-height: 92px;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.info-badge {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.btn-unpin {
+  border: none;
+  background: transparent;
+  color: var(--muted-light);
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.btn-unpin:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.info-box strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.info-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 3px 7px;
+  display: inline-block;
+  margin: 2px 0 5px;
+}
+
+.info-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Tabla resumen interactiva */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.77rem;
+}
+
+.summary-table th,
+.summary-table td {
+  padding: 5px 4px;
+  border-bottom: 1px solid #edf2f7;
+  text-align: left;
+}
+
+.summary-table th {
+  color: var(--muted-light);
+  font-weight: 650;
+  font-size: 0.72rem;
+}
+
+.summary-table td:last-child,
+.summary-table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-table tbody tr {
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.summary-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.summary-table tbody tr.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.summary-table tfoot td {
+  border-top: 1.5px solid var(--border);
+  border-bottom: none;
+  font-weight: 700;
+  padding-top: 6px;
+  color: var(--ink);
+}
+
+/* Leyenda y notas */
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  flex: 0 0 13px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.notes {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+}
+
+/* Interacción SVG */
+.interactive-item {
+  cursor: pointer;
+}
+
+.room-shape {
+  transition: filter 0.12s ease, stroke 0.12s ease, stroke-width 0.12s ease;
+}
+
+.room-shape:hover {
+  filter: brightness(0.95);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.room-shape.is-selected {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  filter: brightness(0.94);
+}
+
+.symbol-item {
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+.symbol-item:hover,
+.symbol-item.is-selected {
+  filter: drop-shadow(0 0 3px rgba(29, 78, 216, 0.55));
+}
+
+/* Modo Plano Sanitario: atenúa arquitectura de fondo y oculta duplicados básicos */
+body.view-sanitary #layer-sanitary [data-san-type="pipe"],
+body.view-sanitary #layer-sanitary [data-san-type="box"],
+body.view-sanitary #layer-sanitary [data-san-type="manhole"],
+body.view-sanitary #layer-sanitary [data-san-type="manhole-square"],
+body.view-sanitary #layer-sanitary [data-san-type="patio-drain"] {
+  display: none;
+}
+
+body.view-sanitary.sanitary-dim-arch #layer-lot,
+body.view-sanitary.sanitary-dim-arch #layer-rooms,
+body.view-sanitary.sanitary-dim-arch #layer-walls,
+body.view-sanitary.sanitary-dim-arch #layer-dims {
+  opacity: 0.42;
+  transition: opacity 0.15s ease;
+}
+
+body.view-sanitary.sanitary-dim-arch #layer-sanitary {
+  opacity: 0.72;
+}
+
+/* Modo Plano Eléctrico: atenúa arquitectura y sanitarios de fondo */
+body.view-electric.electric-dim-arch #layer-lot,
+body.view-electric.electric-dim-arch #layer-rooms,
+body.view-electric.electric-dim-arch #layer-walls,
+body.view-electric.electric-dim-arch #layer-dims {
+  opacity: 0.42;
+  transition: opacity 0.15s ease;
+}
+
+body.view-electric.electric-dim-arch #layer-sanitary {
+  opacity: 0.35;
+}
+
+/* Capturador y pines de coordenadas */
+#tool-pin.is-active {
+  background: #7c3aed;
+  border-color: #5b21b6;
+  color: #ffffff;
+}
+
+#plan-svg.is-pinning {
+  cursor: crosshair;
+}
+
+.hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-pinned {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #5b21b6;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 5px;
+  padding: 1px 7px;
+  cursor: pointer;
+}
+
+.hud-copied {
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.pin-tray {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid #e6ecf2;
+  background: #faf5ff;
+  font-size: 0.75rem;
+}
+
+.pin-tray-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #ffffff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.pin-chip:hover {
+  border-color: #7c3aed;
+}
+
+.pin-del {
+  border: none;
+  background: transparent;
+  color: #7c3aed;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.pin-tray-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.pin-action-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pin-action-btn.is-primary {
+  background: #7c3aed;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  html,
+  body {
+    height: auto;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .canvas-card {
+    height: 70vh;
+    min-height: 460px;
+  }
+  .sidebar {
+    overflow: visible;
+  }
+  .hud-status {
+    display: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    height: auto;
+    background: #ffffff;
+  }
+  .controls,
+  .zoom-bar,
+  .hud-bar,
+  .sidebar {
+    display: none !important;
+  }
+  .topbar {
+    border-bottom: 1.5px solid #0f172a;
+    padding: 8px 0;
+  }
+  .layout {
+    display: block;
+    padding: 8px 0 0;
+    max-width: none;
+  }
+  .canvas-card {
+    border: none;
+    box-shadow: none;
+    background: #ffffff;
+    min-height: auto;
+    height: auto;
+  }
+  .canvas-stage {
+    padding: 0;
+  }
+  #plan-svg {
+    width: 100%;
+    height: auto;
+    max-height: 245mm;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="title-row">
+        <h1 id="topbar-title">Estado Actual — 1.ª Planta <span class="badge-sub">Mi Lote · Etapa 1</span></h1>
+        <div class="view-switcher" role="group" aria-label="Cambiar tipo de plano">
+          <button type="button" id="btn-view-arch" class="view-btn is-active" aria-pressed="true">Arquitectónico</button>
+          <button type="button" id="btn-view-sanitary" class="view-btn" aria-pressed="false">Plano Sanitario</button>
+          <button type="button" id="btn-view-electric" class="view-btn" aria-pressed="false">Plano Eléctrico</button>
+        </div>
+      </div>
+      <p id="topbar-subtitle">Predial 048-5153-010-0-0-0-1 · Actual ~95.2 m² (8.03 m) · Catastro 100.87 m² (8.50 m) · Muros 0.09 m</p>
+    </div>
+    <div class="controls" aria-label="Capas del plano">
+      <label class="toggle"><input type="checkbox" id="toggle-dims" checked /><span class="dot" style="background:#475569"></span>Cotas</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-sanitary" checked /><span class="dot" style="background:#0284c7"></span>Sanitarios</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-electric" checked /><span class="dot" style="background:#d97706"></span>Eléctrico</label>
+      <label class="toggle"><input type="checkbox" id="toggle-grid" checked /><span class="dot" style="background:#94a3b8"></span>Cuadrícula</label>
+      <label class="toggle" data-view-only="arch"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
+
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-potable" checked /><span class="dot" style="background:#0284c7"></span>Agua potable</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-greywater" checked /><span class="dot" style="background:#0d9488"></span>Aguas grises</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-blackwater" checked /><span class="dot" style="background:#b45309"></span>Aguas negras</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-nodes" checked /><span class="dot" style="background:#dc2626"></span>Nodos / cajas</label>
+      <label class="toggle is-hidden" data-view-only="sanitary"><input type="checkbox" id="toggle-san-dim-arch" checked /><span class="dot" style="background:#64748b"></span>Atenuar fondo</label>
+
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-lights" checked /><span class="dot" style="background:#ca8a04"></span>Luminarias</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-switches" checked /><span class="dot" style="background:#7c3aed"></span>Encendidos</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-outlets" checked /><span class="dot" style="background:#0284c7"></span>Tomacorrientes</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-routes" checked /><span class="dot" style="background:#d97706"></span>Circuitos</label>
+      <label class="toggle is-hidden" data-view-only="electric"><input type="checkbox" id="toggle-elec-dim-arch" checked /><span class="dot" style="background:#64748b"></span>Atenuar fondo</label>
+
+      <button type="button" id="btn-print" class="btn-print" title="Imprimir o guardar como PDF">Imprimir</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-card">
+      <div class="zoom-bar" aria-label="Controles de vista y medición">
+        <button type="button" id="zoom-out" title="Alejar (-)">−</button>
+        <span id="zoom-level" class="zoom-level">100%</span>
+        <button type="button" id="zoom-in" title="Acercar (+)">+</button>
+        <button type="button" id="zoom-reset" title="Ajustar vista (0)">Ajustar</button>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <button type="button" id="tool-measure" aria-pressed="false" title="Medir distancia entre 2 puntos (Esc para salir)">Medir</button>
+        <button type="button" id="tool-pin" aria-pressed="false" title="Fijar pines de coordenadas X,Y (o Shift+Clic / tecla C)">Fijar X,Y</button>
+      </div>
+
+      <div class="canvas-stage">
+        <svg id="plan-svg" role="img" aria-label="Plano a escala del estado actual de la primera planta"></svg>
+      </div>
+
+      <div id="pin-tray" class="pin-tray is-hidden" aria-label="Coordenadas fijadas"></div>
+
+      <div class="hud-bar" aria-live="polite">
+        <div class="hud-left">
+          <span id="hud-coords" class="hud-coords">X — · Y —</span>
+          <span id="hud-pinned-coord" class="hud-pinned is-hidden"></span>
+        </div>
+        <span id="hud-status" class="hud-status">Rueda: zoom · Arrastrar: mover · Clic: inspeccionar · Tecla C: fijar y copiar X,Y</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
+
+      <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section">
+        <h2 id="summary-heading">Ambientes interiores</h2>
+        <table class="summary-table">
+          <thead id="summary-head">
+            <tr><th>Ambiente</th><th>E–O × N–S</th><th>m²</th></tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+          <tfoot id="summary-foot"></tfoot>
+        </table>
+      </section>
+
+      <section class="panel-section">
+        <h2>Leyenda</h2>
+        <ul id="legend-list" class="legend"></ul>
+      </section>
+
+      <section class="panel-section">
+        <h2 id="notes-heading">Notas del levantamiento</h2>
+        <ul id="notes-list" class="notes"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+/**
+ * Fuente única de datos del levantamiento real (1.ª planta existente).
+ * Geometría real confirmada (2026-12-23):
+ *   - Cerramiento Oeste recto al ras de la acera municipal (x = 0.00 → 0.09).
+ *   - Patio lateral Oeste recto y parejo: 1.92 m libres (x = 0.09 → 2.01).
+ *   - Franja OESTE (x = 2.10 → 5.03): Cuarto NO + Cocina + Baño/Pasillo + Hab. trasera SO.
+ *   - Franja ESTE (x = 5.12 → 7.94): Sala + Hab. trasera SE; muro exterior Este en x = 7.94 → 8.03.
+ *   - Muros de 0.09 m (9 cm); ancho físico ocupado = 8.03 m (~95.2 m²).
+ *   - Sombra opcional del registro oficial (catastro): 8.50 × 12.00 m (100.87 m²) anclada
+ *     a la misma vereda Oeste recta, mostrando la brecha de +0.47 m hacia el Este (Solar #11).
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.ESTADO_ACTUAL_DATA = {
+  meta: {
+    titulo: "Estado actual — 1.ª planta (levantamiento 2026-12-23)",
+    codigoPredial: "048-5153-010-0-0-0-1",
+    areaCatastralM2: 100.87,
+    areaOcupadaRealM2: 95.2,
+    areaTechadaAproxM2: 55.7,
+    alturaLibreM: 2.50,
+    espesorMuroM: 0.09,
+  },
+
+  // Polígono real ocupado hoy (8.03 × 12.00 m, borde Oeste recto con acera y esquina NO en semicurva r = 1.50 m)
+  lot: {
+    widthM: 8.50,          // Caja total del plano (incluye franja oficial hasta 8.50 m)
+    actualWidthM: 8.03,    // Ancho físico medido hoy (O–E)
+    heightM: 12.00,
+    nwCurveRadiusM: 1.50,  // Esquina NO físicamente en semicurva
+    points: [
+      { x: 1.50, y: 0.00 },   // Inicio frente Norte tras semicurva NO
+      { x: 8.03, y: 0.00 },   // Esquina NE física actual
+      { x: 8.03, y: 12.00 },  // Esquina SE física actual
+      { x: 0.00, y: 12.00 },  // Esquina SO (vereda Oeste recta)
+      { x: 0.00, y: 1.50 },   // Inicio semicurva NO (10.50 m rectos al Sur)
+    ],
+    labels: [
+      { text: "NORTE — Calle Vehicular (9.12 m catastro)", x: 4.25, y: -0.95, anchor: "middle", rotate: 0, kind: "street" },
+      { text: "ESTE — Solar #11 · Sin vecino (12.00 m)", x: 9.65, y: 6.00, anchor: "middle", rotate: 90, kind: "neighbor" },
+      { text: "SUR — Solar #9 (8.50 m catastro)", x: 4.25, y: 12.92, anchor: "middle", rotate: 0, kind: "neighbor" },
+      { text: "OESTE — Calle Vehicular · Acera (10.50 m)", x: -0.92, y: 6.75, anchor: "middle", rotate: -90, kind: "street" },
+    ],
+    chamferLabel: { text: "Semicurva NO", x: 0.44, y: 0.44 },
+    patioLabels: [
+      { text: "Patio lateral Oeste", sub: "1.92 m libres · recto", x: 0.92, y: 6.20, rotate: -90 },
+      { text: "Patio / retiro Sur (1.50 m)", sub: "Conecta en L con patio Oeste", x: 4.10, y: 11.28, rotate: 0 },
+    ],
+  },
+
+  // Huella construida para la sombra arquitectónica de la casa
+  houseFootprint: [
+    { x: 2.01, y: 1.00 },
+    { x: 5.12, y: 1.00 },
+    { x: 5.12, y: 1.53 },
+    { x: 8.03, y: 1.53 },
+    { x: 8.03, y: 10.55 },
+    { x: 2.01, y: 10.55 },
+  ],
+
+  // Sombra superpuesta conmutable del registro oficial (catastro: 8.50 × 12.00 m con chaflán NO 1.50 × 1.50 m = 100.87 m²)
+  // Anclada a la misma vereda Oeste recta (x = 0.00): sobresale +0.47 m hacia el Este (Solar #11).
+  officialCadastre: {
+    id: "cadastre-official",
+    name: "Registro oficial (Catastro / Plano No. 67)",
+    badge: "Catastro · 100.87 m²",
+    dimensions: "8.50 × 12.00 m · Brecha Este +0.47 m (~5.6 m²)",
+    areaM2: "100.87",
+    note: "Matrícula 484833 · Plano Urbanístico No. 67 (08-jul-2015) · Norma #13159. Anclado a la vereda Oeste recta (x = 0.00): Norte 9.12 m (7.00 recto + 2.12 chaflán), Oeste 10.50 m, Este 12.00 m, Sur 8.50 m. Sobresale ~47 cm al Este (hacia Solar #11) respecto a los 8.03 m medidos hoy.",
+    points: [
+      { x: 1.50, y: 0.00 },   // Fin chaflán NO (7.00 m rectos hasta NE en x = 8.50)
+      { x: 8.50, y: 0.00 },   // Esquina NE oficial (+0.47 m al Este)
+      { x: 8.50, y: 12.00 },  // Esquina SE oficial (+0.47 m al Este)
+      { x: 0.00, y: 12.00 },  // Esquina SO oficial (vereda Oeste recta)
+      { x: 0.00, y: 1.50 },   // Inicio chaflán Oeste (10.50 m rectos al Sur)
+    ],
+    eastGap: {
+      x: 8.03, y: 0.00, w: 0.47, h: 12.00,
+      label: "+0.47 m · Brecha Este (~5.6 m²)",
+    },
+    edgeLabels: [
+      { text: "7.00 m", x: 5.00, y: 0.22, rotate: 0 },
+      { text: "2.12 m", x: 0.90, y: 0.92, rotate: -45 },
+      { text: "10.50 m", x: 0.28, y: 6.75, rotate: -90 },
+      { text: "8.50 m", x: 4.25, y: 11.82, rotate: 0 },
+    ],
+    badgePos: { x: 1.05, y: 1.85 },
+  },
+
+  // Ambientes interiores y áreas libres (en metros, con muros de 0.09 m)
+  rooms: [
+    {
+      id: "zaguan-no",
+      name: "Zaguán / volado N",
+      x: 2.01, y: 0.00, w: 3.11, h: 1.00,
+      fill: "#eaf2e0",
+      areaLabel: "retiro 1.00 m",
+      note: "Volado/zaguán frontal sobre la franja del cuarto NO (sobresale ~0.53 m respecto a la sala).",
+      exterior: true,
+    },
+    {
+      id: "retiro-sala",
+      name: "Retiro frente sala",
+      x: 5.12, y: 0.00, w: 2.91, h: 1.53,
+      fill: "#eaf2e0",
+      areaLabel: "retiro 1.50 m",
+      note: "Retiro frontal frente a puerta y ventana de la sala (~1.50 m confirmados).",
+      exterior: true,
+    },
+    {
+      id: "cuarto-no",
+      name: "Cuarto NO",
+      x: 2.10, y: 1.09, w: 2.93, h: 2.38,
+      fill: "#f8fafc",
+      note: "Junto a la sala, hacia el patio Oeste; sobresale al Norte. Sin descontar pilares visibles (C1, C2).",
+    },
+    {
+      id: "sala",
+      name: "Sala",
+      x: 5.12, y: 1.62, w: 2.82, h: 5.95,
+      fill: "#ffffff",
+      note: "Franja Este (hacia Solar #11). Fachada Norte con puerta y ventana.",
+    },
+    {
+      id: "cocina",
+      name: "Cocina",
+      x: 2.10, y: 3.56, w: 2.93, h: 2.70,
+      fill: "#fffaf0",
+      note: "Lado Oeste (cerca de tubería principal de agua). Fregadero en pared Sur; tablero eléctrico en pared Este.",
+      labelOffsetY: -0.18,
+    },
+    {
+      id: "bano",
+      name: "Baño",
+      x: 2.10, y: 6.35, w: 1.90, h: 1.22,
+      fill: "#e6f4fe",
+      note: "Al Oeste (confirmado). En pared Sur (izq → der): lavamanos de pedestal, inodoro y ducha con bordillo.",
+      labelOffsetY: -0.34,
+      inlineArea: true,
+    },
+    {
+      id: "pasillo",
+      name: "Pasillo",
+      x: 4.09, y: 6.35, w: 0.94, h: 1.22,
+      fill: "#f1f5f9",
+      note: "Paso al Este del baño (~0.94 m libres descontando muro de 0.09 m) hacia la habitación trasera SO.",
+      compact: true,
+    },
+    {
+      id: "hab-so",
+      name: "Hab. trasera SO",
+      x: 2.10, y: 7.66, w: 2.93, h: 2.80,
+      fill: "#f8fafc",
+      note: "Detrás del baño; acceso por el pasillo lateral.",
+    },
+    {
+      id: "hab-se",
+      name: "Hab. trasera SE",
+      x: 5.12, y: 7.66, w: 2.82, h: 2.80,
+      fill: "#f8fafc",
+      note: "Detrás de la sala, pegada al muro Este actual.",
+    },
+  ],
+
+  // Muros (estructura existente hormigón/bloque, 0.09 m)
+  walls: [
+    // Cerramiento Oeste recto al ras de la acera municipal (deja 1.92 m libres hasta la casa)
+    { x: 0.00, y: 1.50, w: 0.09, h: 10.50 },
+    // Perímetro Este actual (x = 7.94 → 8.03)
+    { x: 7.94, y: 1.53, w: 0.09, h: 9.02 },
+    // Perímetro Norte casa
+    { x: 2.01, y: 1.00, w: 3.11, h: 0.09 },
+    { x: 5.03, y: 1.53, w: 3.00, h: 0.09 },
+    // Perímetro Oeste casa (hacia patio lateral Oeste)
+    { x: 2.01, y: 1.00, w: 0.09, h: 9.55 },
+    // Perímetro Sur casa
+    { x: 2.01, y: 10.46, w: 6.02, h: 0.09 },
+    // Muro central N-S (divide franja Oeste de Sala/Hab SE)
+    { x: 5.03, y: 1.00, w: 0.09, h: 9.55 },
+    // Divisiones transversales franja Oeste
+    { x: 2.01, y: 3.47, w: 3.11, h: 0.09 },
+    { x: 2.01, y: 6.26, w: 3.11, h: 0.09 },
+    { x: 2.01, y: 7.57, w: 3.11, h: 0.09 },
+    // División transversal franja Este (Sala / Hab SE)
+    { x: 5.03, y: 7.57, w: 3.00, h: 0.09 },
+    // División Baño / Pasillo
+    { x: 4.00, y: 6.26, w: 0.09, h: 1.40 },
+  ],
+
+  // Columnas / pilares visibles en el levantamiento
+  columns: [
+    {
+      id: "col-c1",
+      shortLabel: "C1",
+      x: 2.055, y: 1.575,
+      label: "Pilar C1 (muro Oeste cuarto NO)",
+      note: "Columna en muro Oeste del cuarto NO, alineada con C2 y la fachada de la sala (~3.02 m entre ejes al Oeste de C2).",
+    },
+    {
+      id: "col-c2",
+      shortLabel: "C2",
+      x: 5.075, y: 1.575,
+      label: "Pilar C2 (alineado con fachada de sala)",
+      note: "Columna visible en el quiebre entre cuarto NO y muro frontal de la sala.",
+    },
+    {
+      id: "col-c3",
+      shortLabel: "C3",
+      x: 7.985, y: 1.575,
+      label: "Pilar C3 (esquina del retiro / muro Este sala)",
+      note: "Columna en la esquina NE de la sala (esquina del retiro frontal), alineada con C2 (~2.91 m entre ejes al Este de C2).",
+    },
+    {
+      id: "col-c4",
+      shortLabel: "C4",
+      x: 2.055, y: 6.305,
+      label: "Pilar C4 (muro Oeste / esquina NO del baño)",
+      note: "Columna en el muro Oeste, alineada con el muro Norte del baño (y = 6.305 m) y con C1/C7.",
+    },
+    {
+      id: "col-c5",
+      shortLabel: "C5",
+      x: 5.075, y: 6.305,
+      label: "Pilar C5 (eje central / esquina NE pasillo)",
+      note: "Columna en el muro central N-S, alineada con el muro Norte de baño/pasillo (y = 6.305 m) y con C2/C8.",
+    },
+    {
+      id: "col-c6",
+      shortLabel: "C6",
+      x: 7.985, y: 6.305,
+      label: "Pilar C6 (muro Este / sala)",
+      note: "Columna en el muro Este de la sala, alineada con C4 y C5 (y = 6.305 m) y con C3/C9.",
+    },
+    {
+      id: "col-c7",
+      shortLabel: "C7",
+      x: 2.055, y: 10.505,
+      label: "Pilar C7 (esquina SO de la casa)",
+      note: "Columna en la esquina SO (hab. trasera SO), alineada con el muro Sur (y = 10.505 m) y con C1/C4.",
+    },
+    {
+      id: "col-c8",
+      shortLabel: "C8",
+      x: 5.075, y: 10.505,
+      label: "Pilar C8 (eje central / muro Sur)",
+      note: "Columna en el encuentro del muro central N-S con el muro Sur (y = 10.505 m), alineada con C2/C5.",
+    },
+    {
+      id: "col-c9",
+      shortLabel: "C9",
+      x: 7.985, y: 10.505,
+      label: "Pilar C9 (esquina SE de la casa)",
+      note: "Columna en la esquina SE (hab. trasera SE), alineada con el muro Sur (y = 10.505 m) y con C3/C6.",
+    },
+  ],
+
+  // Puntos sanitarios y agua
+  sanitary: [
+    {
+      id: "san-fregadero",
+      type: "sink",
+      x: 2.80, y: 5.90, w: 0.72, h: 0.34,
+      label: "Fregadero de cocina",
+      note: "Ubicado en pared Sur de la cocina con desagüe bajo mesón (diagonal a refrigeradora).",
+    },
+    {
+      id: "san-lavamanos",
+      type: "basin",
+      x: 2.19, y: 7.21, w: 0.42, h: 0.32,
+      label: "Lavamanos de pedestal",
+      note: "Pared Sur del baño, extremo izquierdo (Oeste).",
+    },
+    {
+      id: "san-inodoro",
+      type: "toilet",
+      x: 2.71, y: 7.09, w: 0.38, h: 0.46,
+      label: "Inodoro",
+      note: "Pared Sur del baño, posición central entre lavamanos y ducha.",
+    },
+    {
+      id: "san-ducha",
+      type: "shower",
+      x: 3.19, y: 6.97, w: 0.76, h: 0.58,
+      label: "Ducha con bordillo",
+      note: "Pared Sur del baño, extremo derecho (hacia el pasillo).",
+    },
+    {
+      id: "san-agua",
+      type: "box",
+      x: 1.58, y: -0.15,
+      label: "Caja / medidor de agua potable",
+      note: "Ubicada afuera al Norte del límite del terreno (junto a esquina del retiro); sin llave de paso interior.",
+    },
+    {
+      id: "san-tuberia",
+      type: "pipe",
+      points: [[1.58, -0.15], [1.58, 7.61], [2.01, 7.61]],
+      label: "Tubería principal de agua",
+      note: "Recorrido subterráneo bajo el patio lateral Oeste; ingresa por la pared Sur del baño (~7.61 m).",
+    },
+    {
+      id: "san-reg1",
+      type: "manhole",
+      x: 1.15, y: -0.15,
+      label: "Caja de registro sanitaria 1",
+      note: "Tapa circular exterior en la vereda Norte, junto a la caja de agua.",
+    },
+    {
+      id: "san-reg2",
+      type: "manhole",
+      x: 0.08, y: 0.15,
+      label: "Caja de registro sanitaria 2",
+      note: "Tapa circular exterior fuera de la semicurva NO.",
+    },
+    {
+      id: "san-reg-patio1",
+      type: "manhole-square",
+      x: 1.45, y: 7.35,
+      label: "Caja de registro en patio (junto a baño)",
+      note: "Tapa cuadrada en el patio lateral Oeste, junto a la esquina SO del baño.",
+    },
+    {
+      id: "san-reg-patio2",
+      type: "manhole-square",
+      x: 1.50, y: 10.90,
+      label: "Caja de registro en patio (zona Sur)",
+      note: "Tapa cuadrada en el patio Oeste cerca del retiro Sur; recibe aguas del lavadero y rejilla del patio.",
+    },
+    {
+      id: "san-lavadero",
+      type: "laundry",
+      x: 0.12, y: 11.15, w: 0.90, h: 0.78,
+      label: "Lavadero exterior (esquina SO)",
+      note: "Lavadero ubicado en la esquina Suroeste del patio, pegado al cerramiento Oeste y retiro Sur.",
+    },
+    {
+      id: "san-rejilla-sur",
+      type: "patio-drain",
+      x: 3.90, y: 11.25,
+      label: "Rejilla de desagüe del patio Sur",
+      note: "Sumidero / rejilla de piso en el retiro Sur para drenaje del patio.",
+    },
+  ],
+
+  // Puntos eléctricos y medidores
+  electric: [
+    {
+      id: "elec-tablero",
+      type: "panel",
+      x: 4.85, y: 4.80, w: 0.16, h: 0.42,
+      label: "Tablero de breakers",
+      note: "Empotrado en pared Este de la cocina, sobre mesón/mueble.",
+    },
+    {
+      id: "elec-medidor",
+      type: "meter",
+      x: 0.00, y: 1.55,
+      label: "Medidor de luz",
+      note: "En cerramiento recto del lado Oeste (X 0.00 m · Y 1.55 m), justo al inicio tras la semicurva NO.",
+    },
+  ],
+
+  // Objetos exteriores de contexto (no se ocultan con capa Estructura)
+  exteriorObjects: [
+    {
+      id: "ext-poste",
+      type: "pole",
+      x: 0.85, y: -1.50,
+      label: "Poste exterior (calle)",
+      note: "Poste en vía pública a 1.50 m del borde Norte del predio; condiciona el ingreso sesgado de la cochera.",
+    },
+  ],
+
+  // Cotas interiores y exteriores (axis: "v" vertical | "h" horizontal)
+  dimensions: [
+    // Cadena vertical izquierda (franja Oeste — en patio lateral, x = 1.76)
+    { axis: "v", x: 1.76, y1: 0.00, y2: 1.00, text: "1.00", side: "left" },
+    { axis: "v", x: 1.76, y1: 1.09, y2: 3.47, text: "2.38", side: "left" },
+    { axis: "v", x: 1.76, y1: 3.56, y2: 6.26, text: "2.70", side: "left" },
+    { axis: "v", x: 1.76, y1: 6.35, y2: 7.57, text: "1.22", side: "left" },
+    { axis: "v", x: 1.76, y1: 7.66, y2: 10.46, text: "2.80", side: "left" },
+    { axis: "v", x: 1.76, y1: 10.55, y2: 12.00, text: "1.50*", side: "left" },
+
+    // Cadena vertical derecha (fuera del límite oficial 8.50 m, en x = 8.88)
+    { axis: "v", x: 8.88, y1: 0.00, y2: 1.53, text: "1.50", side: "right" },
+    { axis: "v", x: 8.88, y1: 1.62, y2: 7.57, text: "5.95", side: "right" },
+    { axis: "v", x: 8.88, y1: 7.66, y2: 10.46, text: "2.80", side: "right" },
+    { axis: "v", x: 8.88, y1: 10.55, y2: 12.00, text: "1.50*", side: "right" },
+
+    // Cadena horizontal superior (anchos reales libres E–O, sobre línea Norte y = -0.32)
+    { axis: "h", y: -0.32, x1: 0.09, x2: 2.01, text: "1.92", side: "top" },
+    { axis: "h", y: -0.32, x1: 2.10, x2: 5.03, text: "2.93", side: "top" },
+    { axis: "h", y: -0.32, x1: 5.12, x2: 7.94, text: "2.82", side: "top" },
+
+    // Ancho útil patio Oeste hacia el fondo (y = 9.95, recto y parejo)
+    { axis: "h", y: 9.95, x1: 0.09, x2: 2.01, text: "1.92", side: "top" },
+
+    // Subdivisión Baño / Pasillo (horizontal en borde superior de Hab. SO, y = 7.86)
+    { axis: "h", y: 7.86, x1: 2.10, x2: 4.00, text: "1.90", side: "bottom" },
+    { axis: "h", y: 7.86, x1: 4.09, x2: 5.03, text: "0.94", side: "bottom" },
+
+    // Ancho físico total ocupado actual (abajo, y = 12.34)
+    { axis: "h", y: 12.34, x1: 0.00, x2: 8.03, text: "8.03 m (ocupado actual)", side: "bottom" },
+  ],
+
+  notes: [
+    "Patio Oeste recto con la vereda municipal: 1.92 m libres parejos; muros confirmados de 0.09 m.",
+    "Ancho físico actual = 8.03 m (~95.2 m² ocupados) vs 8.50 m oficiales (100.87 m²).",
+    "Activa «Sombra catastro» para ver el polígono oficial (Plano No. 67) y la brecha de +0.47 m hacia el Este (Solar #11).",
+    "Pendiente: medir muro Sur por fuera de esquina a esquina y confirmar linderos con replanteo topográfico.",
+    "* El patio trasero de ~1.50 m se une en L con el patio lateral Oeste (tolerancia de cinta ±1–2 cm).",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Datos modulares del Plano Hidrosanitario (1.ª planta — estado actual + trazado esquemático).
+ * Depende de las coordenadas base de `ESTADO_ACTUAL_DATA` (en metros, origen en esquina NO de la caja del solar).
+ *
+ * Distingue explícitamente entre:
+ *   - "confirmado": elementos verificados en el levantamiento del 2026-12-23 y reporte visual
+ *   - "esquematico": recorrido subterráneo / empotrado probable, por verificar en sitio
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PLANO_SANITARIO_DATA = {
+  meta: {
+    titulo: "Plano Hidrosanitario — 1.ª planta",
+    subtitulo: "Agua potable (fría) · Aguas grises (Ø 2\") · Aguas negras (Ø 4\") · 4 cajas de registro",
+    normaRef: "Trazado base según levantamiento 2026-12-23",
+  },
+
+  kpis: [
+    { val: "6 pts", lbl: "Aparatos / rej." },
+    { val: "4 cajas", lbl: "2 ext + 2 patio" },
+    { val: "Sin llave", lbl: "Corte interior" },
+  ],
+
+  // Redes de tuberías (potable, greywater, blackwater)
+  pipes: [
+    // --- RED DE AGUA POTABLE (FRÍA) ---
+    {
+      id: "san-pipe-acometida",
+      network: "potable",
+      name: "Acometida pública de agua potable",
+      diameter: "Ø 3/4\" (25 mm)",
+      material: "PVC / PEAD presión",
+      status: "confirmado",
+      points: [
+        [1.58, -0.62],
+        [1.58, -0.15],
+      ],
+      label: { text: "Acometida Ø 3/4\"", x: 1.98, y: -0.44 },
+      note: "Ingreso desde red pública en vereda Norte hacia la caja/medidor exterior (X 1.58 m · Y -0.15 m).",
+    },
+    {
+      id: "san-pipe-troncal-agua",
+      network: "potable",
+      name: "Troncal principal de agua potable",
+      diameter: "Ø 3/4\" → 1/2\"",
+      material: "PVC presión",
+      status: "confirmado",
+      points: [
+        [1.58, -0.15],
+        [1.58, 7.61],
+        [2.05, 7.61],
+      ],
+      label: { text: "AP Ø 3/4\"–1/2\"", x: 1.72, y: 3.95, rotate: -90 },
+      note: "Confirmado en levantamiento: tubería subterránea bajo patio lateral Oeste (sin llave de paso interior); ingresa por pared Sur del baño (~7.61 m).",
+    },
+    {
+      id: "san-pipe-ramal-cocina",
+      network: "potable",
+      name: "Ramal de agua fría — Cocina",
+      diameter: "Ø 1/2\" (20 mm)",
+      material: "PVC presión",
+      status: "esquematico",
+      points: [
+        [1.58, 6.07],
+        [2.10, 6.07],
+        [3.16, 6.07],
+      ],
+      label: { text: "Ø 1/2\"", x: 2.55, y: 5.95 },
+      note: "Trazado esquemático probable desde troncal Oeste hacia el fregadero en pared Sur de cocina.",
+    },
+    {
+      id: "san-pipe-ramal-bano",
+      network: "potable",
+      name: "Distribución de agua fría — Baño",
+      diameter: "Ø 1/2\" (20 mm)",
+      material: "PVC presión",
+      status: "esquematico",
+      points: [
+        [2.05, 7.61],
+        [3.57, 7.61],
+        [3.57, 7.35],
+      ],
+      branches: [
+        [[2.40, 7.61], [2.40, 7.37]],
+        [[2.90, 7.61], [2.90, 7.42]],
+      ],
+      label: { text: "AP Ø 1/2\"", x: 3.22, y: 7.76 },
+      note: "Trazado esquemático por pared Sur del baño alimentando lavamanos (izq.), inodoro (centro) y ducha (der.).",
+    },
+    {
+      id: "san-pipe-ramal-lavadero",
+      network: "potable",
+      name: "Ramal de agua fría — Lavadero exterior",
+      diameter: "Ø 1/2\" (20 mm)",
+      material: "PVC presión",
+      status: "esquematico",
+      points: [
+        [1.58, 7.61],
+        [1.58, 10.55],
+        [0.57, 10.55],
+        [0.57, 11.40],
+      ],
+      label: { text: "AP Ø 1/2\" (Lavadero)", x: 0.92, y: 10.42 },
+      note: "Trazado esquemático probable desde la troncal del patio Oeste hacia el lavadero en esquina Suroeste.",
+    },
+
+    // --- RED DE AGUAS GRISES / JABONOSAS Y PATIO ---
+    {
+      id: "san-pipe-grises-lavadero",
+      network: "greywater",
+      name: "Desagüe aguas grises — Lavadero a CR-P2",
+      diameter: "Ø 2\" (50 mm)",
+      material: "PVC sanitario · S ≈ 2%",
+      status: "esquematico",
+      points: [
+        [0.57, 11.40],
+        [1.20, 11.40],
+        [1.50, 10.90],
+      ],
+      label: { text: "AG Ø 2\"", x: 0.92, y: 11.55 },
+      note: "Descarga del lavadero exterior hacia la caja de registro cuadrada del patio Sur (CR-P2).",
+    },
+    {
+      id: "san-pipe-grises-rejilla-sur",
+      network: "greywater",
+      name: "Desagüe pluvial / patio — Rejilla Sur a CR-P2",
+      diameter: "Ø 2\"–3\" (50–75 mm)",
+      material: "PVC sanitario · S ≈ 1.5–2%",
+      status: "esquematico",
+      points: [
+        [3.90, 11.25],
+        [1.50, 11.25],
+        [1.50, 10.90],
+      ],
+      label: { text: "Patio Ø 2\"–3\" · S=2%", x: 2.80, y: 11.12 },
+      note: "Drenaje de piso desde la rejilla del patio Sur hacia la caja de registro CR-P2.",
+    },
+    {
+      id: "san-pipe-grises-patio-sur",
+      network: "greywater",
+      name: "Colector de patio — CR-P2 → CR-P1",
+      diameter: "Ø 3\"–4\" (75–110 mm)",
+      material: "PVC sanitario · S ≈ 1.5–2%",
+      status: "esquematico",
+      points: [
+        [1.50, 10.90],
+        [1.45, 7.35],
+      ],
+      label: { text: "Colector patio · S=2%", x: 1.32, y: 9.15, rotate: -90 },
+      note: "Enlace subterráneo bajo patio Oeste desde caja Sur (CR-P2) hacia caja junto al baño (CR-P1).",
+    },
+    {
+      id: "san-pipe-grises-fregadero",
+      network: "greywater",
+      name: "Desagüe aguas grises — Fregadero a colector",
+      diameter: "Ø 2\" (50 mm)",
+      material: "PVC sanitario · S ≈ 2%",
+      status: "esquematico",
+      points: [
+        [3.16, 6.07],
+        [1.34, 6.07],
+        [1.34, -0.15],
+        [1.15, -0.15],
+      ],
+      label: { text: "AG Ø 2\" · S=2%", x: 1.46, y: 2.55, rotate: -90 },
+      note: "Trazado esquemático: descarga del fregadero (con sifón) hacia colector bajo patio Oeste rumbo a CR-1.",
+    },
+    {
+      id: "san-pipe-grises-bano",
+      network: "greywater",
+      name: "Desagüe aguas grises — Ducha y lavamanos a CR-P1",
+      diameter: "Ø 2\" (50 mm)",
+      material: "PVC sanitario · S ≈ 2%",
+      status: "esquematico",
+      points: [
+        [3.57, 7.26],
+        [2.40, 7.37],
+        [1.45, 7.35],
+      ],
+      label: { text: "AG Ø 2\"", x: 1.82, y: 7.22 },
+      note: "Trazado esquemático: rejilla de ducha + lavamanos descargando hacia la caja de registro del patio CR-P1.",
+    },
+
+    // --- RED DE AGUAS NEGRAS / FECALES ---
+    {
+      id: "san-pipe-negras-inodoro",
+      network: "blackwater",
+      name: "Descarga aguas negras — Inodoro a CR-P1",
+      diameter: "Ø 4\" (110 mm)",
+      material: "PVC sanitario · S ≈ 2%",
+      status: "esquematico",
+      points: [
+        [2.90, 7.35],
+        [2.90, 7.72],
+        [1.45, 7.72],
+        [1.45, 7.35],
+      ],
+      label: { text: "AN Ø 4\"", x: 2.38, y: 7.85 },
+      note: "Descarga del inodoro Ø 4\" hacia la caja de registro del patio (CR-P1) ubicada junto al baño.",
+    },
+    {
+      id: "san-pipe-negras-colector",
+      network: "blackwater",
+      name: "Colector principal — CR-P1 → CR-1",
+      diameter: "Ø 4\" (110 mm)",
+      material: "PVC sanitario · S ≈ 1.5–2%",
+      status: "esquematico",
+      points: [
+        [1.45, 7.35],
+        [1.15, 7.35],
+        [1.15, -0.15],
+      ],
+      label: { text: "AN Ø 4\" · S=2%", x: 1.01, y: 4.55, rotate: -90 },
+      note: "Colector principal bajo patio Oeste desde CR-P1 hacia caja exterior CR-1 en vereda Norte.",
+    },
+    {
+      id: "san-pipe-negras-exterior",
+      network: "blackwater",
+      name: "Colector exterior CR-1 → CR-2 → Red pública",
+      diameter: "Ø 4\"–6\" (110–160 mm)",
+      material: "PVC sanitario",
+      status: "esquematico",
+      points: [
+        [1.15, -0.15],
+        [0.08, 0.15],
+        [-0.45, 0.15],
+      ],
+      label: { text: "Colector Ø 4\"–6\"", x: 0.62, y: -0.18 },
+      note: "Enlace entre cajas de registro exteriores confirmadas (CR-1 y CR-2) hacia alcantarillado público.",
+    },
+  ],
+
+  // Nodos, cajas, trampas y puntos de control
+  nodes: [
+    {
+      id: "san-node-medidor",
+      kind: "meter",
+      x: 1.58, y: -0.15,
+      name: "Caja / Medidor de agua potable",
+      code: "MED",
+      diameter: "Ø 3/4\"",
+      status: "confirmado",
+      note: "Confirmado afuera al Norte del límite del terreno. No existe llave de paso general dentro de la vivienda.",
+    },
+    {
+      id: "san-node-cr1",
+      kind: "manhole",
+      x: 1.15, y: -0.15,
+      name: "Caja de registro exterior CR-1",
+      code: "CR-1",
+      diameter: "Tapa circular",
+      status: "confirmado",
+      note: "Confirmada en vereda Norte junto a la caja de agua. Recibe descarga desde CR-P1 y deriva hacia CR-2.",
+    },
+    {
+      id: "san-node-cr2",
+      kind: "manhole",
+      x: 0.08, y: 0.15,
+      name: "Caja de registro exterior CR-2",
+      code: "CR-2",
+      diameter: "Tapa circular",
+      status: "confirmado",
+      note: "Confirmada en la esquina exterior (semicurva NO). Salida hacia red pública de alcantarillado.",
+    },
+    {
+      id: "san-node-cr-p1",
+      kind: "manhole-square",
+      x: 1.45, y: 7.35,
+      name: "Caja de registro en patio CR-P1",
+      code: "CR-P1",
+      diameter: "Tapa cuadrada (patio)",
+      status: "confirmado",
+      note: "Confirmada en el patio Oeste justo afuera del baño. Recibe descargas del baño y el colector que viene de CR-P2.",
+    },
+    {
+      id: "san-node-cr-p2",
+      kind: "manhole-square",
+      x: 1.50, y: 10.90,
+      name: "Caja de registro en patio CR-P2",
+      code: "CR-P2",
+      diameter: "Tapa cuadrada (patio)",
+      status: "confirmado",
+      note: "Confirmada en el patio Oeste cerca del retiro Sur. Recibe aguas del lavadero y de la rejilla de piso del patio Sur.",
+    },
+    {
+      id: "san-node-lavadero",
+      kind: "laundry",
+      x: 0.57, y: 11.40,
+      name: "Lavadero exterior (esquina SO)",
+      code: "LAV",
+      diameter: "AP 1/2\" · Des. 2\"",
+      status: "confirmado",
+      note: "Confirmado en esquina Suroeste del patio (pegado a cerramiento Oeste). Descarga hacia CR-P2.",
+    },
+    {
+      id: "san-node-rejilla-sur",
+      kind: "patio-drain",
+      x: 3.90, y: 11.25,
+      name: "Rejilla de desagüe del patio Sur",
+      code: "RP",
+      diameter: "Ø 2\"–3\" piso",
+      status: "confirmado",
+      note: "Sumidero / rejilla de piso ubicada en el retiro Sur; drena aguas de lavado/lluvia hacia CR-P2.",
+    },
+    {
+      id: "san-node-sifon-freg",
+      kind: "trap",
+      x: 3.16, y: 6.07,
+      name: "Sifón y punto de agua — Fregadero",
+      code: "SF",
+      diameter: "AP 1/2\" · Des. 2\"",
+      status: "confirmado",
+      note: "Confirmado bajo mesón en pared Sur de cocina (diagonal a refrigeradora).",
+    },
+    {
+      id: "san-node-sifon-lav",
+      kind: "trap",
+      x: 2.40, y: 7.37,
+      name: "Sifón y punto de agua — Lavamanos",
+      code: "SL",
+      diameter: "AP 1/2\" · Des. 2\"",
+      status: "confirmado",
+      note: "Lavamanos de pedestal en pared Sur del baño (extremo Oeste).",
+    },
+    {
+      id: "san-node-wc",
+      kind: "wc-point",
+      x: 2.90, y: 7.35,
+      name: "Descarga y punto — Inodoro",
+      code: "WC",
+      diameter: "AP 1/2\" · Des. 4\"",
+      status: "confirmado",
+      note: "Inodoro en pared Sur del baño (posición central). Descarga de 4\" (110 mm) hacia CR-P1.",
+    },
+    {
+      id: "san-node-ducha",
+      kind: "drain",
+      x: 3.57, y: 7.26,
+      name: "Rejilla con sifón — Ducha",
+      code: "SD",
+      diameter: "AP 1/2\" · Des. 2\"",
+      status: "confirmado",
+      note: "Ducha con bordillo en pared Sur del baño (extremo Este).",
+    },
+    {
+      id: "san-node-llave-faltante",
+      kind: "warning",
+      x: 2.01, y: 7.61,
+      name: "Punto sugerido: Llave de paso interior",
+      code: "!",
+      diameter: "Ø 3/4\" o 1/2\"",
+      status: "pendiente",
+      note: "Actualmente NO hay llave de paso interior. Recomendado instalar llave de corte + válvula check accesible al ingresar a la vivienda.",
+    },
+  ],
+
+  // Filas para la tabla resumen del panel lateral en vista sanitaria
+  summaryRows: [
+    { id: "san-node-medidor", name: "Medidor / Acometida", spec: "Ø 3/4\"", net: "Potable" },
+    { id: "san-node-sifon-freg", name: "Fregadero cocina", spec: "1/2\" · 2\"", net: "AP + AG" },
+    { id: "san-node-sifon-lav", name: "Lavamanos pedestal", spec: "1/2\" · 2\"", net: "AP + AG" },
+    { id: "san-node-wc", name: "Inodoro", spec: "1/2\" · 4\"", net: "AP + AN" },
+    { id: "san-node-ducha", name: "Ducha con bordillo", spec: "1/2\" · 2\"", net: "AP + AG" },
+    { id: "san-node-lavadero", name: "Lavadero patio SO", spec: "1/2\" · 2\"", net: "AP + AG" },
+    { id: "san-node-rejilla-sur", name: "Rejilla patio Sur", spec: "Ø 2\"–3\"", net: "Patio" },
+    { id: "san-node-cr-p1", name: "Caja patio CR-P1", spec: "Cuadrada", net: "Patio O" },
+    { id: "san-node-cr-p2", name: "Caja patio CR-P2", spec: "Cuadrada", net: "Patio SO" },
+    { id: "san-node-cr1", name: "Caja registro CR-1", spec: "Circular", net: "Exterior N" },
+    { id: "san-node-cr2", name: "Caja registro CR-2", spec: "Circular", net: "Esquina NO" },
+  ],
+
+  notes: [
+    "Las 2 cajas cuadradas del patio (CR-P1 junto al baño y CR-P2 al Sur) articulan los desagües internos hacia CR-1 y CR-2.",
+    "Lavadero (esquina SO) y rejilla del patio Sur descargan hacia CR-P2; verificar en sitio si son redes separadas o mixtas (lluvia + grises).",
+    "Líneas continuas = puntos confirmados; segmentadas = trazado subterráneo esquemático por confirmar.",
+    "No existe llave de paso interior: el corte actual depende solo de la caja exterior Norte.",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Datos modulares del Plano Eléctrico (1.ª planta — estado actual).
+ * Depende de las coordenadas base de `ESTADO_ACTUAL_DATA` (en metros, origen en esquina NO del solar).
+ *
+ * Estructura escalable por subsistemas:
+ *   - nodes: medidor, tablero principal, cajas de paso
+ *   - switches: encendidos / interruptores (simple, doble, triple, conmutado)
+ *   - lights: luminarias (plafón/foco, aplique, tubo, reflector)
+ *   - outlets: tomacorrientes (110V, 220V, GFCI)
+ *   - routes: acometida, circuitos alimentadores y líneas de control (interruptor → luminaria)
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PLANO_ELECTRICO_DATA = {
+  meta: {
+    titulo: "Plano Eléctrico — 1.ª planta",
+    subtitulo: "Medidor (0.00, 1.55) · Tablero TD-1 (4.85, 4.80 · 7 breakers) · 8 encendidos · 10 luces · 16 tomas",
+    normaRef: "Puntos confirmados en sitio · canalización esquemática en arcos",
+  },
+
+  // Nodos principales confirmados (acometida y tablero)
+  nodes: [
+    {
+      id: "elec-plan-medidor",
+      code: "M",
+      kind: "meter",
+      name: "Medidor eléctrico",
+      spec: "Acometida principal",
+      x: 0.00,
+      y: 1.55,
+      status: "confirmado",
+      note: "Ubicado en cerramiento recto del lado Oeste (X 0.00 m · Y 1.55 m), tras la semicurva NO.",
+    },
+    {
+      id: "elec-plan-tablero",
+      code: "TD",
+      kind: "panel",
+      name: "Tablero de breakers (TD-1 · 7 breakers)",
+      spec: "7 breakers",
+      x: 4.85,
+      y: 4.80,
+      status: "confirmado",
+      note: "Empotrado en pared Este de la cocina (X 4.85 m · Y 4.80 m). Tablero de 7 breakers (iluminación, tomas generales, cocina, hab. traseras, 2× A/C 220V y principal/reserva).",
+    },
+  ],
+
+  // Encendidos / interruptores (capturados en sitio)
+  switches: [
+    {
+      id: "sw-1",
+      code: "S1",
+      kind: "doble",
+      name: "Encendido doble Sala / Zaguán",
+      room: "Sala / Zaguán",
+      x: 6.21,
+      y: 1.61,
+      controls: ["L2", "L10"],
+      status: "confirmado",
+      note: "P1 · Interruptor doble junto a puerta principal: controla Sala Norte (L2) y Zaguán exterior (L10).",
+    },
+    {
+      id: "sw-2",
+      code: "S2",
+      kind: "simple",
+      name: "Encendido Cuarto 1",
+      room: "Cuarto 1 (Cuarto NO)",
+      x: 5.01,
+      y: 2.19,
+      controls: ["L1"],
+      status: "confirmado",
+      note: "P2 · Cuarto 1 (muro divisor con Sala).",
+    },
+    {
+      id: "sw-4",
+      code: "S4",
+      kind: "simple",
+      name: "Encendido Cocina",
+      room: "Cocina",
+      x: 5.11,
+      y: 5.10,
+      controls: ["L4"],
+      status: "confirmado",
+      note: "P4 · Encendido de Cocina (en muro divisor Cocina / Sala).",
+    },
+    {
+      id: "sw-5",
+      code: "S5",
+      kind: "simple",
+      name: "Encendido Baño / Pasillo",
+      room: "Baño / Pasillo",
+      x: 4.01,
+      y: 7.08,
+      controls: ["L5"],
+      status: "confirmado",
+      note: "P5 · Muro divisor Baño / Pasillo.",
+    },
+    {
+      id: "sw-6",
+      code: "S6",
+      kind: "simple",
+      name: "Encendido Hab. trasera SO",
+      room: "Hab. trasera SO",
+      x: 3.89,
+      y: 7.64,
+      controls: ["L6"],
+      status: "confirmado",
+      note: "P6 · Muro Norte de Hab. trasera SO (junto al paso).",
+    },
+    {
+      id: "sw-7",
+      code: "S7",
+      kind: "simple",
+      name: "Encendido Hab. trasera SE",
+      room: "Hab. trasera SE",
+      x: 6.08,
+      y: 7.69,
+      controls: ["L7"],
+      status: "confirmado",
+      note: "P7 · Muro Norte de Hab. trasera SE.",
+    },
+    {
+      id: "sw-8",
+      code: "S8",
+      kind: "simple",
+      name: "Encendido Sala centro",
+      room: "Sala",
+      x: 5.13,
+      y: 4.23,
+      controls: ["L3"],
+      status: "confirmado",
+      note: "P8 · Encendido Sala centro (pared O de Sala).",
+    },
+    {
+      id: "sw-9",
+      code: "S9",
+      kind: "doble",
+      name: "Encendido Patio Oeste y Sur",
+      room: "Patio Oeste / Sur",
+      x: 2.14,
+      y: 4.06,
+      controls: ["L8", "L9"],
+      status: "confirmado",
+      note: "P9 · Pared Oeste de Cocina; controla iluminación de Patio Oeste (L9) y Patio Sur (L8).",
+    },
+  ],
+
+  // Luminarias (capturadas en sitio)
+  lights: [
+    {
+      id: "lt-1",
+      code: "L1",
+      kind: "ceiling",
+      name: "Luminaria Cuarto 1",
+      room: "Cuarto 1 (Cuarto NO)",
+      x: 3.54,
+      y: 2.10,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P1 · Plafón / foco central de Cuarto 1 (controlado por S2).",
+    },
+    {
+      id: "lt-2",
+      code: "L2",
+      kind: "ceiling",
+      name: "Luminaria Sala Norte",
+      room: "Sala",
+      x: 6.57,
+      y: 3.14,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P2 · Plafón / foco zona Norte de Sala (controlado por S1).",
+    },
+    {
+      id: "lt-3",
+      code: "L3",
+      kind: "ceiling",
+      name: "Luminaria Sala Centro-Sur",
+      room: "Sala",
+      x: 6.61,
+      y: 5.40,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P3 · Plafón / foco zona Centro-Sur de Sala (controlado por S8).",
+    },
+    {
+      id: "lt-4",
+      code: "L4",
+      kind: "ceiling",
+      name: "Luminaria Cocina",
+      room: "Cocina",
+      x: 3.52,
+      y: 5.00,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P4 · Plafón / foco central de Cocina (controlado por S4).",
+    },
+    {
+      id: "lt-5",
+      code: "L5",
+      kind: "ceiling",
+      name: "Luminaria Baño",
+      room: "Baño",
+      x: 3.21,
+      y: 6.93,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P5 · Plafón / foco de Baño (controlado por S5).",
+    },
+    {
+      id: "lt-6",
+      code: "L6",
+      kind: "ceiling",
+      name: "Luminaria Hab. trasera SO",
+      room: "Hab. trasera SO",
+      x: 3.56,
+      y: 8.92,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P6 · Plafón / foco central de Hab. trasera SO (controlado por S6).",
+    },
+    {
+      id: "lt-7",
+      code: "L7",
+      kind: "ceiling",
+      name: "Luminaria Hab. trasera SE",
+      room: "Hab. trasera SE",
+      x: 6.53,
+      y: 9.03,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P7 · Plafón / foco central de Hab. trasera SE (controlado por S7).",
+    },
+    {
+      id: "lt-8",
+      code: "L8",
+      kind: "wall",
+      name: "Luminaria Patio Sur",
+      room: "Patio Sur",
+      x: 5.00,
+      y: 10.62,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P8 · Luminaria exterior en muro Sur hacia el patio (controlada por S9).",
+    },
+    {
+      id: "lt-9",
+      code: "L9",
+      kind: "wall",
+      name: "Luminaria Patio Oeste",
+      room: "Patio Oeste",
+      x: 2.03,
+      y: 4.54,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "P9 · Luminaria exterior en muro Oeste hacia el patio lateral (controlada por S9).",
+    },
+    {
+      id: "lt-10",
+      code: "L10",
+      kind: "wall",
+      name: "Luminaria Zaguán (exterior N)",
+      room: "Zaguán / Retiro N",
+      x: 6.54,
+      y: 1.43,
+      circuit: "C1 (Ilum.)",
+      status: "confirmado",
+      note: "Luminaria exterior en fachada Norte / zaguán frente a sala (controlada por S1).",
+    },
+  ],
+
+  // Tomacorrientes (capturados en sitio)
+  outlets: [
+    {
+      id: "out-1",
+      code: "T1",
+      kind: "110v",
+      name: "Toma Cuarto 1 (pared E)",
+      room: "Cuarto 1 (Cuarto NO)",
+      x: 5.00,
+      y: 2.17,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      note: "P1 · Pared Este de Cuarto 1 (junto a S2).",
+    },
+    {
+      id: "out-2",
+      code: "T2",
+      kind: "110v",
+      name: "Toma Sala (fachada N)",
+      room: "Sala",
+      x: 6.25,
+      y: 1.65,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      note: "P2 · Fachada Norte de Sala (junto a S1).",
+    },
+    {
+      id: "out-3",
+      code: "T3",
+      kind: "110v",
+      name: "Toma Sala (pared O)",
+      room: "Sala",
+      x: 5.10,
+      y: 4.17,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      note: "P3 · Pared Oeste de Sala (junto a S8).",
+    },
+    {
+      id: "out-4",
+      code: "T4",
+      kind: "110v",
+      name: "Toma Sala (pared E)",
+      room: "Sala",
+      x: 7.97,
+      y: 4.23,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      note: "P4 · Pared Este de Sala.",
+    },
+    {
+      id: "out-5",
+      code: "T5",
+      kind: "110v",
+      name: "Toma Baño (pared E)",
+      room: "Baño",
+      x: 3.99,
+      y: 7.24,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      note: "P5 · Pared Este del Baño (junto a S5).",
+    },
+    {
+      id: "out-6",
+      code: "T6",
+      kind: "110v",
+      name: "Toma Cocina (pared S, Este)",
+      room: "Cocina",
+      x: 4.72,
+      y: 6.21,
+      circuit: "C3 (Cocina)",
+      status: "confirmado",
+      note: "P6 · Pared Sur de Cocina (lado Este).",
+    },
+    {
+      id: "out-7",
+      code: "T7",
+      kind: "110v",
+      name: "Toma Cocina (pared S, Oeste)",
+      room: "Cocina",
+      x: 2.51,
+      y: 6.21,
+      circuit: "C3 (Cocina)",
+      status: "confirmado",
+      note: "P7 · Pared Sur de Cocina (zona mesón/fregadero).",
+    },
+    {
+      id: "out-8",
+      code: "T8",
+      kind: "110v",
+      name: "Toma Cocina (pared N)",
+      room: "Cocina",
+      x: 4.61,
+      y: 3.57,
+      circuit: "C3 (Cocina)",
+      status: "confirmado",
+      note: "P8 · Pared Norte de Cocina.",
+    },
+    {
+      id: "out-9",
+      code: "T9",
+      kind: "110v",
+      name: "Toma Cuarto 1 (pared O)",
+      room: "Cuarto 1 (Cuarto NO)",
+      x: 2.11,
+      y: 2.00,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      note: "P9 · Pared Oeste de Cuarto 1.",
+    },
+    {
+      id: "out-10",
+      code: "T10",
+      kind: "110v",
+      name: "Toma Hab. trasera SO (pared E)",
+      room: "Hab. trasera SO",
+      x: 5.04,
+      y: 8.97,
+      circuit: "C4 (Tomas Hab.)",
+      status: "confirmado",
+      labelDx: -13,
+      note: "P10 · Pared Este de Hab. trasera SO.",
+    },
+    {
+      id: "out-11",
+      code: "T11",
+      kind: "110v",
+      name: "Toma Hab. trasera SO (pared O)",
+      room: "Hab. trasera SO",
+      x: 2.05,
+      y: 8.91,
+      circuit: "C4 (Tomas Hab.)",
+      status: "confirmado",
+      note: "P11 · Pared Oeste de Hab. trasera SO.",
+    },
+    {
+      id: "out-12",
+      code: "T12",
+      kind: "110v",
+      name: "Toma Hab. trasera SE (pared O)",
+      room: "Hab. trasera SE",
+      x: 5.16,
+      y: 8.94,
+      circuit: "C4 (Tomas Hab.)",
+      status: "confirmado",
+      labelDx: 14,
+      note: "P12 · Pared Oeste de Hab. trasera SE.",
+    },
+    {
+      id: "out-13",
+      code: "T13",
+      kind: "110v",
+      name: "Toma Hab. trasera SE (pared E)",
+      room: "Hab. trasera SE",
+      x: 7.91,
+      y: 8.93,
+      circuit: "C4 (Tomas Hab.)",
+      status: "confirmado",
+      labelDx: -14,
+      note: "P13 · Pared Este de Hab. trasera SE.",
+    },
+    {
+      id: "out-14",
+      code: "T14",
+      kind: "110v",
+      name: "Toma Sala (pared S)",
+      room: "Sala",
+      x: 6.10,
+      y: 7.49,
+      circuit: "C2 (Tomas)",
+      status: "confirmado",
+      labelDx: 0,
+      labelDy: -9,
+      note: "P14 · Pared Sur de Sala (junto a acceso Hab. trasera SE).",
+    },
+    {
+      id: "out-15",
+      code: "T15",
+      kind: "220v",
+      name: "Toma 220V Aire Acondicionado (Hab. SE)",
+      room: "Hab. trasera SE",
+      x: 6.13,
+      y: 10.41,
+      circuit: "C6 (A/C 220V)",
+      status: "confirmado",
+      labelDx: 0,
+      labelDy: -9,
+      note: "Tomacorriente dedicado 220V para aire acondicionado en pared Sur de Hab. trasera SE.",
+    },
+    {
+      id: "out-16",
+      code: "T16",
+      kind: "220v",
+      name: "Toma 220V Aire Acondicionado (Sala)",
+      room: "Sala",
+      x: 6.75,
+      y: 1.63,
+      circuit: "C5 (A/C 220V)",
+      status: "confirmado",
+      labelDx: 13,
+      labelDy: 10,
+      note: "Tomacorriente dedicado 220V para aire acondicionado en fachada Norte de la Sala.",
+    },
+  ],
+
+  // Rutas de acometida, circuitos en arco y líneas de control (interruptor -> luminaria)
+  routes: [
+    {
+      id: "elec-route-acometida",
+      kind: "feeder",
+      name: "Acometida Medidor → Tablero (TD-1)",
+      spec: "Alimentador principal (recorrido esquemático)",
+      status: "esquematico",
+      points: [
+        [0.00, 1.55],
+        [1.92, 1.55],
+        [1.92, 4.80],
+        [4.85, 4.80],
+      ],
+      note: "Trazado esquemático desde medidor exterior (X 0.00, Y 1.55) hasta tablero de breakers en cocina (X 4.85, Y 4.80).",
+    },
+    // --- CIRCUITOS DERIVADOS HACIA TABLERO TD-1 (ESQUEMÁTICOS EN ARCO) ---
+    {
+      id: "circ-c1-ilum",
+      kind: "circuit",
+      curved: true,
+      bend: -20,
+      name: "Circuito C1 — Iluminación general",
+      spec: "Breaker 1 · L1–L10 (esquemático)",
+      status: "esquematico",
+      points: [
+        [4.85, 4.80],
+        [3.52, 5.00],
+        [3.54, 2.10],
+        [6.57, 3.14],
+        [6.61, 5.40],
+        [6.53, 9.03],
+        [3.56, 8.92],
+        [3.21, 6.93],
+      ],
+      note: "Alimentación esquemática de luminarias desde tablero TD-1.",
+    },
+    {
+      id: "circ-c2-tomas-gen",
+      kind: "circuit",
+      curved: true,
+      bend: 18,
+      name: "Circuito C2 — Tomacorrientes Sala / Cuarto 1 / Baño",
+      spec: "Breaker 2 · T1–T5, T9, T14 (esquemático)",
+      status: "esquematico",
+      points: [
+        [4.85, 4.80],
+        [5.10, 4.17],
+        [7.97, 4.23],
+        [6.25, 1.65],
+        [5.00, 2.17],
+        [2.11, 2.00],
+      ],
+      note: "Encadenado esquemático de tomacorrientes en Sala y Cuarto 1.",
+    },
+    {
+      id: "circ-c3-cocina",
+      kind: "circuit",
+      curved: true,
+      bend: 16,
+      name: "Circuito C3 — Tomacorrientes Cocina",
+      spec: "Breaker 3 · T6, T7, T8 (esquemático)",
+      status: "esquematico",
+      points: [
+        [4.85, 4.80],
+        [4.61, 3.57],
+        [4.72, 6.21],
+        [2.51, 6.21],
+      ],
+      note: "Circuito esquemático de tomacorrientes en Cocina.",
+    },
+    {
+      id: "circ-c4-hab-tras",
+      kind: "circuit",
+      curved: true,
+      bend: -18,
+      name: "Circuito C4 — Tomacorrientes Hab. traseras",
+      spec: "Breaker 4 · T10–T13 (esquemático)",
+      status: "esquematico",
+      points: [
+        [4.85, 4.80],
+        [3.99, 7.24],
+        [2.05, 8.91],
+        [5.04, 8.97],
+        [5.16, 8.94],
+        [7.91, 8.93],
+      ],
+      note: "Circuito esquemático de tomacorrientes hacia Baño y habitaciones traseras.",
+    },
+    {
+      id: "circ-c5-ac-sala",
+      kind: "power220",
+      curved: true,
+      bend: 26,
+      name: "Circuito C5 — Aire Acondicionado 220V (Sala)",
+      spec: "Breaker 5 (220V) · T16",
+      status: "esquematico",
+      points: [
+        [4.85, 4.80],
+        [6.75, 1.63],
+      ],
+      note: "Línea dedicada 220V desde tablero TD-1 hasta A/C de Sala (T16).",
+    },
+    {
+      id: "circ-c6-ac-habse",
+      kind: "power220",
+      curved: true,
+      bend: -28,
+      name: "Circuito C6 — Aire Acondicionado 220V (Hab. SE)",
+      spec: "Breaker 6 (220V) · T15",
+      status: "esquematico",
+      points: [
+        [4.85, 4.80],
+        [6.13, 10.41],
+      ],
+      note: "Línea dedicada 220V desde tablero TD-1 hasta A/C de Hab. trasera SE (T15).",
+    },
+    // --- LÍNEAS DE CONTROL (ENCENDIDO -> LUMINARIA) ---
+    {
+      id: "ctrl-s1-l2",
+      kind: "control",
+      curved: true,
+      bend: 16,
+      name: "Control S1 → L2 (Sala Norte)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[6.21, 1.61], [6.57, 3.14]],
+      note: "Línea de control entre encendido S1 y luminaria L2.",
+    },
+    {
+      id: "ctrl-s1-l10",
+      kind: "control",
+      curved: true,
+      bend: -14,
+      name: "Control S1 → L10 (Zaguán)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[6.21, 1.61], [6.54, 1.43]],
+      note: "Línea de control entre encendido S1 y luminaria exterior L10.",
+    },
+    {
+      id: "ctrl-s2-l1",
+      kind: "control",
+      curved: true,
+      bend: -18,
+      name: "Control S2 → L1 (Cuarto 1)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[5.01, 2.19], [3.54, 2.10]],
+      note: "Línea de control entre encendido S2 y luminaria L1.",
+    },
+    {
+      id: "ctrl-s4-l4",
+      kind: "control",
+      curved: true,
+      bend: 18,
+      name: "Control S4 → L4 (Cocina)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[5.11, 5.10], [3.52, 5.00]],
+      note: "Línea de control entre encendido S4 y luminaria L4.",
+    },
+    {
+      id: "ctrl-s5-l5",
+      kind: "control",
+      curved: true,
+      bend: -14,
+      name: "Control S5 → L5 (Baño)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[4.01, 7.08], [3.21, 6.93]],
+      note: "Línea de control entre encendido S5 y luminaria L5.",
+    },
+    {
+      id: "ctrl-s6-l6",
+      kind: "control",
+      curved: true,
+      bend: 16,
+      name: "Control S6 → L6 (Hab. trasera SO)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[3.89, 7.64], [3.56, 8.92]],
+      note: "Línea de control entre encendido S6 y luminaria L6.",
+    },
+    {
+      id: "ctrl-s7-l7",
+      kind: "control",
+      curved: true,
+      bend: -16,
+      name: "Control S7 → L7 (Hab. trasera SE)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[6.08, 7.69], [6.53, 9.03]],
+      note: "Línea de control entre encendido S7 y luminaria L7.",
+    },
+    {
+      id: "ctrl-s8-l3",
+      kind: "control",
+      curved: true,
+      bend: 18,
+      name: "Control S8 → L3 (Sala Centro-Sur)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[5.13, 4.23], [6.61, 5.40]],
+      note: "Línea de control entre encendido S8 y luminaria L3.",
+    },
+    {
+      id: "ctrl-s9-l9",
+      kind: "control",
+      curved: true,
+      bend: 12,
+      name: "Control S9 → L9 (Patio Oeste)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[2.14, 4.06], [2.03, 4.54]],
+      note: "Línea de control entre encendido S9 y luminaria exterior L9.",
+    },
+    {
+      id: "ctrl-s9-l8",
+      kind: "control",
+      curved: true,
+      bend: -22,
+      name: "Control S9 → L8 (Patio Sur)",
+      spec: "Retorno de iluminación",
+      status: "esquematico",
+      points: [[2.14, 4.06], [1.65, 4.06], [1.65, 10.62], [5.00, 10.62]],
+      note: "Línea de control entre encendido S9 y luminaria exterior L8.",
+    },
+  ],
+
+  notes: [
+    "Levantamiento eléctrico completo: 8 encendidos (S1–S9), 10 luminarias (L1–L10), 14 tomas 110V y 2 tomas 220V (A/C).",
+    "Tablero TD-1 en cocina (X 4.85, Y 4.80) con 7 breakers; la agrupación exacta de circuitos en tapa queda como esquemática por verificar.",
+    "Líneas curvas moradas: retorno interruptor → luminaria · Azules: circuitos 110V · Rojas: dedicados 220V (A/C).",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Renderizador SVG arquitectónico a escala.
+ * Expone window.CasaPlan.COORDS (transformaciones compartidas) y window.CasaPlan.renderPlan.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const SCALE = 58; // px por metro
+  const PAD_X = 110;
+  const PAD_Y = 116;
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== "" && v !== null && v !== undefined) {
+        node.setAttribute(k, v);
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function addTitle(node, text) {
+    if (!text) return;
+    const t = el("title", {}, node);
+    t.textContent = text;
+  }
+
+  function tx(xm) {
+    return PAD_X + xm * SCALE;
+  }
+
+  function ty(ym) {
+    return PAD_Y + ym * SCALE;
+  }
+
+  function toMeters(svgX, svgY) {
+    return {
+      x: (svgX - PAD_X) / SCALE,
+      y: (svgY - PAD_Y) / SCALE,
+    };
+  }
+
+  function drawDefs(root) {
+    const defs = el("defs", {}, root);
+
+    // Sombra sutil para la huella construida
+    const shadow = el("filter", { id: "house-shadow", x: "-10%", y: "-10%", width: "125%", height: "125%" }, defs);
+    el("feDropShadow", { dx: 0, dy: 2, stdDeviation: 3, "flood-color": "#0f172a", "flood-opacity": 0.12 }, shadow);
+
+    // Trama sutil diagonal para muros existentes de bloque
+    const wallHatch = el("pattern", {
+      id: "wall-hatch", width: 6, height: 6,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+    }, defs);
+    el("rect", { width: 6, height: 6, fill: "#1e293b" }, wallHatch);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#334155", "stroke-width": 1.6 }, wallHatch);
+
+    // Trama ligera para retiros/zaguán
+    const retiroPat = el("pattern", {
+      id: "retiro-hatch", width: 8, height: 8,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)",
+    }, defs);
+    el("rect", { width: 8, height: 8, fill: "#eaf2e0" }, retiroPat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#d4e3c3", "stroke-width": 1.2 }, retiroPat);
+
+    // Trama semitransparente para la sombra del registro oficial (catastro)
+    const cadastrePat = el("pattern", {
+      id: "cadastre-shadow-hatch", width: 10, height: 10,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+    }, defs);
+    el("rect", { width: 10, height: 10, fill: "#7c3aed", "fill-opacity": 0.08 }, cadastrePat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 10, stroke: "#7c3aed", "stroke-opacity": 0.20, "stroke-width": 1.4 }, cadastrePat);
+  }
+
+  function drawGrid(root, widthM, heightM) {
+    const g = el("g", { id: "layer-grid" }, root);
+    const maxX = Math.floor(widthM);
+    const maxY = Math.floor(heightM);
+
+    // Líneas secundarias cada 0.50 m dentro de la caja exacta del predio
+    for (let x = 0.5; x < widthM; x += 1) {
+      el("line", {
+        x1: tx(x), y1: ty(0), x2: tx(x), y2: ty(heightM),
+        stroke: "#eef2f6", "stroke-width": 0.75,
+      }, g);
+    }
+    for (let y = 0.5; y < heightM; y += 1) {
+      el("line", {
+        x1: tx(0), y1: ty(y), x2: tx(widthM), y2: ty(y),
+        stroke: "#eef2f6", "stroke-width": 0.75,
+      }, g);
+    }
+
+    // Líneas principales cada 1.00 m (sin salirse del ancho del solar)
+    for (let x = 0; x <= maxX; x++) {
+      el("line", {
+        x1: tx(x), y1: ty(0), x2: tx(x), y2: ty(heightM),
+        stroke: "#dde5ee", "stroke-width": 1,
+      }, g);
+    }
+    for (let y = 0; y <= maxY; y++) {
+      el("line", {
+        x1: tx(0), y1: ty(y), x2: tx(widthM), y2: ty(y),
+        stroke: "#dde5ee", "stroke-width": 1,
+      }, g);
+    }
+
+    // Líneas exactas de cierre de caja envolvente (9.12 m y 12.00 m)
+    el("line", { x1: tx(widthM), y1: ty(0), x2: tx(widthM), y2: ty(heightM), stroke: "#dde5ee", "stroke-width": 1 }, g);
+    el("line", { x1: tx(0), y1: ty(heightM), x2: tx(widthM), y2: ty(heightM), stroke: "#dde5ee", "stroke-width": 1 }, g);
+  }
+
+  function drawContextStrips(root, lot) {
+    const g = el("g", { id: "layer-context" }, root);
+
+    // Franja sutil de calle Norte y calle Oeste
+    el("rect", {
+      x: tx(-1.25), y: ty(-1.35),
+      width: (lot.widthM + 1.45) * SCALE, height: 1.25 * SCALE,
+      rx: 6, fill: "#f1f5f9", stroke: "#e2e8f0", "stroke-width": 1,
+    }, g);
+    el("rect", {
+      x: tx(-1.25), y: ty(-0.10),
+      width: 1.15 * SCALE, height: (lot.heightM + 0.35) * SCALE,
+      rx: 6, fill: "#f1f5f9", stroke: "#e2e8f0", "stroke-width": 1,
+    }, g);
+  }
+
+  function drawLot(root, lot) {
+    const g = el("g", { id: "layer-lot" }, root);
+
+    if (lot.nwCurveRadiusM && lot.points.length >= 5) {
+      const rPx = lot.nwCurveRadiusM * SCALE;
+      const [p0, p1, p2, p3, p4] = lot.points;
+      const d = [
+        `M ${tx(p0.x)} ${ty(p0.y)}`,
+        `L ${tx(p1.x)} ${ty(p1.y)}`,
+        `L ${tx(p2.x)} ${ty(p2.y)}`,
+        `L ${tx(p3.x)} ${ty(p3.y)}`,
+        `L ${tx(p4.x)} ${ty(p4.y)}`,
+        `A ${rPx} ${rPx} 0 0 1 ${tx(p0.x)} ${ty(p0.y)}`,
+        "Z",
+      ].join(" ");
+      el("path", {
+        d,
+        fill: "#edf5e3",
+        stroke: "#334155",
+        "stroke-width": 2.2,
+        "stroke-dasharray": "9 4",
+        "stroke-linejoin": "round",
+      }, g);
+    } else {
+      const pts = lot.points.map((p) => `${tx(p.x)},${ty(p.y)}`).join(" ");
+      el("polygon", {
+        points: pts,
+        fill: "#edf5e3",
+        stroke: "#334155",
+        "stroke-width": 2.2,
+        "stroke-dasharray": "9 4",
+        "stroke-linejoin": "round",
+      }, g);
+    }
+
+    // Etiquetas de patio en L
+    for (const pl of lot.patioLabels || []) {
+      const grp = el("g", {
+        transform: pl.rotate ? `rotate(${pl.rotate} ${tx(pl.x)} ${ty(pl.y)})` : "",
+        "pointer-events": "none",
+      }, g);
+      const t1 = el("text", {
+        x: tx(pl.x), y: ty(pl.y),
+        fill: "#3f6212", "font-size": 11.5, "font-weight": 650,
+        "text-anchor": "middle",
+      }, grp);
+      t1.textContent = pl.text;
+      if (pl.sub) {
+        const t2 = el("text", {
+          x: tx(pl.x), y: ty(pl.y) + 13,
+          fill: "#65803c", "font-size": 9.5,
+          "text-anchor": "middle",
+        }, grp);
+        t2.textContent = pl.sub;
+      }
+    }
+
+    // Etiqueta del chaflán
+    const ch = el("text", {
+      x: tx(lot.chamferLabel.x), y: ty(lot.chamferLabel.y),
+      fill: "#475569", "font-size": 9.5, "font-style": "italic", "font-weight": 600,
+      "text-anchor": "middle",
+      transform: `rotate(-45 ${tx(lot.chamferLabel.x)} ${ty(lot.chamferLabel.y)})`,
+    }, g);
+    ch.textContent = lot.chamferLabel.text;
+
+    // Etiquetas de linderos
+    for (const l of lot.labels) {
+      const t = el("text", {
+        x: tx(l.x), y: ty(l.y),
+        fill: l.kind === "street" ? "#334155" : "#475569",
+        "font-size": 11,
+        "font-weight": 700,
+        "letter-spacing": "0.03em",
+        "text-anchor": l.anchor,
+        transform: l.rotate ? `rotate(${l.rotate} ${tx(l.x)} ${ty(l.y)})` : "",
+      }, g);
+      t.textContent = l.text;
+    }
+  }
+
+  function wireInteractive(node, item, { onHoverItem, onSelectItem }) {
+    node.classList.add("interactive-item");
+    node.setAttribute("data-item-id", item.id);
+    addTitle(node, item.title || item.name || item.label);
+    node.addEventListener("mouseenter", () => onHoverItem && onHoverItem(item));
+    node.addEventListener("mouseleave", () => onHoverItem && onHoverItem(null));
+    node.addEventListener("click", (e) => {
+      if (e.defaultPrevented) return;
+      e.stopPropagation();
+      if (onSelectItem) onSelectItem(item);
+    });
+  }
+
+  function drawRooms(root, rooms, houseFootprint, callbacks) {
+    const g = el("g", { id: "layer-rooms" }, root);
+
+    // Sombra bajo la huella construida interior
+    const fpPoints = (houseFootprint || [
+      { x: 2.01, y: 1.00 },
+      { x: 5.12, y: 1.00 },
+      { x: 5.12, y: 1.53 },
+      { x: 8.03, y: 1.53 },
+      { x: 8.03, y: 10.55 },
+      { x: 2.01, y: 10.55 },
+    ])
+      .map((p) => `${tx(p.x)},${ty(p.y)}`)
+      .join(" ");
+
+    el("polygon", {
+      points: fpPoints,
+      fill: "#ffffff",
+      filter: "url(#house-shadow)",
+      "pointer-events": "none",
+    }, g);
+
+    for (const r of rooms) {
+      const rx = tx(r.x);
+      const ry = ty(r.y);
+      const rw = r.w * SCALE;
+      const rh = r.h * SCALE;
+
+      const rect = el("rect", {
+        x: rx, y: ry, width: rw, height: rh,
+        fill: r.exterior ? "url(#retiro-hatch)" : r.fill,
+        stroke: r.exterior ? "#b8cca2" : "#cbd5e1",
+        "stroke-width": 1,
+        "stroke-dasharray": r.exterior ? "4 3" : "",
+        class: "room-shape",
+      }, g);
+
+      const area = (r.w * r.h).toFixed(2);
+      const itemPayload = {
+        id: r.id,
+        category: r.exterior ? "Retiro exterior" : "Ambiente interior",
+        badgeColor: r.exterior ? "#4d7c0f" : "#1d4ed8",
+        name: r.name,
+        dimensions: `${r.w.toFixed(2)} m (E–O) × ${r.h.toFixed(2)} m (N–S)`,
+        areaM2: area,
+        exterior: !!r.exterior,
+        note: r.note,
+      };
+      wireInteractive(rect, itemPayload, callbacks);
+
+      const cx = rx + rw / 2;
+      const cy = ry + rh / 2 + (r.labelOffsetY ? r.labelOffsetY * SCALE : 0);
+
+      if (r.compact) {
+        // Etiqueta compacta para pasillo angosto (0.95 m)
+        const title = el("text", {
+          x: cx, y: cy - 8,
+          fill: "#0f172a", "font-size": 9.8, "font-weight": 700,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        title.textContent = r.name;
+
+        const sub1 = el("text", {
+          x: cx, y: cy + 4,
+          fill: "#475569", "font-size": 8.2,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        sub1.textContent = `${r.w.toFixed(2)}×${r.h.toFixed(2)}`;
+
+        const sub2 = el("text", {
+          x: cx, y: cy + 15,
+          fill: "#64748b", "font-size": 8, "font-weight": 600,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        sub2.textContent = `${area} m²`;
+      } else if (r.inlineArea) {
+        // Dos líneas compactas (ideal para baño con aparatos en pared Sur)
+        const title = el("text", {
+          x: cx, y: cy - 1,
+          fill: "#0f172a", "font-size": 11, "font-weight": 700,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        title.textContent = r.name;
+
+        const sub = el("text", {
+          x: cx, y: cy + 11,
+          fill: "#475569", "font-size": 8.8, "font-weight": 600,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        sub.textContent = `${r.w.toFixed(2)}×${r.h.toFixed(2)} m · ${area} m²`;
+      } else {
+        const title = el("text", {
+          x: cx, y: cy - (r.exterior ? 2 : 7),
+          fill: r.exterior ? "#3f6212" : "#0f172a",
+          "font-size": r.exterior ? 10.5 : 12,
+          "font-weight": 700,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        title.textContent = r.name;
+
+        const sub = el("text", {
+          x: cx, y: cy + (r.exterior ? 11 : 8),
+          fill: r.exterior ? "#5c7a33" : "#475569",
+          "font-size": 9.8,
+          "text-anchor": "middle", "pointer-events": "none",
+        }, g);
+        sub.textContent = r.areaLabel || `${r.w.toFixed(2)} × ${r.h.toFixed(2)} m`;
+
+        if (!r.exterior) {
+          const m2 = el("text", {
+            x: cx, y: cy + 21,
+            fill: "#64748b", "font-size": 9, "font-weight": 600,
+            "text-anchor": "middle", "pointer-events": "none",
+          }, g);
+          m2.textContent = `${area} m²`;
+        }
+      }
+    }
+  }
+
+  function drawWalls(root, walls) {
+    const g = el("g", { id: "layer-walls", "pointer-events": "none" }, root);
+    for (const w of walls) {
+      el("rect", {
+        x: tx(w.x), y: ty(w.y),
+        width: Math.max(w.w * SCALE, 4),
+        height: Math.max(w.h * SCALE, 4),
+        fill: "url(#wall-hatch)",
+        stroke: "#0f172a",
+        "stroke-width": 0.6,
+      }, g);
+    }
+  }
+
+  function drawOfficialCadastreShadow(root, cadastre, callbacks) {
+    if (!cadastre || !cadastre.points) return;
+    const g = el("g", { id: "layer-cadastre" }, root);
+    const pts = cadastre.points.map((p) => `${tx(p.x)},${ty(p.y)}`).join(" ");
+
+    // Polígono sombra semitransparente (no bloquea clics en ambientes subyacentes)
+    el("polygon", {
+      points: pts,
+      fill: "url(#cadastre-shadow-hatch)",
+      stroke: "#7c3aed",
+      "stroke-width": 2.2,
+      "stroke-dasharray": "7 4",
+      "stroke-linejoin": "round",
+      "pointer-events": "none",
+    }, g);
+
+    // Resaltado específico de la brecha Este (+0.47 m hacia Solar #11)
+    if (cadastre.eastGap) {
+      const eg = cadastre.eastGap;
+      el("rect", {
+        x: tx(eg.x), y: ty(eg.y),
+        width: eg.w * SCALE, height: eg.h * SCALE,
+        fill: "#7c3aed", "fill-opacity": 0.16,
+        stroke: "#7c3aed", "stroke-width": 1.2, "stroke-dasharray": "4 3",
+        "pointer-events": "none",
+      }, g);
+      if (eg.label) {
+        const cx = tx(eg.x + eg.w / 2);
+        const cy = ty(eg.y + eg.h / 2);
+        const gapTxt = el("text", {
+          x: cx, y: cy + 3,
+          fill: "#5b21b6", "font-size": 8.6, "font-weight": 750,
+          "text-anchor": "middle",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 2.8, "stroke-linejoin": "round",
+          transform: `rotate(90 ${cx} ${cy})`,
+          "pointer-events": "none",
+        }, g);
+        gapTxt.textContent = eg.label;
+      }
+    }
+
+    // Vértices oficiales del registro
+    for (const p of cadastre.points) {
+      el("circle", {
+        cx: tx(p.x), cy: ty(p.y), r: 3.4,
+        fill: "#ffffff", stroke: "#7c3aed", "stroke-width": 1.8,
+        "pointer-events": "none",
+      }, g);
+    }
+
+    // Cotas breves de los lados oficiales
+    for (const lbl of cadastre.edgeLabels || []) {
+      const t = el("text", {
+        x: tx(lbl.x), y: ty(lbl.y),
+        fill: "#6d28d9", "font-size": 8.8, "font-weight": 700,
+        "text-anchor": "middle",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 3, "stroke-linejoin": "round",
+        transform: lbl.rotate ? `rotate(${lbl.rotate} ${tx(lbl.x)} ${ty(lbl.y)})` : "",
+        "pointer-events": "none",
+      }, g);
+      t.textContent = lbl.text;
+    }
+
+    // Insignia interactiva para inspeccionar los datos del registro oficial
+    if (cadastre.badge && cadastre.badgePos) {
+      const grp = el("g", { class: "symbol-item" }, g);
+      const bx = tx(cadastre.badgePos.x);
+      const by = ty(cadastre.badgePos.y);
+      el("rect", {
+        x: bx - 54, y: by - 10, width: 108, height: 19, rx: 9.5,
+        fill: "rgba(255, 255, 255, 0.94)", stroke: "#7c3aed", "stroke-width": 1.2,
+      }, grp);
+      const badgeTxt = el("text", {
+        x: bx, y: by + 2.8,
+        fill: "#6d28d9", "font-size": 8.4, "font-weight": 750,
+        "text-anchor": "middle",
+      }, grp);
+      badgeTxt.textContent = cadastre.badge;
+
+      wireInteractive(grp, {
+        id: cadastre.id,
+        category: "Registro oficial",
+        badgeColor: "#7c3aed",
+        name: cadastre.name,
+        dimensions: cadastre.dimensions,
+        areaM2: cadastre.areaM2,
+        exterior: true,
+        note: cadastre.note,
+      }, callbacks);
+    }
+  }
+
+  function drawColumns(root, columns, callbacks) {
+    const g = el("g", { id: "layer-structure" }, root);
+    for (const c of columns) {
+      const grp = el("g", { class: "symbol-item" }, g);
+      const cx = tx(c.x);
+      const cy = ty(c.y);
+
+      el("rect", {
+        x: cx - 6.5, y: cy - 6.5, width: 13, height: 13,
+        rx: 1.5, fill: "#dc2626", stroke: "#ffffff", "stroke-width": 1.4,
+      }, grp);
+      el("line", { x1: cx - 4, y1: cy - 4, x2: cx + 4, y2: cy + 4, stroke: "#fecaca", "stroke-width": 0.9 }, grp);
+      el("line", { x1: cx + 4, y1: cy - 4, x2: cx - 4, y2: cy + 4, stroke: "#fecaca", "stroke-width": 0.9 }, grp);
+
+      // Etiqueta limpia con fondo blanco semitransparente
+      el("rect", {
+        x: cx + 8, y: cy - 7, width: 20, height: 13, rx: 3,
+        fill: "rgba(255,255,255,0.92)", stroke: "#fca5a5", "stroke-width": 0.8,
+      }, grp);
+      const lbl = el("text", {
+        x: cx + 18, y: cy + 2.5,
+        fill: "#991b1b", "font-size": 9, "font-weight": 700,
+        "text-anchor": "middle",
+      }, grp);
+      lbl.textContent = c.shortLabel || c.label.split(" ")[0];
+
+      wireInteractive(grp, {
+        id: c.id,
+        category: "Estructura existente",
+        badgeColor: "#dc2626",
+        name: c.label,
+        dimensions: `Coordenada: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
+        note: c.note,
+      }, callbacks);
+    }
+  }
+
+  function drawExteriorObjects(root, exteriorObjects, callbacks) {
+    const g = el("g", { id: "layer-exterior" }, root);
+    for (const o of exteriorObjects) {
+      if (o.type === "pole") {
+        const grp = el("g", { class: "symbol-item" }, g);
+        const cx = tx(o.x);
+        const cy = ty(o.y);
+        el("circle", { cx, cy, r: 9, fill: "#e2e8f0", stroke: "#475569", "stroke-width": 1.2, "stroke-dasharray": "2 2" }, grp);
+        el("circle", { cx, cy, r: 5.5, fill: "#334155", stroke: "#0f172a", "stroke-width": 1.2 }, grp);
+        const t = el("text", {
+          x: cx - 14, y: cy + 3,
+          fill: "#334155", "font-size": 9.5, "font-weight": 700,
+          "text-anchor": "end",
+        }, grp);
+        t.textContent = "Poste";
+
+        wireInteractive(grp, {
+          id: o.id,
+          category: "Entorno exterior",
+          badgeColor: "#475569",
+          name: o.label,
+          dimensions: `Referencia: ~1.50 m desde esquina Norte`,
+          note: o.note,
+        }, callbacks);
+      }
+    }
+  }
+
+  function drawSanitary(root, sanitary, callbacks) {
+    const g = el("g", { id: "layer-sanitary" }, root);
+    for (const s of sanitary) {
+      const grp = el("g", { class: "symbol-item", "data-san-type": s.type }, g);
+
+      if (s.type === "sink") {
+        const x = tx(s.x), y = ty(s.y), w = s.w * SCALE, h = s.h * SCALE;
+        el("rect", { x, y, width: w, height: h, rx: 3, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.4 }, grp);
+        el("rect", { x: x + 4, y: y + 4, width: w - 8, height: h - 8, rx: 2, fill: "#f0f9ff", stroke: "#0284c7", "stroke-width": 0.9 }, grp);
+        el("circle", { cx: x + w / 2, cy: y + h / 2, r: 2.3, fill: "#0284c7" }, grp);
+      } else if (s.type === "basin") {
+        const x = tx(s.x), y = ty(s.y), w = s.w * SCALE, h = s.h * SCALE;
+        el("rect", { x, y, width: w, height: h, rx: 4, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.3 }, grp);
+        el("ellipse", { cx: x + w / 2, cy: y + h / 2 - 1, rx: w * 0.34, ry: h * 0.3, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 0.9 }, grp);
+      } else if (s.type === "toilet") {
+        const x = tx(s.x), y = ty(s.y), w = s.w * SCALE, h = s.h * SCALE;
+        // Tanque contra pared Sur + taza hacia Norte
+        el("rect", { x: x + 2, y: y + h - 8, width: w - 4, height: 8, rx: 2, fill: "#bae6fd", stroke: "#0284c7", "stroke-width": 1.2 }, grp);
+        el("ellipse", { cx: x + w / 2, cy: y + (h - 8) / 2 + 1, rx: w * 0.42, ry: (h - 7) * 0.48, fill: "#f0f9ff", stroke: "#0284c7", "stroke-width": 1.2 }, grp);
+      } else if (s.type === "shower") {
+        const x = tx(s.x), y = ty(s.y), w = s.w * SCALE, h = s.h * SCALE;
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.4 }, grp);
+        el("line", { x1: x + 2, y1: y + 2, x2: x + w - 2, y2: y + h - 2, stroke: "#7dd3fc", "stroke-width": 0.9 }, grp);
+        el("line", { x1: x + w - 2, y1: y + 2, x2: x + 2, y2: y + h - 2, stroke: "#7dd3fc", "stroke-width": 0.9 }, grp);
+        el("circle", { cx: x + w / 2, cy: y + h / 2, r: 3, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 1.1 }, grp);
+      } else if (s.type === "pipe") {
+        const pts = s.points.map((p) => `${tx(p[0])},${ty(p[1])}`).join(" ");
+        // Área invisible ancha para clic cómodo
+        el("polyline", { points: pts, fill: "none", stroke: "transparent", "stroke-width": 10 }, grp);
+        el("polyline", {
+          points: pts, fill: "none",
+          stroke: "#0284c7", "stroke-width": 2.2, "stroke-dasharray": "6 4", "stroke-linecap": "round",
+        }, grp);
+      } else if (s.type === "box") {
+        const cx = tx(s.x), cy = ty(s.y);
+        el("rect", { x: cx - 8, y: cy - 6, width: 16, height: 12, rx: 2, fill: "#0284c7", stroke: "#ffffff", "stroke-width": 1.2 }, grp);
+        const t = el("text", { x: cx + 11, y: cy + 3, fill: "#0369a1", "font-size": 9, "font-weight": 700 }, grp);
+        t.textContent = "Agua";
+      } else if (s.type === "manhole") {
+        const cx = tx(s.x), cy = ty(s.y);
+        el("circle", { cx, cy, r: 7, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 1.8 }, grp);
+        el("circle", { cx, cy, r: 3.5, fill: "none", stroke: "#0284c7", "stroke-width": 1 }, grp);
+        const t = el("text", { x: cx, y: cy + 16, fill: "#0369a1", "font-size": 8.5, "font-weight": 700, "text-anchor": "middle" }, grp);
+        t.textContent = "Reg.";
+      } else if (s.type === "manhole-square") {
+        const cx = tx(s.x), cy = ty(s.y);
+        el("rect", { x: cx - 7, y: cy - 7, width: 14, height: 14, rx: 1.5, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 1.8 }, grp);
+        el("rect", { x: cx - 3.5, y: cy - 3.5, width: 7, height: 7, fill: "none", stroke: "#0284c7", "stroke-width": 1 }, grp);
+        const t = el("text", { x: cx, y: cy + 16, fill: "#0369a1", "font-size": 8.2, "font-weight": 700, "text-anchor": "middle" }, grp);
+        t.textContent = "Reg. P";
+      } else if (s.type === "laundry") {
+        const x = tx(s.x), y = ty(s.y), w = s.w * SCALE, h = s.h * SCALE;
+        el("rect", { x, y, width: w, height: h, rx: 3, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.5 }, grp);
+        el("rect", { x: x + 5, y: y + 5, width: w * 0.45, height: h - 10, rx: 2, fill: "#f0f9ff", stroke: "#0284c7", "stroke-width": 1 }, grp);
+        el("line", { x1: x + w * 0.58, y1: y + 6, x2: x + w - 5, y2: y + 6, stroke: "#7dd3fc", "stroke-width": 1.2 }, grp);
+        el("line", { x1: x + w * 0.58, y1: y + 11, x2: x + w - 5, y2: y + 11, stroke: "#7dd3fc", "stroke-width": 1.2 }, grp);
+        el("line", { x1: x + w * 0.58, y1: y + 16, x2: x + w - 5, y2: y + 16, stroke: "#7dd3fc", "stroke-width": 1.2 }, grp);
+        const t = el("text", { x: x + w / 2, y: y - 4, fill: "#0369a1", "font-size": 8.5, "font-weight": 700, "text-anchor": "middle" }, grp);
+        t.textContent = "Lavadero";
+      } else if (s.type === "patio-drain") {
+        const cx = tx(s.x), cy = ty(s.y);
+        el("circle", { cx, cy, r: 5.5, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.6 }, grp);
+        el("line", { x1: cx - 3.5, y1: cy, x2: cx + 3.5, y2: cy, stroke: "#0284c7", "stroke-width": 1 }, grp);
+        el("line", { x1: cx, y1: cy - 3.5, x2: cx, y2: cy + 3.5, stroke: "#0284c7", "stroke-width": 1 }, grp);
+        const t = el("text", { x: cx + 9, y: cy + 3, fill: "#0369a1", "font-size": 8.2, "font-weight": 700 }, grp);
+        t.textContent = "Rejilla";
+      }
+
+      wireInteractive(grp, {
+        id: s.id,
+        category: "Hidrosanitario",
+        badgeColor: "#0284c7",
+        name: s.label,
+        dimensions: s.w ? `${s.w.toFixed(2)} m × ${s.h.toFixed(2)} m` : "Red / punto exterior",
+        note: s.note,
+      }, callbacks);
+    }
+  }
+
+  function drawElectric(root, electric, callbacks) {
+    const g = el("g", { id: "layer-electric" }, root);
+    for (const e of electric) {
+      const grp = el("g", { class: "symbol-item" }, g);
+      if (e.type === "panel") {
+        const x = tx(e.x), y = ty(e.y), w = Math.max(e.w * SCALE, 9), h = e.h * SCALE;
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#fef3c7", stroke: "#d97706", "stroke-width": 1.6 }, grp);
+        el("line", { x1: x + 2, y1: y + h * 0.35, x2: x + w - 2, y2: y + h * 0.35, stroke: "#d97706", "stroke-width": 1 }, grp);
+        el("line", { x1: x + 2, y1: y + h * 0.65, x2: x + w - 2, y2: y + h * 0.65, stroke: "#d97706", "stroke-width": 1 }, grp);
+        const t = el("text", {
+          x: x - 6, y: y + h / 2 + 3,
+          fill: "#b45309", "font-size": 9, "font-weight": 700, "text-anchor": "end",
+        }, grp);
+        t.textContent = "Tablero";
+      } else if (e.type === "meter") {
+        const cx = tx(e.x), cy = ty(e.y);
+        el("circle", { cx, cy, r: 7.5, fill: "#fef3c7", stroke: "#d97706", "stroke-width": 1.8 }, grp);
+        const bolt = el("text", { x: cx, y: cy + 3.2, fill: "#b45309", "font-size": 9, "font-weight": 800, "text-anchor": "middle" }, grp);
+        bolt.textContent = "⚡";
+        const t = el("text", { x: cx + 11, y: cy + 3, fill: "#b45309", "font-size": 9, "font-weight": 700 }, grp);
+        t.textContent = "Medidor luz";
+      }
+
+      wireInteractive(grp, {
+        id: e.id,
+        category: "Eléctrico",
+        badgeColor: "#d97706",
+        name: e.label,
+        dimensions: `Coordenada: X ${e.x.toFixed(2)} m · Y ${e.y.toFixed(2)} m`,
+        note: e.note,
+      }, callbacks);
+    }
+  }
+
+  function drawTick(parent, x, y) {
+    el("line", {
+      x1: x - 3.5, y1: y + 3.5, x2: x + 3.5, y2: y - 3.5,
+      stroke: "#475569", "stroke-width": 1.2,
+    }, parent);
+  }
+
+  function drawDimensions(root, dimensions) {
+    const g = el("g", { id: "layer-dims", "pointer-events": "none" }, root);
+    for (const d of dimensions) {
+      if (d.axis === "h") {
+        const y = ty(d.y);
+        const x1 = tx(d.x1);
+        const x2 = tx(d.x2);
+        el("line", { x1, y1: y, x2, y2: y, stroke: "#64748b", "stroke-width": 1 }, g);
+        el("line", { x1, y1: y - 4, x2: x1, y2: y + 4, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        el("line", { x1: x2, y1: y - 4, x2: x2, y2: y + 4, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        drawTick(g, x1, y);
+        drawTick(g, x2, y);
+
+        const textY = d.side === "bottom" ? y + 12 : y - 5;
+        const lbl = el("text", {
+          x: (x1 + x2) / 2, y: textY,
+          fill: "#334155", "font-size": 9.2, "font-weight": 650,
+          "text-anchor": "middle",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.85)", "stroke-width": 3, "stroke-linejoin": "round",
+        }, g);
+        lbl.textContent = d.text;
+      } else {
+        const x = tx(d.x);
+        const y1 = ty(d.y1);
+        const y2 = ty(d.y2);
+        el("line", { x1: x, y1, x2: x, y2, stroke: "#64748b", "stroke-width": 1 }, g);
+        el("line", { x1: x - 4, y1, x2: x + 4, y2: y1, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        el("line", { x1: x - 4, y1: y2, x2: x + 4, y2: y2, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        drawTick(g, x, y1);
+        drawTick(g, x, y2);
+
+        const lbl = el("text", {
+          x: x + (d.side === "left" ? -7 : 7),
+          y: (y1 + y2) / 2 + 3,
+          fill: "#334155", "font-size": 9.2, "font-weight": 650,
+          "text-anchor": d.side === "left" ? "end" : "start",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.85)", "stroke-width": 3, "stroke-linejoin": "round",
+        }, g);
+        lbl.textContent = d.text;
+      }
+    }
+  }
+
+  function drawNorthArrow(root, widthM) {
+    const cx = PAD_X + widthM * SCALE + 62;
+    const cy = 46;
+    const g = el("g", { id: "layer-north", transform: `translate(${cx}, ${cy})`, "pointer-events": "none" }, root);
+    el("circle", { cx: 0, cy: 0, r: 20, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 1.2 }, g);
+    el("polygon", { points: "0,-15 5.5,5 0,1.5", fill: "#0f172a" }, g);
+    el("polygon", { points: "0,-15 -5.5,5 0,1.5", fill: "#94a3b8" }, g);
+    const t = el("text", {
+      x: 0, y: 31, "text-anchor": "middle",
+      fill: "#0f172a", "font-size": 10.5, "font-weight": 800,
+    }, g);
+    t.textContent = "N";
+  }
+
+  function drawScaleBar(root, heightM) {
+    const startX = PAD_X;
+    const baseY = PAD_Y + heightM * SCALE + 64;
+    const g = el("g", { id: "layer-scale", "pointer-events": "none" }, root);
+    const segW = SCALE; // 1 metro
+
+    for (let i = 0; i < 3; i++) {
+      el("rect", {
+        x: startX + i * segW, y: baseY, width: segW, height: 6,
+        fill: i % 2 === 0 ? "#1e293b" : "#ffffff",
+        stroke: "#1e293b", "stroke-width": 1,
+      }, g);
+    }
+    for (let i = 0; i <= 3; i++) {
+      const lbl = el("text", {
+        x: startX + i * segW, y: baseY - 4,
+        fill: "#475569", "font-size": 8.5, "font-weight": 650,
+        "text-anchor": "middle",
+      }, g);
+      lbl.textContent = i === 3 ? "3 m" : `${i}`;
+    }
+    const caption = el("text", {
+      x: startX + 3 * segW + 10, y: baseY + 5,
+      fill: "#64748b", "font-size": 8.5, "font-weight": 600,
+    }, g);
+    caption.textContent = "Escala gráfica (1 cuadro = 1.00 m)";
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.COORDS = { SCALE, PAD_X, PAD_Y, tx, ty, toMeters };
+  window.CasaPlan.svgUtils = { el, addTitle, wireInteractive };
+  window.CasaPlan.renderPlan = function renderPlan(svgEl, data, callbacks = {}) {
+    svgEl.innerHTML = "";
+    const totalW = data.lot.widthM * SCALE + PAD_X * 2 + 24;
+    const totalH = data.lot.heightM * SCALE + PAD_Y * 2 + 12;
+    svgEl.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+
+    drawDefs(svgEl);
+    drawContextStrips(svgEl, data.lot);
+    drawGrid(svgEl, data.lot.widthM, data.lot.heightM);
+    drawLot(svgEl, data.lot);
+    drawRooms(svgEl, data.rooms, data.houseFootprint, callbacks);
+    drawWalls(svgEl, data.walls);
+    drawOfficialCadastreShadow(svgEl, data.officialCadastre, callbacks);
+    drawColumns(svgEl, data.columns, callbacks);
+    drawExteriorObjects(svgEl, data.exteriorObjects, callbacks);
+    drawSanitary(svgEl, data.sanitary, callbacks);
+    drawElectric(svgEl, data.electric, callbacks);
+    drawDimensions(svgEl, data.dimensions);
+    drawNorthArrow(svgEl, data.lot.widthM);
+    drawScaleBar(svgEl, data.lot.heightM);
+
+    // Capa reservada al tope para herramientas interactivas (regla de medición)
+    el("g", { id: "layer-measure", "pointer-events": "none" }, svgEl);
+  };
+})();
+
+</script>
+<script>
+/**
+ * Renderizador SVG modular para el Plano Hidrosanitario.
+ * Reutiliza window.CasaPlan.COORDS y window.CasaPlan.svgUtils.
+ * Expone window.CasaPlan.renderSanitaryPlanLayer.
+ */
+(function () {
+  const NETWORK_STYLES = {
+    potable: {
+      layerId: "layer-san-potable",
+      label: "Agua potable (fría)",
+      color: "#0284c7",
+      strokeWidth: 2.6,
+      badgeBg: "#e0f2fe",
+    },
+    greywater: {
+      layerId: "layer-san-greywater",
+      label: "Aguas grises / jabonosas",
+      color: "#0d9488",
+      strokeWidth: 3.1,
+      badgeBg: "#ccfbf1",
+    },
+    blackwater: {
+      layerId: "layer-san-blackwater",
+      label: "Aguas negras / fecales",
+      color: "#b45309",
+      strokeWidth: 4.0,
+      badgeBg: "#fef3c7",
+    },
+  };
+
+  function statusTag(status) {
+    if (status === "confirmado") return "Confirmado en sitio";
+    if (status === "pendiente") return "Recomendación / pendiente";
+    return "Esquemático (por verificar)";
+  }
+
+  function toPolylinePoints(points, tx, ty) {
+    return points.map((p) => `${tx(p[0])},${ty(p[1])}`).join(" ");
+  }
+
+  function drawFlowArrow(parent, p1, p2, color, tx, ty, el) {
+    const x1 = tx(p1[0]);
+    const y1 = ty(p1[1]);
+    const x2 = tx(p2[0]);
+    const y2 = ty(p2[1]);
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 22) return;
+
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+    el("polygon", {
+      points: "5,0 -3.5,-3.2 -2,0 -3.5,3.2",
+      fill: color,
+      stroke: "#ffffff",
+      "stroke-width": 0.7,
+      transform: `translate(${mx}, ${my}) rotate(${angle})`,
+      "pointer-events": "none",
+    }, parent);
+  }
+
+  function drawPipe(parent, pipe, netStyle, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+    const grp = el("g", { class: "symbol-item san-pipe" }, parent);
+    const isDashed = pipe.status !== "confirmado";
+    const dash = isDashed ? "7 4" : "";
+
+    const pts = toPolylinePoints(pipe.points, tx, ty);
+    // Área invisible amplia para facilitar hover/clic
+    el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: "transparent",
+      "stroke-width": 12,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }, grp);
+
+    // Halo blanco para legibilidad sobre muros o cotas
+    el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: "rgba(255,255,255,0.85)",
+      "stroke-width": netStyle.strokeWidth + 2.4,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "pointer-events": "none",
+    }, grp);
+
+    el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: netStyle.color,
+      "stroke-width": netStyle.strokeWidth,
+      "stroke-dasharray": dash,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }, grp);
+
+    // Ramales secundarios (ej. derivaciones en baño)
+    for (const branch of pipe.branches || []) {
+      const bPts = toPolylinePoints(branch, tx, ty);
+      el("polyline", {
+        points: bPts,
+        fill: "none",
+        stroke: netStyle.color,
+        "stroke-width": Math.max(netStyle.strokeWidth - 0.5, 2),
+        "stroke-dasharray": dash,
+        "stroke-linecap": "round",
+      }, grp);
+    }
+
+    // Flechas de sentido de flujo en los tramos principales
+    for (let i = 0; i < pipe.points.length - 1; i++) {
+      drawFlowArrow(grp, pipe.points[i], pipe.points[i + 1], netStyle.color, tx, ty, el);
+    }
+
+    if (pipe.label) {
+      const lx = tx(pipe.label.x);
+      const ly = ty(pipe.label.y);
+      const t = el("text", {
+        x: lx,
+        y: ly,
+        fill: netStyle.color,
+        "font-size": 8.4,
+        "font-weight": 750,
+        "text-anchor": "middle",
+        "paint-order": "stroke",
+        stroke: "rgba(255,255,255,0.95)",
+        "stroke-width": 3.2,
+        "stroke-linejoin": "round",
+        transform: pipe.label.rotate ? `rotate(${pipe.label.rotate} ${lx} ${ly})` : "",
+        "pointer-events": "none",
+      }, grp);
+      t.textContent = pipe.label.text;
+    }
+
+    wireInteractive(grp, {
+      id: pipe.id,
+      category: `${netStyle.label} · ${statusTag(pipe.status)}`,
+      badgeColor: netStyle.color,
+      name: pipe.name,
+      dimensions: `${pipe.diameter} · ${pipe.material}`,
+      note: pipe.note,
+    }, callbacks);
+  }
+
+  function drawNode(parent, node, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+    const cx = tx(node.x);
+    const cy = ty(node.y);
+    const grp = el("g", { class: "symbol-item san-node" }, parent);
+
+    let badgeColor = "#0284c7";
+    let category = "Punto sanitario";
+
+    if (node.kind === "meter") {
+      badgeColor = "#0284c7";
+      category = `Agua potable · ${statusTag(node.status)}`;
+      el("rect", {
+        x: cx - 9, y: cy - 7, width: 18, height: 14, rx: 3,
+        fill: "#0284c7", stroke: "#ffffff", "stroke-width": 1.6,
+      }, grp);
+      const t = el("text", {
+        x: cx, y: cy + 3, fill: "#ffffff", "font-size": 7.5, "font-weight": 800, "text-anchor": "middle",
+      }, grp);
+      t.textContent = "M";
+      const lbl = el("text", {
+        x: cx + 12, y: cy + 3, fill: "#0369a1", "font-size": 8.6, "font-weight": 750,
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.94)", "stroke-width": 2.8,
+      }, grp);
+      lbl.textContent = "Medidor";
+    } else if (node.kind === "manhole") {
+      badgeColor = "#b45309";
+      category = `Registro exterior · ${statusTag(node.status)}`;
+      el("circle", { cx, cy, r: 8.5, fill: "#ffffff", stroke: "#b45309", "stroke-width": 2.2 }, grp);
+      el("circle", { cx, cy, r: 4, fill: "#fef3c7", stroke: "#b45309", "stroke-width": 1 }, grp);
+      const lbl = el("text", {
+        x: cx, y: cy + 17, fill: "#92400e", "font-size": 8.5, "font-weight": 800, "text-anchor": "middle",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.94)", "stroke-width": 2.8,
+      }, grp);
+      lbl.textContent = node.code;
+    } else if (node.kind === "manhole-square") {
+      badgeColor = "#b45309";
+      category = `Registro en patio · ${statusTag(node.status)}`;
+      el("rect", {
+        x: cx - 8.5, y: cy - 8.5, width: 17, height: 17, rx: 2,
+        fill: "#ffffff", stroke: "#b45309", "stroke-width": 2.2,
+      }, grp);
+      el("rect", {
+        x: cx - 4, y: cy - 4, width: 8, height: 8, rx: 1,
+        fill: "#fef3c7", stroke: "#b45309", "stroke-width": 1,
+      }, grp);
+      const lbl = el("text", {
+        x: cx, y: cy + 18, fill: "#92400e", "font-size": 8.2, "font-weight": 800, "text-anchor": "middle",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.94)", "stroke-width": 2.8,
+      }, grp);
+      lbl.textContent = node.code;
+    } else if (node.kind === "laundry") {
+      badgeColor = "#0d9488";
+      category = `Lavadero · ${statusTag(node.status)}`;
+      el("circle", { cx, cy, r: 6.5, fill: "#ccfbf1", stroke: "#0d9488", "stroke-width": 1.8 }, grp);
+      el("text", {
+        x: cx, y: cy + 2.5, fill: "#0f766e", "font-size": 6.5, "font-weight": 800, "text-anchor": "middle",
+      }, grp).textContent = "S";
+    } else if (node.kind === "patio-drain") {
+      badgeColor = "#0d9488";
+      category = `Rejilla de patio · ${statusTag(node.status)}`;
+      el("circle", { cx, cy, r: 6.5, fill: "#ccfbf1", stroke: "#0d9488", "stroke-width": 1.8 }, grp);
+      el("line", { x1: cx - 4, y1: cy, x2: cx + 4, y2: cy, stroke: "#0d9488", "stroke-width": 1.1 }, grp);
+      el("line", { x1: cx, y1: cy - 4, x2: cx, y2: cy + 4, stroke: "#0d9488", "stroke-width": 1.1 }, grp);
+      const lbl = el("text", {
+        x: cx + 10, y: cy + 3, fill: "#0f766e", "font-size": 8.2, "font-weight": 750,
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.94)", "stroke-width": 2.8,
+      }, grp);
+      lbl.textContent = "Rejilla patio";
+    } else if (node.kind === "wc-point") {
+      badgeColor = "#b45309";
+      category = `Descarga Ø 4" · ${statusTag(node.status)}`;
+      el("circle", { cx, cy, r: 6.5, fill: "#fef3c7", stroke: "#b45309", "stroke-width": 2 }, grp);
+      el("circle", { cx, cy, r: 2.5, fill: "#b45309" }, grp);
+    } else if (node.kind === "trap" || node.kind === "drain") {
+      badgeColor = "#0d9488";
+      category = `Desagüe / Sifón · ${statusTag(node.status)}`;
+      el("circle", { cx, cy, r: 5.5, fill: "#ccfbf1", stroke: "#0d9488", "stroke-width": 1.8 }, grp);
+      el("text", {
+        x: cx, y: cy + 2.5, fill: "#0f766e", "font-size": 6.5, "font-weight": 800, "text-anchor": "middle",
+      }, grp).textContent = "S";
+    } else if (node.kind === "warning") {
+      badgeColor = "#dc2626";
+      category = "Pendiente / Recomendación";
+      el("circle", { cx, cy, r: 7.5, fill: "#fef2f2", stroke: "#dc2626", "stroke-width": 1.8 }, grp);
+      el("text", {
+        x: cx, y: cy + 3, fill: "#dc2626", "font-size": 9.5, "font-weight": 900, "text-anchor": "middle",
+      }, grp).textContent = "!";
+      const lbl = el("text", {
+        x: cx - 10, y: cy + 14, fill: "#b91c1c", "font-size": 8, "font-weight": 750, "text-anchor": "end",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.95)", "stroke-width": 2.8,
+      }, grp);
+      lbl.textContent = "Sin llave int.";
+    }
+
+    wireInteractive(grp, {
+      id: node.id,
+      category,
+      badgeColor,
+      name: node.name,
+      dimensions: `${node.code} · ${node.diameter}`,
+      note: node.note,
+    }, callbacks);
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.renderSanitaryPlanLayer = function renderSanitaryPlanLayer(svgEl, sanitaryData, callbacks = {}) {
+    if (!svgEl || !sanitaryData) return null;
+    const coords = window.CasaPlan.COORDS;
+    const utils = window.CasaPlan.svgUtils;
+    if (!coords || !utils) return null;
+
+    const existing = svgEl.querySelector("#layer-sanitary-plan");
+    if (existing) existing.remove();
+
+    const rootLayer = utils.el("g", { id: "layer-sanitary-plan", style: "display:none" });
+    const measureLayer = svgEl.querySelector("#layer-measure");
+    if (measureLayer) {
+      svgEl.insertBefore(rootLayer, measureLayer);
+    } else {
+      svgEl.appendChild(rootLayer);
+    }
+
+    const netGroups = {};
+    for (const [netKey, style] of Object.entries(NETWORK_STYLES)) {
+      netGroups[netKey] = utils.el("g", { id: style.layerId }, rootLayer);
+    }
+    const nodesGroup = utils.el("g", { id: "layer-san-nodes" }, rootLayer);
+
+    for (const pipe of sanitaryData.pipes || []) {
+      const style = NETWORK_STYLES[pipe.network];
+      const targetGroup = netGroups[pipe.network];
+      if (!style || !targetGroup) continue;
+      drawPipe(targetGroup, pipe, style, coords, utils, callbacks);
+    }
+
+    for (const node of sanitaryData.nodes || []) {
+      drawNode(nodesGroup, node, coords, utils, callbacks);
+    }
+
+    return rootLayer;
+  };
+})();
+
+</script>
+<script>
+/**
+ * Renderizador SVG modular para el Plano Eléctrico.
+ * Reutiliza window.CasaPlan.COORDS y window.CasaPlan.svgUtils.
+ * Soporta canalización en arcos curvos (estándar eléctrico) y offsets de etiquetas.
+ * Expone window.CasaPlan.renderElectricPlanLayer.
+ */
+(function () {
+  const ROUTE_STYLES = {
+    feeder: { color: "#d97706", width: 2.8, dash: "7 4", label: "Alimentador / Acometida" },
+    circuit: { color: "#2563eb", width: 1.9, dash: "5 3", label: "Circuito derivado" },
+    power220: { color: "#dc2626", width: 2.1, dash: "6 3", label: "Circuito dedicado 220V" },
+    control: { color: "#7c3aed", width: 1.5, dash: "3 3", label: "Retorno interruptor → luz" },
+  };
+
+  function statusTag(status) {
+    return status === "confirmado" ? "Confirmado en sitio" : "Esquemático (por verificar)";
+  }
+
+  /**
+   * Construye un path SVG con arcos cuadráticos suaves entre cada par de puntos.
+   * `bend` controla la curvatura perpendicular en px (positivo o negativo).
+   */
+  function buildCurvedPath(points, tx, ty, bend = 18) {
+    if (!points || points.length < 2) return "";
+    const pts = points.map((p) => ({ x: tx(p[0]), y: ty(p[1]) }));
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i];
+      const b = pts[i + 1];
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len;
+      const ny = dx / len;
+      // Escala suave para tramos cortos vs largos
+      const arc = Math.sign(bend) * Math.min(Math.abs(bend), len * 0.28);
+      const cx = (a.x + b.x) / 2 + nx * arc;
+      const cy = (a.y + b.y) / 2 + ny * arc;
+      d += ` Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function buildStraightPath(points, tx, ty) {
+    return points
+      .map((p, idx) => `${idx === 0 ? "M" : "L"} ${tx(p[0]).toFixed(1)} ${ty(p[1]).toFixed(1)}`)
+      .join(" ");
+  }
+
+  function drawRoutes(parent, routes, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+
+    for (const route of routes || []) {
+      const style = ROUTE_STYLES[route.kind] || ROUTE_STYLES.circuit;
+      const dash = route.status === "confirmado" ? "" : style.dash;
+      const d = route.curved
+        ? buildCurvedPath(route.points, tx, ty, route.bend ?? 18)
+        : buildStraightPath(route.points, tx, ty);
+
+      const grp = el("g", { class: "symbol-item elec-route" }, parent);
+
+      el("path", {
+        d,
+        fill: "none",
+        stroke: "transparent",
+        "stroke-width": 11,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      }, grp);
+
+      el("path", {
+        d,
+        fill: "none",
+        stroke: "rgba(255,255,255,0.82)",
+        "stroke-width": style.width + 2.0,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "pointer-events": "none",
+      }, grp);
+
+      el("path", {
+        d,
+        fill: "none",
+        stroke: style.color,
+        "stroke-width": style.width,
+        "stroke-dasharray": dash,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      }, grp);
+
+      wireInteractive(
+        grp,
+        {
+          id: route.id,
+          category: `${style.label} · ${statusTag(route.status)}`,
+          badgeColor: style.color,
+          name: route.name,
+          dimensions: route.spec || "",
+          note: route.note || "",
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawNodes(parent, nodes, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+
+    for (const node of nodes || []) {
+      const cx = tx(node.x);
+      const cy = ty(node.y);
+      const grp = el("g", { class: "symbol-item elec-node" }, parent);
+
+      if (node.kind === "meter") {
+        el("circle", {
+          cx, cy, r: 9.5,
+          fill: "#fef3c7", stroke: "#b45309", "stroke-width": 2,
+        }, grp);
+        const t = el("text", {
+          x: cx, y: cy + 3.2,
+          fill: "#92400e", "font-size": 9, "font-weight": 800, "text-anchor": "middle",
+        }, grp);
+        t.textContent = node.code || "M";
+      } else {
+        el("rect", {
+          x: cx - 10, y: cy - 7, width: 20, height: 14, rx: 2.5,
+          fill: "#fef3c7", stroke: "#d97706", "stroke-width": 2,
+        }, grp);
+        el("line", {
+          x1: cx - 7, y1: cy - 3, x2: cx + 7, y2: cy + 3,
+          stroke: "#b45309", "stroke-width": 1.4,
+        }, grp);
+        const lbl = el("text", {
+          x: cx, y: cy - 11,
+          fill: "#92400e", "font-size": 8.5, "font-weight": 800, "text-anchor": "middle",
+        }, grp);
+        lbl.textContent = node.code || "TD";
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: node.id,
+          category: `Nodo eléctrico · ${statusTag(node.status)}`,
+          badgeColor: "#d97706",
+          name: node.name,
+          dimensions: `${node.code} · X ${node.x.toFixed(2)} m, Y ${node.y.toFixed(2)} m`,
+          note: node.note || "",
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawLights(parent, lights, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+
+    for (const lt of lights || []) {
+      const cx = tx(lt.x);
+      const cy = ty(lt.y);
+      const grp = el("g", { class: "symbol-item elec-light" }, parent);
+
+      el("circle", { cx, cy, r: 10, fill: "rgba(250, 204, 21, 0.25)", stroke: "none" }, grp);
+      el("circle", { cx, cy, r: 6.5, fill: "#fef08a", stroke: "#ca8a04", "stroke-width": 1.8 }, grp);
+      el("line", { x1: cx - 4.5, y1: cy - 4.5, x2: cx + 4.5, y2: cy + 4.5, stroke: "#a16207", "stroke-width": 1.3 }, grp);
+      el("line", { x1: cx + 4.5, y1: cy - 4.5, x2: cx - 4.5, y2: cy + 4.5, stroke: "#a16207", "stroke-width": 1.3 }, grp);
+
+      if (lt.code) {
+        const lbl = el("text", {
+          x: cx + (lt.labelDx || 0),
+          y: cy + (lt.labelDy ?? -9.5),
+          fill: "#854d0e", "font-size": 8, "font-weight": 700, "text-anchor": "middle",
+        }, grp);
+        lbl.textContent = lt.code;
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: lt.id,
+          category: `Luminaria · ${lt.circuit || "Sin circuito"}`,
+          badgeColor: "#ca8a04",
+          name: lt.name,
+          dimensions: `${lt.code || "L"} · X ${lt.x.toFixed(2)} m, Y ${lt.y.toFixed(2)} m`,
+          note: lt.note || "",
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawSwitches(parent, switches, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+
+    for (const sw of switches || []) {
+      const cx = tx(sw.x);
+      const cy = ty(sw.y);
+      const grp = el("g", { class: "symbol-item elec-switch" }, parent);
+
+      el("circle", { cx, cy, r: 5.5, fill: "#ffffff", stroke: "#7c3aed", "stroke-width": 1.8 }, grp);
+      el("line", { x1: cx + 3.5, y1: cy - 3.5, x2: cx + 9, y2: cy - 9, stroke: "#7c3aed", "stroke-width": 1.6 }, grp);
+      if (sw.kind === "doble") {
+        el("line", { x1: cx + 5.5, y1: cy - 1.5, x2: cx + 10.5, y2: cy - 6.5, stroke: "#7c3aed", "stroke-width": 1.4 }, grp);
+      }
+
+      const tag = sw.code || "S";
+      const lbl = el("text", {
+        x: cx + (sw.labelDx ?? -11),
+        y: cy + (sw.labelDy ?? 3),
+        fill: "#5b21b6", "font-size": 8, "font-weight": 800, "text-anchor": "middle",
+      }, grp);
+      lbl.textContent = tag;
+
+      const ctrlText = sw.controls && sw.controls.length ? `Controla: ${sw.controls.join(", ")}` : "";
+      wireInteractive(
+        grp,
+        {
+          id: sw.id,
+          category: `Encendido (${sw.kind || "simple"})`,
+          badgeColor: "#7c3aed",
+          name: sw.name,
+          dimensions: `${tag} · X ${sw.x.toFixed(2)} m, Y ${sw.y.toFixed(2)} m`,
+          note: [ctrlText, sw.note].filter(Boolean).join(" · "),
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawOutlets(parent, outlets, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+
+    for (const out of outlets || []) {
+      const cx = tx(out.x);
+      const cy = ty(out.y);
+      const grp = el("g", { class: "symbol-item elec-outlet" }, parent);
+      const color = out.kind === "220v" ? "#dc2626" : "#0284c7";
+
+      el("circle", { cx, cy, r: 5.5, fill: "#ffffff", stroke: color, "stroke-width": 1.8 }, grp);
+      el("line", { x1: cx - 2, y1: cy - 2.5, x2: cx - 2, y2: cy + 2.5, stroke: color, "stroke-width": 1.3 }, grp);
+      el("line", { x1: cx + 2, y1: cy - 2.5, x2: cx + 2, y2: cy + 2.5, stroke: color, "stroke-width": 1.3 }, grp);
+
+      if (out.code) {
+        const lbl = el("text", {
+          x: cx + (out.labelDx ?? 12),
+          y: cy + (out.labelDy ?? 3),
+          fill: color, "font-size": 7.8, "font-weight": 700, "text-anchor": "middle",
+        }, grp);
+        lbl.textContent = out.code;
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: out.id,
+          category: `Tomacorriente (${(out.kind || "110v").toUpperCase()})`,
+          badgeColor: color,
+          name: out.name,
+          dimensions: `${out.code || "T"} · X ${out.x.toFixed(2)} m, Y ${out.y.toFixed(2)} m`,
+          note: [out.circuit, out.note].filter(Boolean).join(" · "),
+        },
+        callbacks
+      );
+    }
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.renderElectricPlanLayer = function renderElectricPlanLayer(svgEl, data, callbacks = {}) {
+    const { COORDS, svgUtils } = window.CasaPlan;
+    if (!svgEl || !data || !COORDS || !svgUtils) return;
+
+    const { el } = svgUtils;
+    const anchor = svgEl.querySelector("#layer-measure");
+    const root = el("g", { id: "layer-electric-plan" }, null);
+    if (anchor) {
+      svgEl.insertBefore(root, anchor);
+    } else {
+      svgEl.appendChild(root);
+    }
+
+    const routesLayer = el("g", { id: "layer-elec-routes" }, root);
+    const lightsLayer = el("g", { id: "layer-elec-lights" }, root);
+    const switchesLayer = el("g", { id: "layer-elec-switches" }, root);
+    const outletsLayer = el("g", { id: "layer-elec-outlets" }, root);
+    const panelLayer = el("g", { id: "layer-elec-panel" }, root);
+
+    drawRoutes(routesLayer, data.routes, COORDS, svgUtils, callbacks);
+    drawLights(lightsLayer, data.lights, COORDS, svgUtils, callbacks);
+    drawSwitches(switchesLayer, data.switches, COORDS, svgUtils, callbacks);
+    drawOutlets(outletsLayer, data.outlets, COORDS, svgUtils, callbacks);
+    drawNodes(panelLayer, data.nodes, COORDS, svgUtils, callbacks);
+  };
+})();
+
+</script>
+<script>
+/**
+ * Módulo de zoom y paneo (SVG viewBox) usando getScreenCTM() para precisión 1:1
+ * independiente de preserveAspectRatio o letterboxing.
+ * Soporta rueda del mouse, arrastrar con umbral de movimiento, botones y atajos (+ / - / 0).
+ */
+(function () {
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initPanZoom = function initPanZoom(svgEl, opts = {}) {
+    const { zoomInBtn, zoomOutBtn, resetBtn, labelEl, isPanBlocked } = opts;
+    const baseAttr = svgEl.getAttribute("viewBox");
+    if (!baseAttr) return null;
+    const [bx, by, bw, bh] = baseAttr.split(/\s+/).map(Number);
+
+    const DRAG_THRESHOLD_PX = 4;
+
+    const state = {
+      scale: 1,
+      minScale: 0.65,
+      maxScale: 6,
+      x: bx,
+      y: by,
+      w: bw,
+      h: bh,
+      pointerDown: false,
+      dragging: false,
+      justDragged: false,
+      pointerId: null,
+      startClientX: 0,
+      startClientY: 0,
+      startSvgX: 0,
+      startSvgY: 0,
+      startX: bx,
+      startY: by,
+    };
+
+    function screenToSvg(clientX, clientY) {
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm) return { x: state.x + state.w / 2, y: state.y + state.h / 2 };
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const transformed = pt.matrixTransform(ctm.inverse());
+      return { x: transformed.x, y: transformed.y };
+    }
+
+    function apply() {
+      svgEl.setAttribute(
+        "viewBox",
+        `${state.x.toFixed(2)} ${state.y.toFixed(2)} ${state.w.toFixed(2)} ${state.h.toFixed(2)}`
+      );
+      if (labelEl) labelEl.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+
+    function zoomAt(factor, clientX, clientY) {
+      const nextScale = Math.min(state.maxScale, Math.max(state.minScale, state.scale * factor));
+      if (Math.abs(nextScale - state.scale) < 1e-4) return;
+
+      const focus = screenToSvg(clientX, clientY);
+      const ratio = state.scale / nextScale;
+
+      state.scale = nextScale;
+      state.w = bw / state.scale;
+      state.h = bh / state.scale;
+      state.x = focus.x - (focus.x - state.x) * ratio;
+      state.y = focus.y - (focus.y - state.y) * ratio;
+      apply();
+    }
+
+    function zoomCenter(factor) {
+      const rect = svgEl.getBoundingClientRect();
+      zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+
+    function reset() {
+      state.scale = 1;
+      state.x = bx;
+      state.y = by;
+      state.w = bw;
+      state.h = bh;
+      apply();
+    }
+
+    svgEl.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+        zoomAt(factor, e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
+
+    svgEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      if (isPanBlocked && isPanBlocked()) return;
+      state.pointerDown = true;
+      state.dragging = false;
+      state.justDragged = false;
+      state.pointerId = e.pointerId;
+      state.startClientX = e.clientX;
+      state.startClientY = e.clientY;
+      state.startX = state.x;
+      state.startY = state.y;
+    });
+
+    svgEl.addEventListener("pointermove", (e) => {
+      if (!state.pointerDown) return;
+      const dist = Math.hypot(e.clientX - state.startClientX, e.clientY - state.startClientY);
+
+      if (!state.dragging) {
+        if (dist < DRAG_THRESHOLD_PX) return;
+        state.dragging = true;
+        svgEl.classList.add("is-panning");
+        try {
+          svgEl.setPointerCapture(e.pointerId);
+        } catch (_) {
+          // Ignorar si el navegador rechaza captura en punteros sintéticos
+        }
+      }
+
+      // Escala real pantalla → SVG usando la matriz CTM actual (unidades SVG por px pantalla)
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm || ctm.a === 0 || ctm.d === 0) return;
+      const dx = (e.clientX - state.startClientX) / ctm.a;
+      const dy = (e.clientY - state.startClientY) / ctm.d;
+      state.x = state.startX - dx;
+      state.y = state.startY - dy;
+      apply();
+    });
+
+    function stopDrag(e) {
+      if (!state.pointerDown) return;
+      const wasDrag = state.dragging;
+      state.pointerDown = false;
+      state.dragging = false;
+      svgEl.classList.remove("is-panning");
+      if (e.pointerId != null && svgEl.hasPointerCapture(e.pointerId)) {
+        svgEl.releasePointerCapture(e.pointerId);
+      }
+      if (wasDrag) {
+        state.justDragged = true;
+        window.setTimeout(() => {
+          state.justDragged = false;
+        }, 0);
+      }
+    }
+
+    svgEl.addEventListener("pointerup", stopDrag);
+    svgEl.addEventListener("pointercancel", stopDrag);
+
+    // Evitar que soltar tras un paneo dispare clicks en ambientes
+    svgEl.addEventListener(
+      "click",
+      (e) => {
+        if (state.justDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+
+    if (zoomInBtn) zoomInBtn.addEventListener("click", () => zoomCenter(1.25));
+    if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => zoomCenter(1 / 1.25));
+    if (resetBtn) resetBtn.addEventListener("click", reset);
+
+    // Atajos de teclado cuando no se está escribiendo en un input
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        zoomCenter(1.25);
+      } else if (e.key === "-") {
+        e.preventDefault();
+        zoomCenter(1 / 1.25);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        reset();
+      }
+    });
+
+    apply();
+
+    return {
+      screenToSvg,
+      reset,
+      zoomIn: () => zoomCenter(1.25),
+      zoomOut: () => zoomCenter(1 / 1.25),
+      isDragging: () => state.dragging,
+    };
+  };
+})();
+
+</script>
+<script>
+/**
+ * Módulo de coordenadas en vivo (X, Y en metros) y herramienta de medición 2-puntos.
+ * Totalmente independiente del renderizador; usa window.CasaPlan.COORDS y panZoom.screenToSvg.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl }) {
+    const { COORDS } = window.CasaPlan;
+    const layer = svgEl.querySelector("#layer-measure");
+    if (!layer || !panZoom || !COORDS) return null;
+
+    const state = {
+      active: false,
+      p1: null,
+      p2: null,
+      hover: null,
+    };
+
+    function clearDrawing() {
+      layer.innerHTML = "";
+    }
+
+    function updateStatus() {
+      if (!statusEl) return;
+      if (!state.active) {
+        statusEl.textContent = "Rueda: zoom · Arrastrar: mover · Clic: inspeccionar";
+        return;
+      }
+      if (!state.p1) {
+        statusEl.textContent = "Regla activa: haz clic en el punto inicial (Esc para salir)";
+      } else if (!state.p2) {
+        statusEl.textContent = "Haz clic en el punto final para fijar la medida (Esc para cancelar)";
+      } else {
+        const dx = Math.abs(state.p2.x - state.p1.x);
+        const dy = Math.abs(state.p2.y - state.p1.y);
+        const dist = Math.hypot(dx, dy);
+        statusEl.textContent = `Medida: ${dist.toFixed(2)} m (ΔX ${dx.toFixed(2)} m · ΔY ${dy.toFixed(2)} m) — Clic para nueva medida`;
+      }
+    }
+
+    function renderMeasurement() {
+      clearDrawing();
+      if (!state.active || !state.p1) return;
+      const end = state.p2 || state.hover;
+      if (!end) {
+        el("circle", {
+          cx: COORDS.tx(state.p1.x), cy: COORDS.ty(state.p1.y), r: 4.5,
+          fill: "#e11d48", stroke: "#ffffff", "stroke-width": 1.5,
+        }, layer);
+        return;
+      }
+
+      const x1 = COORDS.tx(state.p1.x);
+      const y1 = COORDS.ty(state.p1.y);
+      const x2 = COORDS.tx(end.x);
+      const y2 = COORDS.ty(end.y);
+
+      // Guías ortogonales sutiles
+      el("line", {
+        x1, y1, x2, y2: y1,
+        stroke: "#fda4af", "stroke-width": 1, "stroke-dasharray": "3 3",
+      }, layer);
+      el("line", {
+        x1: x2, y1, x2, y2,
+        stroke: "#fda4af", "stroke-width": 1, "stroke-dasharray": "3 3",
+      }, layer);
+
+      // Línea principal de medición
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "#e11d48", "stroke-width": 2,
+        "stroke-dasharray": state.p2 ? "" : "6 3",
+      }, layer);
+
+      // Puntos extremos
+      el("circle", { cx: x1, cy: y1, r: 4.5, fill: "#e11d48", stroke: "#ffffff", "stroke-width": 1.5 }, layer);
+      el("circle", { cx: x2, cy: y2, r: 4.5, fill: "#e11d48", stroke: "#ffffff", "stroke-width": 1.5 }, layer);
+
+      // Etiqueta flotante con distancia exacta
+      const dx = Math.abs(end.x - state.p1.x);
+      const dy = Math.abs(end.y - state.p1.y);
+      const dist = Math.hypot(dx, dy);
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2 - 12;
+      const labelText = `${dist.toFixed(2)} m`;
+      const pillW = Math.max(54, labelText.length * 7.2 + 12);
+
+      el("rect", {
+        x: mx - pillW / 2, y: my - 11, width: pillW, height: 18, rx: 4,
+        fill: "#be123c", stroke: "#ffffff", "stroke-width": 1,
+      }, layer);
+      const txt = el("text", {
+        x: mx, y: my + 1.5,
+        fill: "#ffffff", "font-size": 10, "font-weight": 700, "text-anchor": "middle",
+      }, layer);
+      txt.textContent = labelText;
+    }
+
+    function setActive(next) {
+      state.active = next;
+      state.p1 = null;
+      state.p2 = null;
+      state.hover = null;
+      clearDrawing();
+      svgEl.classList.toggle("is-measuring", state.active);
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("is-active", state.active);
+        toggleBtn.setAttribute("aria-pressed", String(state.active));
+      }
+      updateStatus();
+    }
+
+    function getMeterPoint(e) {
+      const svgPt = panZoom.screenToSvg(e.clientX, e.clientY);
+      const m = COORDS.toMeters(svgPt.x, svgPt.y);
+      // Redondeo a 1 cm (0.01 m) para lectura limpia
+      return {
+        x: Math.round(m.x * 100) / 100,
+        y: Math.round(m.y * 100) / 100,
+      };
+    }
+
+    svgEl.addEventListener("pointermove", (e) => {
+      const pt = getMeterPoint(e);
+      if (coordsEl) {
+        coordsEl.textContent = `X ${pt.x.toFixed(2)} m · Y ${pt.y.toFixed(2)} m`;
+      }
+      if (state.active && state.p1 && !state.p2) {
+        state.hover = pt;
+        renderMeasurement();
+      }
+    });
+
+    svgEl.addEventListener("pointerleave", () => {
+      if (coordsEl) coordsEl.textContent = "X — · Y —";
+    });
+
+    svgEl.addEventListener("click", (e) => {
+      if (!state.active || e.defaultPrevented) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const pt = getMeterPoint(e);
+      if (!state.p1 || state.p2) {
+        state.p1 = pt;
+        state.p2 = null;
+        state.hover = pt;
+      } else {
+        state.p2 = pt;
+        state.hover = null;
+      }
+      renderMeasurement();
+      updateStatus();
+    }, true);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => setActive(!state.active));
+    }
+
+    updateStatus();
+
+    return {
+      isActive: () => state.active,
+      deactivate: () => setActive(false),
+    };
+  };
+})();
+
+</script>
+<script>
+/**
+ * Módulo de captura y fijación de coordenadas (X, Y en metros).
+ * Permite:
+ *   1. Presionar tecla 'C' sobre el plano para congelar y copiar la coordenada bajo el cursor.
+ *   2. Activar modo "Fijar X,Y" (o Shift+Clic) para colocar pines numerados (P1, P2...)
+ *      y copiar toda la lista de una sola vez.
+ * Independiente del renderizador; usa window.CasaPlan.COORDS y panZoom.screenToSvg.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {
+      // Ignorar si el navegador bloquea execCommand
+    }
+    document.body.removeChild(ta);
+  }
+
+  function formatCoord(pt) {
+    return `x: ${pt.x.toFixed(2)}, y: ${pt.y.toFixed(2)}`;
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initCoordPicker = function initCoordPicker(
+    svgEl,
+    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate }
+  ) {
+    const { COORDS } = window.CasaPlan;
+    if (!svgEl || !panZoom || !COORDS) return null;
+
+    let layer = svgEl.querySelector("#layer-pins");
+    if (!layer) {
+      layer = el("g", { id: "layer-pins", "pointer-events": "none" }, svgEl);
+    }
+
+    const state = {
+      active: false,
+      lastHover: null,
+      frozen: null,
+      pins: [],
+      nextIndex: 1,
+      toastTimer: null,
+    };
+
+    function getMeterPoint(e) {
+      const svgPt = panZoom.screenToSvg(e.clientX, e.clientY);
+      const m = COORDS.toMeters(svgPt.x, svgPt.y);
+      return {
+        x: Math.round(m.x * 100) / 100,
+        y: Math.round(m.y * 100) / 100,
+      };
+    }
+
+    function showFrozenHud(pt, copied = false) {
+      if (!pinnedHudEl) return;
+      pinnedHudEl.classList.remove("is-hidden");
+      const badge = copied ? ' <span class="hud-copied">Copiado</span>' : "";
+      pinnedHudEl.innerHTML = `Fijada: <strong>${formatCoord(pt)}</strong>${badge}`;
+      pinnedHudEl.title = "Clic para copiar nuevamente esta coordenada";
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      if (copied) {
+        state.toastTimer = setTimeout(() => {
+          if (state.frozen) showFrozenHud(state.frozen, false);
+        }, 1600);
+      }
+    }
+
+    function renderPinsOnSvg() {
+      layer.innerHTML = "";
+      for (const pin of state.pins) {
+        const cx = COORDS.tx(pin.x);
+        const cy = COORDS.ty(pin.y);
+        const g = el("g", { class: "coord-pin-marker" }, layer);
+
+        el("circle", {
+          cx,
+          cy,
+          r: 4.5,
+          fill: "#7c3aed",
+          stroke: "#ffffff",
+          "stroke-width": 1.6,
+        }, g);
+
+        const tagW = Math.max(22, pin.label.length * 6.5 + 8);
+        el("rect", {
+          x: cx + 6,
+          y: cy - 14,
+          width: tagW,
+          height: 14,
+          rx: 4,
+          fill: "#5b21b6",
+          stroke: "#ffffff",
+          "stroke-width": 0.9,
+        }, g);
+
+        const txt = el("text", {
+          x: cx + 6 + tagW / 2,
+          y: cy - 4,
+          fill: "#ffffff",
+          "font-size": 9,
+          "font-weight": 700,
+          "text-anchor": "middle",
+        }, g);
+        txt.textContent = pin.label;
+      }
+    }
+
+    function renderTray() {
+      if (!trayEl) return;
+      if (state.pins.length === 0) {
+        trayEl.classList.add("is-hidden");
+        trayEl.innerHTML = "";
+        return;
+      }
+
+      trayEl.classList.remove("is-hidden");
+      const chips = state.pins
+        .map(
+          (p) => `
+          <span class="pin-chip" data-pin-id="${p.id}" title="Clic para copiar ${p.label}">
+            <strong>${p.label}</strong> ${formatCoord(p)}
+            <button type="button" class="pin-del" data-del-id="${p.id}" aria-label="Quitar ${p.label}">×</button>
+          </span>`
+        )
+        .join("");
+
+      trayEl.innerHTML = `
+        <div class="pin-tray-list">${chips}</div>
+        <div class="pin-tray-actions">
+          <button type="button" id="btn-pins-copy-all" class="pin-action-btn is-primary">Copiar todos (${state.pins.length})</button>
+          <button type="button" id="btn-pins-clear" class="pin-action-btn">Limpiar</button>
+        </div>
+      `;
+
+      trayEl.querySelectorAll(".pin-chip").forEach((chip) => {
+        chip.addEventListener("click", (ev) => {
+          if (ev.target.closest(".pin-del")) return;
+          const id = Number(chip.dataset.pinId);
+          const pin = state.pins.find((p) => p.id === id);
+          if (!pin) return;
+          const text = `${pin.label}: ${formatCoord(pin)}`;
+          copyText(text);
+          showFrozenHud(pin, true);
+        });
+      });
+
+      trayEl.querySelectorAll(".pin-del").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const id = Number(btn.dataset.delId);
+          state.pins = state.pins.filter((p) => p.id !== id);
+          renderPinsOnSvg();
+          renderTray();
+        });
+      });
+
+      const copyAllBtn = trayEl.querySelector("#btn-pins-copy-all");
+      if (copyAllBtn) {
+        copyAllBtn.addEventListener("click", () => {
+          const lines = state.pins.map((p) => `${p.label}: ${formatCoord(p)}`).join("\n");
+          copyText(lines);
+          copyAllBtn.textContent = "¡Copiado!";
+          setTimeout(() => {
+            if (copyAllBtn) copyAllBtn.textContent = `Copiar todos (${state.pins.length})`;
+          }, 1400);
+        });
+      }
+
+      const clearBtn = trayEl.querySelector("#btn-pins-clear");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", clearPins);
+      }
+    }
+
+    function addPin(pt) {
+      const pin = {
+        id: Date.now() + Math.random(),
+        label: `P${state.nextIndex++}`,
+        x: pt.x,
+        y: pt.y,
+      };
+      state.pins.push(pin);
+      state.frozen = pt;
+      showFrozenHud(pt, true);
+      copyText(`${pin.label}: ${formatCoord(pin)}`);
+      renderPinsOnSvg();
+      renderTray();
+    }
+
+    function clearPins() {
+      state.pins = [];
+      state.nextIndex = 1;
+      renderPinsOnSvg();
+      renderTray();
+    }
+
+    function setActive(next) {
+      state.active = next;
+      if (state.active && typeof onActivate === "function") {
+        onActivate();
+      }
+      svgEl.classList.toggle("is-pinning", state.active);
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("is-active", state.active);
+        toggleBtn.setAttribute("aria-pressed", String(state.active));
+      }
+      if (statusEl) {
+        statusEl.textContent = state.active
+          ? "Modo Fijar X,Y: clic para poner pin (P1, P2...) · Tecla C copia sin clic · Esc para salir"
+          : "Rueda: zoom · Arrastrar: mover · Clic: inspeccionar · Tecla C: fijar y copiar X,Y";
+      }
+    }
+
+    svgEl.addEventListener("pointermove", (e) => {
+      state.lastHover = getMeterPoint(e);
+    });
+
+    svgEl.addEventListener("pointerleave", () => {
+      state.lastHover = null;
+    });
+
+    svgEl.addEventListener(
+      "click",
+      (e) => {
+        const shouldPin = state.active || e.shiftKey;
+        if (!shouldPin || e.defaultPrevented) return;
+        e.preventDefault();
+        e.stopPropagation();
+        addPin(getMeterPoint(e));
+      },
+      true
+    );
+
+    if (pinnedHudEl) {
+      pinnedHudEl.addEventListener("click", () => {
+        if (!state.frozen) return;
+        copyText(formatCoord(state.frozen));
+        showFrozenHud(state.frozen, true);
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => setActive(!state.active));
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if ((e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (!state.lastHover) return;
+        state.frozen = { ...state.lastHover };
+        copyText(formatCoord(state.frozen));
+        showFrozenHud(state.frozen, true);
+      }
+    });
+
+    return {
+      isActive: () => state.active,
+      deactivate: () => setActive(false),
+      clearPins,
+    };
+  };
+})();
+
+</script>
+<script>
+/**
+ * Orquestador principal de la vista interactiva del plano.
+ * Coordina renderizado arquitectónico y sanitario, selector de vista,
+ * zoom/paneo, regla de medición, capas, tabla resumen e inspector.
+ */
+(function () {
+  const {
+    ESTADO_ACTUAL_DATA,
+    PLANO_SANITARIO_DATA,
+    PLANO_ELECTRICO_DATA,
+    renderPlan,
+    renderSanitaryPlanLayer,
+    renderElectricPlanLayer,
+    initPanZoom,
+    initMeasureTool,
+    initCoordPicker,
+  } = window.CasaPlan;
+
+  const ARCH_LEGEND = [
+    { color: "#1e293b", text: "Muro existente (bloque 0.09 m)" },
+    { color: "#dc2626", text: "Columna / pilar visible (C1–C9)" },
+    { color: "#0284c7", text: "Agua potable / sanitario / registro" },
+    { color: "#d97706", text: "Tablero eléctrico / medidor luz" },
+    { color: "#edf5e3", text: "Patio en L / retiros exteriores" },
+    {
+      color: "rgba(124,58,237,0.16)",
+      border: "#7c3aed",
+      text: "Sombra catastro oficial (8.50 × 12.00 m · +0.47 m Este)",
+    },
+  ];
+
+  const SANITARY_LEGEND = [
+    { color: "#0284c7", text: "Agua potable fría (Ø 3/4\" acometida · Ø 1/2\" ramales)" },
+    { color: "#0d9488", text: "Aguas grises / jabonosas (Ø 2\" · S ≈ 2%)" },
+    { color: "#b45309", text: "Aguas negras / fecales (Ø 4\" · S ≈ 1.5–2%)" },
+    { color: "#ffffff", border: "#b45309", text: "Cajas de registro exteriores (CR-1 y CR-2)" },
+    { color: "#ccfbf1", border: "#0d9488", text: "Sifón / rejilla / punto de descarga" },
+    { color: "#fef2f2", border: "#dc2626", text: "Trazo continuo = confirmado · Segmentado = esquemático" },
+  ];
+
+  const ELECTRIC_LEGEND = [
+    { color: "#fef3c7", border: "#d97706", text: "Medidor (M) y Tablero de breakers (TD-1)" },
+    { color: "#fef08a", border: "#ca8a04", text: "Luminarias (plafón / foco / aplique)" },
+    { color: "#ffffff", border: "#7c3aed", text: "Encendidos / interruptores (S1, S2...)" },
+    { color: "#ffffff", border: "#0284c7", text: "Tomacorrientes 110V (azul) / 220V (rojo)" },
+    { color: "#d97706", text: "Acometida y circuitos (continuo = confirmado · segmentado = esquemático)" },
+  ];
+
+  const uiState = {
+    viewMode: "arch", // "arch" | "sanitary"
+    pinnedItem: null,
+    hoveredItem: null,
+  };
+
+  function buildRoomItem(r) {
+    return {
+      id: r.id,
+      category: r.exterior ? "Retiro exterior" : "Ambiente interior",
+      badgeColor: r.exterior ? "#4d7c0f" : "#1d4ed8",
+      name: r.name,
+      dimensions: `${r.w.toFixed(2)} m (E–O) × ${r.h.toFixed(2)} m (N–S)`,
+      areaM2: (r.w * r.h).toFixed(2),
+      exterior: !!r.exterior,
+      note: r.note,
+    };
+  }
+
+  function buildSanitaryNodeItem(node) {
+    const colorMap = {
+      meter: "#0284c7",
+      manhole: "#b45309",
+      "manhole-square": "#b45309",
+      "wc-point": "#b45309",
+      trap: "#0d9488",
+      drain: "#0d9488",
+      laundry: "#0d9488",
+      "patio-drain": "#0d9488",
+      warning: "#dc2626",
+    };
+    return {
+      id: node.id,
+      category: node.status === "confirmado" ? "Punto sanitario · Confirmado" : "Punto sanitario",
+      badgeColor: colorMap[node.kind] || "#0284c7",
+      name: node.name,
+      dimensions: `${node.code} · ${node.diameter}`,
+      note: node.note,
+    };
+  }
+
+  function syncSelectionHighlight() {
+    const activeId = uiState.pinnedItem ? uiState.pinnedItem.id : null;
+    document.querySelectorAll(".interactive-item.is-selected").forEach((n) => n.classList.remove("is-selected"));
+    document.querySelectorAll("#summary-body tr.is-selected").forEach((n) => n.classList.remove("is-selected"));
+
+    if (!activeId) return;
+    const svgNode = document.querySelector(`[data-item-id="${activeId}"]`);
+    if (svgNode) svgNode.classList.add("is-selected");
+    const rowNode = document.querySelector(`#summary-body tr[data-row-id="${activeId}"]`);
+    if (rowNode) rowNode.classList.add("is-selected");
+  }
+
+  function renderInspector() {
+    const box = document.getElementById("inspector");
+    const item = uiState.hoveredItem || uiState.pinnedItem;
+
+    if (!item) {
+    box.style.borderLeftColor =
+      uiState.viewMode === "sanitary" ? "#0284c7" : uiState.viewMode === "electric" ? "#d97706" : "#94a3b8";
+    if (uiState.viewMode === "sanitary") {
+      box.innerHTML = `
+        <strong>Inspector hidrosanitario</strong>
+        <div class="info-note">Pasa el cursor o haz clic sobre cualquier tubería, sifón, caja de registro o aparato para ver diámetro, pendiente y estado.</div>
+      `;
+    } else if (uiState.viewMode === "electric") {
+      box.innerHTML = `
+        <strong>Inspector eléctrico</strong>
+        <div class="info-note">Pasa el cursor o haz clic sobre el medidor, tablero, encendidos o luminarias. Usa <strong>Fijar X,Y</strong> o la tecla <strong>C</strong> para capturar coordenadas.</div>
+      `;
+    } else {
+      box.innerHTML = `
+        <strong>Inspector del plano</strong>
+        <div class="info-note">Pasa el cursor o haz clic sobre cualquier ambiente, pilar, mueble sanitario o punto eléctrico para ver sus datos.</div>
+      `;
+    }
+      return;
+    }
+
+    const isPinned = uiState.pinnedItem && uiState.pinnedItem.id === item.id;
+    const altura = ESTADO_ACTUAL_DATA.meta.alturaLibreM;
+    const areaChunk = item.areaM2
+      ? ` · ${item.areaM2} m²${!item.exterior ? ` (${(Number(item.areaM2) * altura).toFixed(1)} m³)` : ""}`
+      : "";
+
+    box.style.borderLeftColor = item.badgeColor || "#1d4ed8";
+    box.innerHTML = `
+      <div class="info-header">
+        <span class="info-badge" style="background:${item.badgeColor || "#1d4ed8"}">${item.category || "Elemento"}</span>
+        ${isPinned ? '<button type="button" class="btn-unpin" id="btn-unpin">Soltar (Esc)</button>' : ""}
+      </div>
+      <strong>${item.name}</strong>
+      <div class="info-meta">${item.dimensions || ""}${areaChunk}</div>
+      <div class="info-note">${item.note || ""}</div>
+    `;
+
+    const unpinBtn = document.getElementById("btn-unpin");
+    if (unpinBtn) {
+      unpinBtn.addEventListener("click", () => {
+        uiState.pinnedItem = null;
+        uiState.hoveredItem = null;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    }
+  }
+
+  function renderLegend(items) {
+    const legendEl = document.getElementById("legend-list");
+    if (!legendEl) return;
+    legendEl.innerHTML = items
+      .map((item) => {
+        const borderRule = item.border ? `;border-color:${item.border}` : "";
+        return `<li><span class="swatch" style="background:${item.color}${borderRule}"></span>${item.text}</li>`;
+      })
+      .join("");
+  }
+
+  function wireSummaryRowEvents(rowsData, itemBuilder) {
+    const tbody = document.getElementById("summary-body");
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      const entry = rowsData.find((r) => r.id === tr.dataset.rowId);
+      if (!entry) return;
+      const item = itemBuilder(entry);
+      tr.addEventListener("mouseenter", () => {
+        uiState.hoveredItem = item;
+        renderInspector();
+      });
+      tr.addEventListener("mouseleave", () => {
+        uiState.hoveredItem = null;
+        renderInspector();
+      });
+      tr.addEventListener("click", () => {
+        uiState.pinnedItem = uiState.pinnedItem && uiState.pinnedItem.id === item.id ? null : item;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    });
+  }
+
+  function populateArchSidebar(data) {
+    const interiorRooms = data.rooms.filter((r) => !r.exterior);
+    const netInteriorM2 = interiorRooms.reduce((sum, r) => sum + r.w * r.h, 0);
+    const lotM2 = data.meta.areaCatastralM2;
+    const builtApproxM2 = data.meta.areaTechadaAproxM2 || netInteriorM2;
+
+    const kpiStrip = document.getElementById("kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = `
+        <div class="kpi-card">
+          <span class="kpi-val">${lotM2.toFixed(2)} m²</span>
+          <span class="kpi-lbl">Solar catastro</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${netInteriorM2.toFixed(2)} m²</span>
+          <span class="kpi-lbl">Interior neto</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">~${builtApproxM2.toFixed(1)} m²</span>
+          <span class="kpi-lbl">Huella (~${Math.round((builtApproxM2 / lotM2) * 100)}%)</span>
+        </div>
+      `;
+    }
+
+    document.getElementById("summary-heading").textContent = "Ambientes interiores";
+    document.getElementById("summary-head").innerHTML =
+      "<tr><th>Ambiente</th><th>E–O × N–S</th><th>m²</th></tr>";
+
+    document.getElementById("summary-body").innerHTML = interiorRooms
+      .map((r) => {
+        const area = (r.w * r.h).toFixed(2);
+        return `<tr data-row-id="${r.id}"><td>${r.name}</td><td>${r.w.toFixed(2)} × ${r.h.toFixed(2)}</td><td>${area}</td></tr>`;
+      })
+      .join("");
+
+    wireSummaryRowEvents(interiorRooms, buildRoomItem);
+
+    document.getElementById("summary-foot").innerHTML =
+      `<tr><td>Total interior neto</td><td>${interiorRooms.length} amb.</td><td>${netInteriorM2.toFixed(2)}</td></tr>`;
+
+    renderLegend(ARCH_LEGEND);
+    document.getElementById("notes-heading").textContent = "Notas del levantamiento";
+    document.getElementById("notes-list").innerHTML = data.notes.map((n) => `<li>${n}</li>`).join("");
+  }
+
+  function populateSanitarySidebar(sanData) {
+    const kpiStrip = document.getElementById("kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = sanData.kpis
+        .map(
+          (k) => `
+          <div class="kpi-card">
+            <span class="kpi-val">${k.val}</span>
+            <span class="kpi-lbl">${k.lbl}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("summary-heading").textContent = "Puntos y redes sanitarias";
+    document.getElementById("summary-head").innerHTML =
+      "<tr><th>Punto / Aparato</th><th>Diámetro</th><th>Red</th></tr>";
+
+    document.getElementById("summary-body").innerHTML = sanData.summaryRows
+      .map((row) => `<tr data-row-id="${row.id}"><td>${row.name}</td><td>${row.spec}</td><td>${row.net}</td></tr>`)
+      .join("");
+
+    wireSummaryRowEvents(sanData.nodes, buildSanitaryNodeItem);
+
+    document.getElementById("summary-foot").innerHTML =
+      `<tr><td>Total puntos</td><td>${sanData.summaryRows.length} elem.</td><td>1.ª pl.</td></tr>`;
+
+    renderLegend(SANITARY_LEGEND);
+    document.getElementById("notes-heading").textContent = "Notas hidrosanitarias";
+    document.getElementById("notes-list").innerHTML = sanData.notes.map((n) => `<li>${n}</li>`).join("");
+  }
+
+  function buildElectricItem(entry) {
+    return {
+      id: entry.id,
+      category: entry._category || "Elemento eléctrico",
+      badgeColor: entry._color || "#d97706",
+      name: entry.name,
+      dimensions: `${entry.code || ""} · X ${entry.x.toFixed(2)} m, Y ${entry.y.toFixed(2)} m`,
+      note: entry.note || "",
+    };
+  }
+
+  function populateElectricSidebar(elecData) {
+    const switches = elecData.switches || [];
+    const lights = elecData.lights || [];
+    const outlets = elecData.outlets || [];
+
+    const kpiStrip = document.getElementById("kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = `
+        <div class="kpi-card">
+          <span class="kpi-val">${switches.length}</span>
+          <span class="kpi-lbl">Encendidos</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${lights.length}</span>
+          <span class="kpi-lbl">Luminarias</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${outlets.length}</span>
+          <span class="kpi-lbl">Tomacorrientes</span>
+        </div>
+      `;
+    }
+
+    const allPoints = [
+      ...(elecData.nodes || []).map((n) => ({ ...n, _category: "Nodo principal", _color: "#d97706", _tipo: n.spec || "Nodo" })),
+      ...switches.map((s) => ({ ...s, _category: `Encendido (${s.kind || "simple"})`, _color: "#7c3aed", _tipo: "Interruptor" })),
+      ...lights.map((l) => ({ ...l, _category: "Luminaria", _color: "#ca8a04", _tipo: l.circuit || "Luz" })),
+      ...outlets.map((o) => ({ ...o, _category: `Toma (${o.kind || "110v"})`, _color: "#0284c7", _tipo: o.kind || "110v" })),
+    ];
+
+    document.getElementById("summary-heading").textContent = "Puntos eléctricos registrados";
+    document.getElementById("summary-head").innerHTML =
+      "<tr><th>Elemento</th><th>Coord. (X, Y)</th><th>Tipo</th></tr>";
+
+    document.getElementById("summary-body").innerHTML = allPoints
+      .map(
+        (p) =>
+          `<tr data-row-id="${p.id}"><td>${p.code ? `<strong>${p.code}</strong> ` : ""}${p.name}</td><td>${p.x.toFixed(2)}, ${p.y.toFixed(2)}</td><td>${p._tipo}</td></tr>`
+      )
+      .join("");
+
+    wireSummaryRowEvents(allPoints, buildElectricItem);
+
+    document.getElementById("summary-foot").innerHTML =
+      `<tr><td>Total puntos</td><td>${allPoints.length} elem.</td><td>1.ª pl.</td></tr>`;
+
+    renderLegend(ELECTRIC_LEGEND);
+    document.getElementById("notes-heading").textContent = "Notas eléctricas";
+    document.getElementById("notes-list").innerHTML = elecData.notes.map((n) => `<li>${n}</li>`).join("");
+  }
+
+  function syncLayerVisibility() {
+    const sharedAndArchMap = {
+      "toggle-dims": "layer-dims",
+      "toggle-grid": "layer-grid",
+      "toggle-structure": "layer-structure",
+      "toggle-sanitary": "layer-sanitary",
+      "toggle-electric": "layer-electric",
+      "toggle-cadastre": "layer-cadastre",
+    };
+
+    for (const [inputId, layerId] of Object.entries(sharedAndArchMap)) {
+      const input = document.getElementById(inputId);
+      const layer = document.getElementById(layerId);
+      if (!input || !layer) continue;
+
+      if (uiState.viewMode === "sanitary") {
+        if (layerId === "layer-electric" || layerId === "layer-cadastre") {
+          layer.style.display = "none";
+          continue;
+        }
+        if (layerId === "layer-sanitary" || layerId === "layer-structure") {
+          layer.style.display = layerId === "layer-sanitary" ? "" : "none";
+          continue;
+        }
+      }
+      if (uiState.viewMode === "electric") {
+        if (layerId === "layer-electric" || layerId === "layer-cadastre" || layerId === "layer-structure") {
+          layer.style.display = "none";
+          continue;
+        }
+      }
+      layer.style.display = input.checked ? "" : "none";
+    }
+
+    const sanitaryRoot = document.getElementById("layer-sanitary-plan");
+    if (sanitaryRoot) {
+      sanitaryRoot.style.display = uiState.viewMode === "sanitary" ? "" : "none";
+    }
+
+    const electricRoot = document.getElementById("layer-electric-plan");
+    if (electricRoot) {
+      electricRoot.style.display = uiState.viewMode === "electric" ? "" : "none";
+    }
+
+    const sanitarySubMap = {
+      "toggle-san-potable": "layer-san-potable",
+      "toggle-san-greywater": "layer-san-greywater",
+      "toggle-san-blackwater": "layer-san-blackwater",
+      "toggle-san-nodes": "layer-san-nodes",
+    };
+    for (const [inputId, layerId] of Object.entries(sanitarySubMap)) {
+      const input = document.getElementById(inputId);
+      const layer = document.getElementById(layerId);
+      if (!input || !layer) continue;
+      layer.style.display = input.checked ? "" : "none";
+    }
+
+    const electricSubMap = {
+      "toggle-elec-lights": "layer-elec-lights",
+      "toggle-elec-switches": "layer-elec-switches",
+      "toggle-elec-outlets": "layer-elec-outlets",
+      "toggle-elec-routes": "layer-elec-routes",
+    };
+    for (const [inputId, layerId] of Object.entries(electricSubMap)) {
+      const input = document.getElementById(inputId);
+      const layer = document.getElementById(layerId);
+      if (!input || !layer) continue;
+      layer.style.display = input.checked ? "" : "none";
+    }
+
+    const dimArch = document.getElementById("toggle-san-dim-arch");
+    document.body.classList.toggle("sanitary-dim-arch", uiState.viewMode === "sanitary" && (!dimArch || dimArch.checked));
+
+    const dimElecArch = document.getElementById("toggle-elec-dim-arch");
+    document.body.classList.toggle("electric-dim-arch", uiState.viewMode === "electric" && (!dimElecArch || dimElecArch.checked));
+  }
+
+  function setViewMode(mode) {
+    uiState.viewMode = mode === "sanitary" ? "sanitary" : mode === "electric" ? "electric" : "arch";
+    uiState.pinnedItem = null;
+    uiState.hoveredItem = null;
+
+    const isSanitary = uiState.viewMode === "sanitary";
+    const isElectric = uiState.viewMode === "electric";
+    const isArch = uiState.viewMode === "arch";
+    document.body.classList.toggle("view-sanitary", isSanitary);
+    document.body.classList.toggle("view-electric", isElectric);
+
+    const archBtn = document.getElementById("btn-view-arch");
+    const sanBtn = document.getElementById("btn-view-sanitary");
+    const elecBtn = document.getElementById("btn-view-electric");
+    if (archBtn) {
+      archBtn.classList.toggle("is-active", isArch);
+      archBtn.setAttribute("aria-pressed", String(isArch));
+    }
+    if (sanBtn) {
+      sanBtn.classList.toggle("is-active", isSanitary);
+      sanBtn.setAttribute("aria-pressed", String(isSanitary));
+    }
+    if (elecBtn) {
+      elecBtn.classList.toggle("is-active", isElectric);
+      elecBtn.setAttribute("aria-pressed", String(isElectric));
+    }
+
+    document.querySelectorAll("[data-view-only]").forEach((el) => {
+      const targetView = el.getAttribute("data-view-only");
+      el.classList.toggle("is-hidden", targetView !== uiState.viewMode);
+    });
+
+    const titleEl = document.getElementById("topbar-title");
+    const subEl = document.getElementById("topbar-subtitle");
+    if (titleEl && subEl) {
+      if (isSanitary) {
+        titleEl.innerHTML = 'Plano Hidrosanitario — 1.ª Planta <span class="badge-sub">Agua Potable · Desagües</span>';
+        subEl.textContent = PLANO_SANITARIO_DATA.meta.subtitulo;
+      } else if (isElectric) {
+        titleEl.innerHTML = 'Plano Eléctrico — 1.ª Planta <span class="badge-sub">Encendidos · Luminarias · Circuitos</span>';
+        subEl.textContent = PLANO_ELECTRICO_DATA.meta.subtitulo;
+      } else {
+        titleEl.innerHTML = 'Estado Actual — 1.ª Planta <span class="badge-sub">Mi Lote · Etapa 1</span>';
+        subEl.textContent =
+          "Predial 048-5153-010-0-0-0-1 · Actual ~95.2 m² (8.03 m) · Catastro 100.87 m² (8.50 m) · Muros 0.09 m";
+      }
+    }
+
+    if (isSanitary) {
+      populateSanitarySidebar(PLANO_SANITARIO_DATA);
+    } else if (isElectric) {
+      populateElectricSidebar(PLANO_ELECTRICO_DATA);
+    } else {
+      populateArchSidebar(ESTADO_ACTUAL_DATA);
+    }
+
+    syncLayerVisibility();
+    syncSelectionHighlight();
+    renderInspector();
+  }
+
+  function wireControls() {
+    document.querySelectorAll(".controls input[type='checkbox']").forEach((input) => {
+      input.addEventListener("change", syncLayerVisibility);
+    });
+
+    const archBtn = document.getElementById("btn-view-arch");
+    const sanBtn = document.getElementById("btn-view-sanitary");
+    const elecBtn = document.getElementById("btn-view-electric");
+    if (archBtn) archBtn.addEventListener("click", () => setViewMode("arch"));
+    if (sanBtn) sanBtn.addEventListener("click", () => setViewMode("sanitary"));
+    if (elecBtn) elecBtn.addEventListener("click", () => setViewMode("electric"));
+  }
+
+  function init() {
+    const svg = document.getElementById("plan-svg");
+    const callbacks = {
+      onHoverItem: (item) => {
+        uiState.hoveredItem = item;
+        renderInspector();
+      },
+      onSelectItem: (item) => {
+        uiState.pinnedItem = uiState.pinnedItem && uiState.pinnedItem.id === item.id ? null : item;
+        syncSelectionHighlight();
+        renderInspector();
+      },
+    };
+
+    renderPlan(svg, ESTADO_ACTUAL_DATA, callbacks);
+    if (renderSanitaryPlanLayer && PLANO_SANITARIO_DATA) {
+      renderSanitaryPlanLayer(svg, PLANO_SANITARIO_DATA, callbacks);
+    }
+    if (renderElectricPlanLayer && PLANO_ELECTRICO_DATA) {
+      renderElectricPlanLayer(svg, PLANO_ELECTRICO_DATA, callbacks);
+    }
+
+    const panZoom = initPanZoom(svg, {
+      zoomInBtn: document.getElementById("zoom-in"),
+      zoomOutBtn: document.getElementById("zoom-out"),
+      resetBtn: document.getElementById("zoom-reset"),
+      labelEl: document.getElementById("zoom-level"),
+    });
+
+    const measureTool = initMeasureTool(svg, {
+      panZoom,
+      toggleBtn: document.getElementById("tool-measure"),
+      coordsEl: document.getElementById("hud-coords"),
+      statusEl: document.getElementById("hud-status"),
+    });
+
+    const coordPicker = initCoordPicker
+      ? initCoordPicker(svg, {
+          panZoom,
+          toggleBtn: document.getElementById("tool-pin"),
+          pinnedHudEl: document.getElementById("hud-pinned-coord"),
+          trayEl: document.getElementById("pin-tray"),
+          statusEl: document.getElementById("hud-status"),
+          onActivate: () => {
+            if (measureTool && measureTool.isActive()) measureTool.deactivate();
+          },
+        })
+      : null;
+
+    const measureBtn = document.getElementById("tool-measure");
+    if (measureBtn && coordPicker) {
+      measureBtn.addEventListener("click", () => {
+        if (coordPicker.isActive()) coordPicker.deactivate();
+      });
+    }
+
+    svg.addEventListener("click", (e) => {
+      if (e.defaultPrevented) return;
+      if (uiState.pinnedItem) {
+        uiState.pinnedItem = null;
+        syncSelectionHighlight();
+        renderInspector();
+      }
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (measureTool && measureTool.isActive()) {
+          measureTool.deactivate();
+          return;
+        }
+        if (coordPicker && coordPicker.isActive()) {
+          coordPicker.deactivate();
+          return;
+        }
+        if (uiState.pinnedItem) {
+          uiState.pinnedItem = null;
+          uiState.hoveredItem = null;
+          syncSelectionHighlight();
+          renderInspector();
+        }
+      }
+    });
+
+    const printBtn = document.getElementById("btn-print");
+    if (printBtn) {
+      printBtn.addEventListener("click", () => window.print());
+    }
+
+    wireControls();
+    setViewMode("arch");
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>

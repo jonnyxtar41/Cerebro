@@ -4,7 +4,7 @@
 > **Última actualización:** 2026-12-21
 
 ## Qué es (en 2 líneas)
-Mi aplicación propia para gestión de proyectos y tareas (Kanban, lista, agenda y Gantt).
+Aplicación propia para centralizar el contexto de mis proyectos (y gestión de tareas: Kanban, lista, agenda, Gantt).
 
 ## Dónde vive
 - **Repositorio / carpeta local:** *(por anotar)*
