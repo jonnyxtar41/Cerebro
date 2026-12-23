@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototipo Propuesto — 3 Plantas (Terreno Real 100.87 m²)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="prototipo.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="title-row">
+        <h1 id="topbar-title">Prototipo Propuesto — 3 Plantas <span class="badge-sub badge-proto">Sobre terreno real</span></h1>
+        <div class="view-switcher" role="group" aria-label="Seleccionar planta">
+          <button type="button" class="view-btn is-active" data-floor="p1" aria-pressed="true">1.ª Planta</button>
+          <button type="button" class="view-btn" data-floor="p2" aria-pressed="false">2.ª Planta</button>
+          <button type="button" class="view-btn" data-floor="p3" aria-pressed="false">3.ª Planta</button>
+        </div>
+      </div>
+      <p id="topbar-subtitle">Cargando planta...</p>
+    </div>
+
+    <div class="controls" aria-label="Capas del plano">
+      <label class="toggle"><input type="checkbox" id="toggle-dims" checked /><span class="dot" style="background:#475569"></span>Cotas</label>
+      <label class="toggle"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
+      <label class="toggle"><input type="checkbox" id="toggle-furniture" checked /><span class="dot" style="background:#b45309"></span>Mobiliario</label>
+      <label class="toggle"><input type="checkbox" id="toggle-grid" checked /><span class="dot" style="background:#94a3b8"></span>Cuadrícula</label>
+      <label class="toggle"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
+      <label class="toggle is-hidden" id="wrap-ref-p1"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+
+      <button type="button" id="btn-print" class="btn-print" title="Imprimir o guardar como PDF">Imprimir</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-card" id="canvas-card">
+      <div id="transition-bar" class="transition-bar" role="region" aria-label="Transición entre estado actual y propuesta">
+        <div class="trans-modes" role="group" aria-label="Modo de visualización">
+          <button type="button" class="trans-btn" data-trans-mode="existing" aria-pressed="false">Estado Actual</button>
+          <button type="button" class="trans-btn" data-trans-mode="compare" aria-pressed="false">Transición</button>
+          <button type="button" class="trans-btn is-active" data-trans-mode="proposed" aria-pressed="true">Propuesto</button>
+        </div>
+        <div class="trans-slider-wrap" id="trans-slider-wrap">
+          <span class="trans-end-lbl">Actual</span>
+          <input type="range" id="trans-slider" min="0" max="100" step="5" value="50" aria-label="Mezcla entre estado actual y propuesto" />
+          <span class="trans-end-lbl">Propuesto</span>
+          <span id="trans-pct" class="trans-pct">50%</span>
+        </div>
+      </div>
+
+      <div class="zoom-bar" aria-label="Controles de vista y medición">
+        <button type="button" id="zoom-out" title="Alejar (-)">−</button>
+        <span id="zoom-level" class="zoom-level">100%</span>
+        <button type="button" id="zoom-in" title="Acercar (+)">+</button>
+        <button type="button" id="zoom-reset" title="Ajustar vista (0)">Ajustar</button>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <button type="button" id="tool-measure" aria-pressed="false" title="Medir distancia entre 2 puntos (Esc para salir)">Medir</button>
+        <button type="button" id="tool-pin" aria-pressed="false" title="Fijar pines de coordenadas X,Y (o Shift+Clic / tecla C)">Fijar X,Y</button>
+      </div>
+
+      <div class="canvas-stage">
+        <svg id="plan-svg" role="img" aria-label="Plano arquitectónico propuesto de 3 plantas a escala"></svg>
+      </div>
+
+      <div id="pin-tray" class="pin-tray is-hidden" aria-label="Coordenadas fijadas"></div>
+
+      <div class="hud-bar" aria-live="polite">
+        <div class="hud-left">
+          <span id="hud-coords" class="hud-coords">X — · Y —</span>
+          <span id="hud-pinned-coord" class="hud-pinned is-hidden"></span>
+        </div>
+        <span id="hud-status" class="hud-status">Teclas 1/2/3: cambiar planta · Rueda: zoom · Arrastrar: mover · Tecla C: copiar X,Y</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
+
+      <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section">
+        <h2 id="summary-heading">Ambientes</h2>
+        <table class="summary-table">
+          <thead id="summary-head">
+            <tr><th>Ambiente</th><th>E–O × N–S</th><th>m²</th></tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+          <tfoot id="summary-foot"></tfoot>
+        </table>
+      </section>
+
+      <section class="panel-section">
+        <h2>Leyenda</h2>
+        <ul id="legend-list" class="legend"></ul>
+      </section>
+
+      <section class="panel-section">
+        <h2 id="notes-heading">Notas técnicas</h2>
+        <ul id="notes-list" class="notes"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="data/prototipo-p1-data.js"></script>
+  <script src="data/prototipo-p2-data.js"></script>
+  <script src="data/prototipo-p3-data.js"></script>
+  <script src="data/prototipo-transicion-data.js"></script>
+  <script src="js/prototipo-renderer.js"></script>
+  <script src="js/transicion-renderer.js"></script>
+  <script src="js/pan-zoom.js"></script>
+  <script src="js/measure-tool.js"></script>
+  <script src="js/coord-picker.js"></script>
+  <script src="js/prototipo-app.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@ Objetivo: ordenar y corregir el anteproyecto antes de llevarlo a un arquitecto/i
   - [levantamiento-2026-12-23.md](casa/estado-actual/levantamiento-2026-12-23.md) — medidas reales de la 1.ª planta actual (ambientes, columnas, sanitarios y eléctricos)
 - **Anteproyecto corregido:** `proyectos/casa/anteproyecto/`
   - [estado-actual-standalone.html](casa/anteproyecto/estado-actual-standalone.html) — plano base a escala autocontenido (funciona en cualquier vista previa/navegador); fuentes modulares en `styles.css`, `data/` y `js/` (compilar con `build-standalone.ps1`)
+  - [prototipo-propuesto-standalone.html](casa/anteproyecto/prototipo-propuesto-standalone.html) — plano propuesto de **3 plantas** basado en Planner 5D sobre el terreno real (`8.03 × 12.00 m` + sombra catastro `8.50 × 12.00 m`), con escalera en L alineada, cochera de `2.75 m` y selector `1/2/3`; fuentes modulares en `prototipo-propuesto.html`, `prototipo.css`, `data/prototipo-p*-data.js` y `js/prototipo-*.js` (compilar con `build-prototipo-standalone.ps1`)
 - **Gestión de tareas:** Zion
 
 ## Datos reales del predio (catastro Guayaquil)

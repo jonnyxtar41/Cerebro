@@ -1,0 +1,164 @@
+/* Estilos complementarios mínimos para prototipo-propuesto.html */
+.badge-proto {
+  color: #0f766e;
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.floor-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.summary-table tr.is-exterior td {
+  color: #4d7c0f;
+}
+
+.summary-table tr.is-exterior td:first-child::after {
+  content: " (ext.)";
+  font-size: 0.7em;
+  color: #65a30d;
+}
+
+/* Barra compacta de transición (solo visible en 1.ª Planta) */
+.transition-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  z-index: 4;
+}
+
+.canvas-card.has-transition-bar .zoom-bar {
+  top: 56px;
+}
+
+.trans-modes {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.trans-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.trans-btn:hover {
+  color: var(--ink);
+}
+
+.trans-btn.is-active {
+  background: var(--surface);
+  color: #0f766e;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.trans-btn[data-trans-mode="existing"].is-active {
+  color: #334155;
+}
+
+.trans-btn[data-trans-mode="compare"].is-active {
+  color: #b45309;
+}
+
+.trans-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.trans-slider-wrap input[type="range"] {
+  width: 140px;
+  accent-color: #0f766e;
+  cursor: pointer;
+}
+
+.trans-pct {
+  min-width: 34px;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.trans-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.trans-tag.is-keep {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.trans-tag.is-demolish {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.trans-tag.is-opt {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.trans-tag.is-reloc {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.trans-tag.is-keep-sys {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+@media (max-width: 960px) {
+  .canvas-card.has-transition-bar .zoom-bar {
+    top: 86px;
+  }
+  .trans-slider-wrap input[type="range"] {
+    width: 100px;
+  }
+}
+
+@media print {
+  .transition-bar {
+    display: none !important;
+  }
+  .topbar {
+    display: flex !important;
+    justify-content: space-between;
+  }
+}

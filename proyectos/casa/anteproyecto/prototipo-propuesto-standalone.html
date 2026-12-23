@@ -1,0 +1,4734 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototipo Propuesto — 3 Plantas (Terreno Real 100.87 m²)</title>
+  <style>
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --muted-light: #64748b;
+  --border: #d5dde7;
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --measure: #be123c;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.view-switcher {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.view-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.view-btn:hover {
+  color: var(--ink);
+}
+
+.view-btn.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.badge-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.title-block p {
+  margin: 2px 0 0;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.toggle:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.toggle input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.btn-print {
+  border: 1px solid #1e293b;
+  background: #1e293b;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.btn-print:hover {
+  background: #334155;
+}
+
+/* Espacio principal */
+.layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 338px;
+  gap: 14px;
+  padding: 14px 18px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.canvas-card,
+.sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.canvas-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 520px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 100%);
+}
+
+.canvas-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+}
+
+.zoom-bar {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+}
+
+.zoom-bar button {
+  border: 1px solid transparent;
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.zoom-bar button:hover {
+  background: #e2e8f0;
+}
+
+.zoom-bar button.is-active {
+  background: var(--measure);
+  color: #ffffff;
+  border-color: #9f1239;
+}
+
+.bar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+.zoom-level {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.77rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+#plan-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+#plan-svg.is-panning {
+  cursor: grabbing;
+}
+
+#plan-svg.is-measuring {
+  cursor: crosshair;
+}
+
+.hud-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-top: 1px solid #e6ecf2;
+  background: rgba(248, 250, 252, 0.92);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hud-coords {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hud-status {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Panel lateral */
+.sidebar {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+}
+
+.sidebar > * {
+  flex: 0 0 auto;
+}
+
+.panel-section h2 {
+  margin: 0 0 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-light);
+}
+
+/* KPIs superiores */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.kpi-card {
+  background: var(--surface-soft);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 7px 8px;
+  text-align: center;
+}
+
+.kpi-card .kpi-val {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.kpi-card .kpi-lbl {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted-light);
+  margin-top: 1px;
+}
+
+/* Inspector */
+.info-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.81rem;
+  min-height: 92px;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.info-badge {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.btn-unpin {
+  border: none;
+  background: transparent;
+  color: var(--muted-light);
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.btn-unpin:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.info-box strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.info-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 3px 7px;
+  display: inline-block;
+  margin: 2px 0 5px;
+}
+
+.info-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Tabla resumen interactiva */
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.77rem;
+}
+
+.summary-table th,
+.summary-table td {
+  padding: 5px 4px;
+  border-bottom: 1px solid #edf2f7;
+  text-align: left;
+}
+
+.summary-table th {
+  color: var(--muted-light);
+  font-weight: 650;
+  font-size: 0.72rem;
+}
+
+.summary-table td:last-child,
+.summary-table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-table tbody tr {
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.summary-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.summary-table tbody tr.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.summary-table tfoot td {
+  border-top: 1.5px solid var(--border);
+  border-bottom: none;
+  font-weight: 700;
+  padding-top: 6px;
+  color: var(--ink);
+}
+
+/* Leyenda y notas */
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  flex: 0 0 13px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.notes {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: grid;
+  gap: 5px;
+}
+
+/* Interacción SVG */
+.interactive-item {
+  cursor: pointer;
+}
+
+.room-shape {
+  transition: filter 0.12s ease, stroke 0.12s ease, stroke-width 0.12s ease;
+}
+
+.room-shape:hover {
+  filter: brightness(0.95);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.room-shape.is-selected {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  filter: brightness(0.94);
+}
+
+.symbol-item {
+  transition: opacity 0.12s ease, filter 0.12s ease;
+}
+
+.symbol-item:hover,
+.symbol-item.is-selected {
+  filter: drop-shadow(0 0 3px rgba(29, 78, 216, 0.55));
+}
+
+/* Modo Plano Sanitario: atenúa arquitectura de fondo y oculta duplicados básicos */
+body.view-sanitary #layer-sanitary [data-san-type="pipe"],
+body.view-sanitary #layer-sanitary [data-san-type="box"],
+body.view-sanitary #layer-sanitary [data-san-type="manhole"],
+body.view-sanitary #layer-sanitary [data-san-type="manhole-square"],
+body.view-sanitary #layer-sanitary [data-san-type="patio-drain"] {
+  display: none;
+}
+
+body.view-sanitary.sanitary-dim-arch #layer-lot,
+body.view-sanitary.sanitary-dim-arch #layer-rooms,
+body.view-sanitary.sanitary-dim-arch #layer-walls,
+body.view-sanitary.sanitary-dim-arch #layer-dims {
+  opacity: 0.42;
+  transition: opacity 0.15s ease;
+}
+
+body.view-sanitary.sanitary-dim-arch #layer-sanitary {
+  opacity: 0.72;
+}
+
+/* Modo Plano Eléctrico: atenúa arquitectura y sanitarios de fondo */
+body.view-electric.electric-dim-arch #layer-lot,
+body.view-electric.electric-dim-arch #layer-rooms,
+body.view-electric.electric-dim-arch #layer-walls,
+body.view-electric.electric-dim-arch #layer-dims {
+  opacity: 0.42;
+  transition: opacity 0.15s ease;
+}
+
+body.view-electric.electric-dim-arch #layer-sanitary {
+  opacity: 0.35;
+}
+
+/* Capturador y pines de coordenadas */
+#tool-pin.is-active {
+  background: #7c3aed;
+  border-color: #5b21b6;
+  color: #ffffff;
+}
+
+#plan-svg.is-pinning {
+  cursor: crosshair;
+}
+
+.hud-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-pinned {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #5b21b6;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 5px;
+  padding: 1px 7px;
+  cursor: pointer;
+}
+
+.hud-copied {
+  margin-left: 4px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.pin-tray {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid #e6ecf2;
+  background: #faf5ff;
+  font-size: 0.75rem;
+}
+
+.pin-tray-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #ffffff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.pin-chip:hover {
+  border-color: #7c3aed;
+}
+
+.pin-del {
+  border: none;
+  background: transparent;
+  color: #7c3aed;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.pin-tray-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.pin-action-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pin-action-btn.is-primary {
+  background: #7c3aed;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  html,
+  body {
+    height: auto;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+  .canvas-card {
+    height: 70vh;
+    min-height: 460px;
+  }
+  .sidebar {
+    overflow: visible;
+  }
+  .hud-status {
+    display: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    height: auto;
+    background: #ffffff;
+  }
+  .controls,
+  .zoom-bar,
+  .hud-bar,
+  .sidebar {
+    display: none !important;
+  }
+  .topbar {
+    border-bottom: 1.5px solid #0f172a;
+    padding: 8px 0;
+  }
+  .layout {
+    display: block;
+    padding: 8px 0 0;
+    max-width: none;
+  }
+  .canvas-card {
+    border: none;
+    box-shadow: none;
+    background: #ffffff;
+    min-height: auto;
+    height: auto;
+  }
+  .canvas-stage {
+    padding: 0;
+  }
+  #plan-svg {
+    width: 100%;
+    height: auto;
+    max-height: 245mm;
+  }
+}
+
+/* Estilos complementarios mínimos para prototipo-propuesto.html */
+.badge-proto {
+  color: #0f766e;
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.floor-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.summary-table tr.is-exterior td {
+  color: #4d7c0f;
+}
+
+.summary-table tr.is-exterior td:first-child::after {
+  content: " (ext.)";
+  font-size: 0.7em;
+  color: #65a30d;
+}
+
+/* Barra compacta de transición (solo visible en 1.ª Planta) */
+.transition-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  z-index: 4;
+}
+
+.canvas-card.has-transition-bar .zoom-bar {
+  top: 56px;
+}
+
+.trans-modes {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.trans-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.trans-btn:hover {
+  color: var(--ink);
+}
+
+.trans-btn.is-active {
+  background: var(--surface);
+  color: #0f766e;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
+}
+
+.trans-btn[data-trans-mode="existing"].is-active {
+  color: #334155;
+}
+
+.trans-btn[data-trans-mode="compare"].is-active {
+  color: #b45309;
+}
+
+.trans-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.trans-slider-wrap input[type="range"] {
+  width: 140px;
+  accent-color: #0f766e;
+  cursor: pointer;
+}
+
+.trans-pct {
+  min-width: 34px;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.trans-tag {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.trans-tag.is-keep {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.trans-tag.is-demolish {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.trans-tag.is-opt {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+}
+
+.trans-tag.is-reloc {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.trans-tag.is-keep-sys {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+@media (max-width: 960px) {
+  .canvas-card.has-transition-bar .zoom-bar {
+    top: 86px;
+  }
+  .trans-slider-wrap input[type="range"] {
+    width: 100px;
+  }
+}
+
+@media print {
+  .transition-bar {
+    display: none !important;
+  }
+  .topbar {
+    display: flex !important;
+    justify-content: space-between;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="title-row">
+        <h1 id="topbar-title">Prototipo Propuesto — 3 Plantas <span class="badge-sub badge-proto">Sobre terreno real</span></h1>
+        <div class="view-switcher" role="group" aria-label="Seleccionar planta">
+          <button type="button" class="view-btn is-active" data-floor="p1" aria-pressed="true">1.ª Planta</button>
+          <button type="button" class="view-btn" data-floor="p2" aria-pressed="false">2.ª Planta</button>
+          <button type="button" class="view-btn" data-floor="p3" aria-pressed="false">3.ª Planta</button>
+        </div>
+      </div>
+      <p id="topbar-subtitle">Cargando planta...</p>
+    </div>
+
+    <div class="controls" aria-label="Capas del plano">
+      <label class="toggle"><input type="checkbox" id="toggle-dims" checked /><span class="dot" style="background:#475569"></span>Cotas</label>
+      <label class="toggle"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
+      <label class="toggle"><input type="checkbox" id="toggle-furniture" checked /><span class="dot" style="background:#b45309"></span>Mobiliario</label>
+      <label class="toggle"><input type="checkbox" id="toggle-grid" checked /><span class="dot" style="background:#94a3b8"></span>Cuadrícula</label>
+      <label class="toggle"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
+      <label class="toggle is-hidden" id="wrap-ref-p1"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+
+      <button type="button" id="btn-print" class="btn-print" title="Imprimir o guardar como PDF">Imprimir</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-card" id="canvas-card">
+      <div id="transition-bar" class="transition-bar" role="region" aria-label="Transición entre estado actual y propuesta">
+        <div class="trans-modes" role="group" aria-label="Modo de visualización">
+          <button type="button" class="trans-btn" data-trans-mode="existing" aria-pressed="false">Estado Actual</button>
+          <button type="button" class="trans-btn" data-trans-mode="compare" aria-pressed="false">Transición</button>
+          <button type="button" class="trans-btn is-active" data-trans-mode="proposed" aria-pressed="true">Propuesto</button>
+        </div>
+        <div class="trans-slider-wrap" id="trans-slider-wrap">
+          <span class="trans-end-lbl">Actual</span>
+          <input type="range" id="trans-slider" min="0" max="100" step="5" value="50" aria-label="Mezcla entre estado actual y propuesto" />
+          <span class="trans-end-lbl">Propuesto</span>
+          <span id="trans-pct" class="trans-pct">50%</span>
+        </div>
+      </div>
+
+      <div class="zoom-bar" aria-label="Controles de vista y medición">
+        <button type="button" id="zoom-out" title="Alejar (-)">−</button>
+        <span id="zoom-level" class="zoom-level">100%</span>
+        <button type="button" id="zoom-in" title="Acercar (+)">+</button>
+        <button type="button" id="zoom-reset" title="Ajustar vista (0)">Ajustar</button>
+        <span class="bar-divider" aria-hidden="true"></span>
+        <button type="button" id="tool-measure" aria-pressed="false" title="Medir distancia entre 2 puntos (Esc para salir)">Medir</button>
+        <button type="button" id="tool-pin" aria-pressed="false" title="Fijar pines de coordenadas X,Y (o Shift+Clic / tecla C)">Fijar X,Y</button>
+      </div>
+
+      <div class="canvas-stage">
+        <svg id="plan-svg" role="img" aria-label="Plano arquitectónico propuesto de 3 plantas a escala"></svg>
+      </div>
+
+      <div id="pin-tray" class="pin-tray is-hidden" aria-label="Coordenadas fijadas"></div>
+
+      <div class="hud-bar" aria-live="polite">
+        <div class="hud-left">
+          <span id="hud-coords" class="hud-coords">X — · Y —</span>
+          <span id="hud-pinned-coord" class="hud-pinned is-hidden"></span>
+        </div>
+        <span id="hud-status" class="hud-status">Teclas 1/2/3: cambiar planta · Rueda: zoom · Arrastrar: mover · Tecla C: copiar X,Y</span>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
+
+      <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section">
+        <h2 id="summary-heading">Ambientes</h2>
+        <table class="summary-table">
+          <thead id="summary-head">
+            <tr><th>Ambiente</th><th>E–O × N–S</th><th>m²</th></tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+          <tfoot id="summary-foot"></tfoot>
+        </table>
+      </section>
+
+      <section class="panel-section">
+        <h2>Leyenda</h2>
+        <ul id="legend-list" class="legend"></ul>
+      </section>
+
+      <section class="panel-section">
+        <h2 id="notes-heading">Notas técnicas</h2>
+        <ul id="notes-list" class="notes"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+/**
+ * Prototipo Propuesto — 1.ª Planta (adaptado al terreno real 8.03 × 12.00 m).
+ * Mantiene la lógica de Planner 5D (cochera con portón en L + acceso sesgado por poste,
+ * sala amplia, comedor, cocina abierta con barra, escalera en L, baño social bajo escalera
+ * y dormitorio trasero SE) sobre la geometría real confirmada el 2026-12-23.
+ *
+ * Escalera en L (eje idéntico en las 3 plantas):
+ *   - Tramo O→E: x = 5.12 → 6.95, y = 6.26 → 7.20
+ *   - Descanso:  x = 6.95 → 7.94, y = 6.26 → 7.20
+ *   - Tramo N→S: x = 6.95 → 7.94, y = 7.20 → 9.35
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PROTOTIPO_P1_DATA = {
+  id: "p1",
+  shortLabel: "1.ª Planta",
+  badge: "Prototipo · P1",
+  subtitle: "Cochera en L (2.75 m libres) · Sala · Comedor · Cocina con barra · Baño bajo escalera · Dormitorio SE",
+
+  meta: {
+    titulo: "Prototipo Propuesto — 1.ª Planta",
+    codigoPredial: "048-5153-010-0-0-0-1",
+    areaCatastralM2: 100.87,
+    areaOcupadaRealM2: 95.2,
+    areaConstruidaM2: 60.8,
+    alturaLibreM: 2.50,
+    espesorMuroM: 0.09,
+    sistemaEstructural: "Hormigón existente + transición metálica",
+  },
+
+  lot: {
+    widthM: 8.50,
+    actualWidthM: 8.03,
+    heightM: 12.00,
+    nwCurveRadiusM: 1.50,
+    points: [
+      { x: 1.50, y: 0.00 },
+      { x: 8.03, y: 0.00 },
+      { x: 8.03, y: 12.00 },
+      { x: 0.00, y: 12.00 },
+      { x: 0.00, y: 1.50 },
+    ],
+    labels: [
+      { text: "NORTE — Calle Vehicular (9.12 m catastro)", x: 4.25, y: -0.95, anchor: "middle", rotate: 0, kind: "street" },
+      { text: "ESTE — Solar #11 · Sin vecino (12.00 m)", x: 9.65, y: 6.00, anchor: "middle", rotate: 90, kind: "neighbor" },
+      { text: "SUR — Solar #9 (8.50 m catastro)", x: 4.25, y: 12.92, anchor: "middle", rotate: 0, kind: "neighbor" },
+      { text: "OESTE — Calle Vehicular · Acera (10.50 m)", x: -0.92, y: 6.75, anchor: "middle", rotate: -90, kind: "street" },
+    ],
+    chamferLabel: { text: "Chaflán / Semicurva NO", x: 0.48, y: 0.48 },
+    patioLabels: [
+      { text: "Patio lateral Oeste", sub: "Acceso peatonal / mascotas", x: 1.05, y: 8.80, rotate: -90 },
+      { text: "Patio / lavandería Sur (1.45 m)", sub: "Conecta en L con patio Oeste", x: 4.65, y: 11.28, rotate: 0 },
+    ],
+  },
+
+  houseFootprint: [
+    { x: 2.84, y: 1.00 },
+    { x: 5.12, y: 1.00 },
+    { x: 5.12, y: 1.53 },
+    { x: 8.03, y: 1.53 },
+    { x: 8.03, y: 10.55 },
+    { x: 2.36, y: 10.55 },
+    { x: 2.36, y: 7.65 },
+    { x: 2.01, y: 7.65 },
+    { x: 2.01, y: 5.85 },
+    { x: 2.84, y: 5.85 },
+  ],
+
+  officialCadastre: {
+    id: "cadastre-official",
+    name: "Registro oficial (Catastro / Plano No. 67)",
+    badge: "Catastro · 100.87 m²",
+    dimensions: "8.50 × 12.00 m · Brecha Este +0.47 m (~5.6 m²)",
+    areaM2: "100.87",
+    note: "Matrícula 484833 · Plano Urbanístico No. 67 (08-jul-2015). Anclado a la vereda Oeste recta (x = 0.00): sobresale ~47 cm hacia el Este (Solar #11) respecto a los 8.03 m ocupados hoy.",
+    points: [
+      { x: 1.50, y: 0.00 },
+      { x: 8.50, y: 0.00 },
+      { x: 8.50, y: 12.00 },
+      { x: 0.00, y: 12.00 },
+      { x: 0.00, y: 1.50 },
+    ],
+    eastGap: {
+      x: 8.03, y: 0.00, w: 0.47, h: 12.00,
+      label: "+0.47 m · Brecha Este (~5.6 m²)",
+    },
+    edgeLabels: [
+      { text: "7.00 m", x: 5.00, y: 0.22, rotate: 0 },
+      { text: "2.12 m", x: 0.90, y: 0.92, rotate: -45 },
+      { text: "10.50 m", x: 0.28, y: 6.75, rotate: -90 },
+      { text: "8.50 m", x: 4.25, y: 11.82, rotate: 0 },
+    ],
+    badgePos: { x: 1.05, y: 1.85 },
+  },
+
+  rooms: [
+    {
+      id: "p1-cochera",
+      name: "Cochera (L)",
+      x: 0.09, y: 0.00, w: 2.75, h: 5.85,
+      points: [
+        { x: 1.50, y: 0.00 },
+        { x: 2.84, y: 0.00 },
+        { x: 2.84, y: 5.85 },
+        { x: 0.09, y: 5.85 },
+        { x: 0.09, y: 1.50 },
+      ],
+      fill: "#f1f5f9",
+      zone: "exterior",
+      exterior: true,
+      areaOverride: 15.10,
+      labelPos: { x: 1.45, y: 0.65 },
+      areaLabel: "2.75 m libres",
+      note: "Recorta ~0.83 m al antiguo Cuarto NO para ganar 2.75 m libres de ancho. Ingreso sesgado por chaflán NO con portón en L abriendo hacia afuera para esquivar el poste exterior.",
+    },
+    {
+      id: "p1-zaguan",
+      name: "Zaguán / retiro N",
+      x: 2.84, y: 0.00, w: 5.19, h: 1.53,
+      points: [
+        { x: 2.84, y: 0.00 },
+        { x: 8.03, y: 0.00 },
+        { x: 8.03, y: 1.53 },
+        { x: 5.12, y: 1.53 },
+        { x: 5.12, y: 1.00 },
+        { x: 2.84, y: 1.00 },
+      ],
+      fill: "#eaf2e0",
+      exterior: true,
+      areaOverride: 6.73,
+      labelPos: { x: 5.75, y: 0.72 },
+      areaLabel: "retiro 1.00–1.53 m",
+      note: "Retiro frontal cubierto por voladizo de 2.ª planta. Mantiene escalonamiento real de fachada (1.00 m frente a eje O, 1.53 m frente a sala Este).",
+    },
+    {
+      id: "p1-sala",
+      name: "Sala",
+      x: 2.93, y: 1.09, w: 5.01, h: 5.08,
+      points: [
+        { x: 2.93, y: 1.09 },
+        { x: 5.03, y: 1.09 },
+        { x: 5.03, y: 1.62 },
+        { x: 7.94, y: 1.62 },
+        { x: 7.94, y: 6.17 },
+        { x: 2.93, y: 6.17 },
+      ],
+      fill: "#fff8eb",
+      areaOverride: 23.91,
+      labelPos: { x: 5.42, y: 3.70 },
+      note: "Sala integrada en L aprovechando el espacio remanente del antiguo cuarto NO. Ingreso principal desde cochera/zaguán por muro Oeste; amplia ventana al Norte.",
+    },
+    {
+      id: "p1-comedor",
+      name: "Comedor",
+      x: 2.10, y: 5.94, w: 2.93, h: 1.62,
+      fill: "#fef3c7",
+      labelOffsetY: 0.28,
+      note: "Recupera la línea de muro existente (x = 2.01 → 2.10) para dar comodidad a mesa de 4 puestos y comunicación directa con sala y barra de cocina.",
+    },
+    {
+      id: "p1-cocina",
+      name: "Cocina",
+      x: 2.45, y: 7.56, w: 2.58, h: 2.90,
+      fill: "#ffedd5",
+      labelPos: { x: 3.82, y: 9.05 },
+      note: "Cocina abierta con barra desayunadora y 2 bancos hacia el comedor. Se retrae ~0.35 m respecto al comedor para mejorar ventilación e ingreso lateral desde el patio.",
+    },
+    {
+      id: "p1-vestibulo-bano",
+      name: "Hall escalera",
+      x: 5.12, y: 7.20, w: 0.74, h: 1.15,
+      fill: "#f1f5f9",
+      compact: true,
+      note: "Circulación bajo el arranque del descanso hacia el baño social y el dormitorio trasero SE.",
+    },
+    {
+      id: "p1-bano-social",
+      name: "Baño social",
+      x: 5.95, y: 7.29, w: 0.91, h: 1.06,
+      fill: "#e0f2fe",
+      compact: true,
+      labelPos: { x: 6.40, y: 7.72 },
+      note: "Baño social ubicado bajo la escalera en L. Incluye inodoro y lavamanos bajo el tramo ascendente (confirmado en notas del prototipo).",
+    },
+    {
+      id: "p1-dormitorio-se",
+      name: "Dormitorio 1",
+      x: 5.12, y: 8.44, w: 2.82, h: 2.02,
+      fill: "#e0e7ff",
+      labelPos: { x: 6.28, y: 9.35 },
+      note: "Dormitorio en 1.ª planta (esquina SE). El extremo final de la escalera en L proyecta parcialmente sobre su borde NE — verificar altura libre ≥ 2.05 m en planos estructurales.",
+    },
+  ],
+
+  // Escalera en L alineada en las 3 plantas
+  stairs: {
+    id: "p1-escalera",
+    name: "Escalera en L (sube a 2.ª pl.)",
+    mode: "up",
+    x: 5.12, y: 6.26,
+    note: "Ingreso por el Oeste → avanza al Este (7 peldaños) → descanso en esquina NE → gira 90° al Sur (8 peldaños) subiendo pegada al muro Este.",
+    runs: [
+      { x: 5.12, y: 6.26, w: 1.83, h: 0.94, steps: 7, dir: "east" },
+      { x: 6.95, y: 7.20, w: 0.99, h: 2.15, steps: 8, dir: "south" },
+    ],
+    landing: { x: 6.95, y: 6.26, w: 0.99, h: 0.94 },
+    arrowPoints: [
+      [5.25, 6.73],
+      [7.44, 6.73],
+      [7.44, 9.20],
+    ],
+    label: { x: 6.02, y: 6.50, text: "SUBE →" },
+  },
+
+  // Muros (kind: "existing" | "new")
+  walls: [
+    // Cerramiento Oeste (desde fin portón hasta esquina SO)
+    { x: 0.00, y: 4.55, w: 0.09, h: 7.45, kind: "existing" },
+    // Muro Este medianero
+    { x: 7.94, y: 1.53, w: 0.09, h: 9.02, kind: "existing" },
+    // Muro Norte casa (existente frente sala/cuarto NO)
+    { x: 2.84, y: 1.00, w: 2.28, h: 0.09, kind: "existing" },
+    { x: 5.03, y: 1.00, w: 0.09, h: 0.53, kind: "existing" },
+    { x: 5.03, y: 1.53, w: 3.00, h: 0.09, kind: "existing" },
+    // Muro Oeste sala (recorte para cochera de 2.75 m libres)
+    { x: 2.84, y: 1.00, w: 0.09, h: 4.85, kind: "new" },
+    // Quiebre cochera → comedor
+    { x: 2.01, y: 5.85, w: 0.92, h: 0.09, kind: "new" },
+    // Muro Oeste comedor (existente)
+    { x: 2.01, y: 5.85, w: 0.09, h: 1.80, kind: "existing" },
+    // Quiebre comedor → cocina
+    { x: 2.01, y: 7.56, w: 0.44, h: 0.09, kind: "new" },
+    // Muro Oeste cocina (retraído)
+    { x: 2.36, y: 7.56, w: 0.09, h: 2.99, kind: "new" },
+    // Muro Sur casa
+    { x: 2.36, y: 10.46, w: 5.67, h: 0.09, kind: "existing" },
+    // Muro divisor Sala / Escalera (deja paso abierto al comedor en x=2.93..5.03)
+    { x: 5.03, y: 6.17, w: 3.00, h: 0.09, kind: "new" },
+    // Muro central N-S (solo tramo bajo escalera / dormitorio)
+    { x: 5.03, y: 7.20, w: 0.09, h: 3.35, kind: "existing" },
+    // Muros baño social (bajo escalera)
+    { x: 5.86, y: 7.20, w: 0.09, h: 1.24, kind: "new" },
+    { x: 6.86, y: 7.20, w: 0.09, h: 1.24, kind: "new" },
+    { x: 5.86, y: 7.20, w: 1.09, h: 0.09, kind: "new" },
+    // Muro Norte Dormitorio SE
+    { x: 5.03, y: 8.35, w: 1.92, h: 0.09, kind: "new" },
+    { x: 6.95, y: 8.35, w: 1.08, h: 0.09, kind: "new" },
+    // Tabique bajo/murete barra cocina
+    { x: 4.10, y: 8.05, w: 0.93, h: 0.09, kind: "new" },
+  ],
+
+  // Puertas, ventanas y portón en L
+  openings: [
+    // Portón en L de la cochera (chaflán NO + tramo Oeste abriendo hacia afuera)
+    {
+      id: "p1-porton-l",
+      type: "l-gate",
+      label: "Portón de garaje en L",
+      note: "Cubre el chaflán NO y el tramo Oeste (hasta y = 4.55 m). Abre hacia afuera para permitir giro sesgado evitando el poste exterior.",
+      p1: { x: 1.50, y: 0.00 },
+      p2: { x: 0.00, y: 1.50 },
+      p3: { x: 0.00, y: 4.55 },
+      swingOuter: [
+        { x: 0.55, y: -0.95 },
+        { x: -0.82, y: 0.85 },
+      ],
+    },
+    // Puerta peatonal cochera → patio Oeste
+    { type: "door", x: 0.09, y: 5.85, width: 0.90, orient: "h", swing: "sw", label: "Puerta paso patio" },
+    // Puerta principal sala (desde cochera/zaguán)
+    { type: "door", x: 2.88, y: 1.65, width: 0.92, orient: "v", swing: "se", label: "Puerta principal" },
+    // Ventana sala hacia Norte
+    { type: "window", x: 5.75, y: 1.53, width: 1.65, orient: "h" },
+    // Ventana sala hacia cochera
+    { type: "window", x: 2.84, y: 3.60, width: 1.40, orient: "v" },
+    // Ventana comedor hacia patio
+    { type: "window", x: 2.01, y: 6.25, width: 1.00, orient: "v" },
+    // Puerta cocina hacia patio Oeste
+    { type: "door", x: 2.40, y: 7.75, width: 0.82, orient: "v", swing: "sw", label: "Puerta patio cocina" },
+    // Puerta baño social
+    { type: "door", x: 5.90, y: 7.45, width: 0.65, orient: "v", swing: "se" },
+    // Puerta dormitorio SE
+    { type: "door", x: 5.20, y: 8.40, width: 0.80, orient: "h", swing: "se" },
+    // Ventana dormitorio SE al patio Sur
+    { type: "window", x: 6.00, y: 10.46, width: 1.25, orient: "h" },
+  ],
+
+  // Columnas estructurales (status: "existing" | "relocate" | "new")
+  columns: [
+    {
+      id: "p1-c1",
+      shortLabel: "C1*",
+      x: 2.055, y: 1.575,
+      status: "relocate",
+      label: "Pilar C1 — REUBICAR / Viga transferencia",
+      note: "Cae dentro de la cochera proyectada (2.75 m libres). Requiere demoler/reubicar hacia x = 2.885 m y colocar viga de transferencia para soportar la 2.ª planta.",
+    },
+    {
+      id: "p1-c1n",
+      shortLabel: "C1'",
+      x: 2.885, y: 1.575,
+      status: "new",
+      label: "Nueva columna C1' (muro Oeste sala)",
+      note: "Propuesta de apoyo estructural alineada con el nuevo muro de la sala y borde de cochera.",
+    },
+    {
+      id: "p1-c2",
+      shortLabel: "C2",
+      x: 5.075, y: 1.575,
+      status: "existing",
+      label: "Pilar C2 (existente — eje central N)",
+      note: "Se conserva alineado con el eje central y soporta transición metálica hacia 2.ª planta.",
+    },
+    {
+      id: "p1-c3",
+      shortLabel: "C3",
+      x: 7.985, y: 1.575,
+      status: "existing",
+      label: "Pilar C3 (existente — NE sala)",
+      note: "Se conserva en esquina NE de la sala.",
+    },
+    {
+      id: "p1-c4",
+      shortLabel: "C4",
+      x: 2.055, y: 6.305,
+      status: "existing",
+      label: "Pilar C4 (existente — muro O comedor)",
+      note: "Se conserva en la esquina NO del comedor.",
+    },
+    {
+      id: "p1-c5",
+      shortLabel: "C5",
+      x: 5.075, y: 6.305,
+      status: "existing",
+      label: "Pilar C5 (existente — eje central / escalera)",
+      note: "Eje clave de soporte en el arranque de la escalera en L.",
+    },
+    {
+      id: "p1-c6",
+      shortLabel: "C6",
+      x: 7.985, y: 6.305,
+      status: "existing",
+      label: "Pilar C6 (existente — muro E escalera)",
+      note: "Se conserva pegado al descanso de la escalera en L.",
+    },
+    {
+      id: "p1-c7",
+      shortLabel: "C7",
+      x: 2.055, y: 10.505,
+      status: "existing",
+      label: "Pilar C7 (existente — SO cocina)",
+      note: "Referencia de eje existente; si la cocina se retrae a x=2.45, evaluar viga de borde o conservar muro/pilar exterior.",
+    },
+    {
+      id: "p1-c8",
+      shortLabel: "C8",
+      x: 5.075, y: 10.505,
+      status: "existing",
+      label: "Pilar C8 (existente — eje central S)",
+      note: "Se conserva en el encuentro entre cocina y dormitorio SE.",
+    },
+    {
+      id: "p1-c9",
+      shortLabel: "C9",
+      x: 7.985, y: 10.505,
+      status: "existing",
+      label: "Pilar C9 (existente — esquina SE)",
+      note: "Se conserva en esquina SE de la casa.",
+    },
+  ],
+
+  // Mobiliario esquemático y aparatos sanitarios
+  furniture: [
+    {
+      id: "p1-auto",
+      type: "car",
+      x: 0.72, y: 1.48, w: 1.72, h: 3.92,
+      label: "Vehículo (esquemático)",
+      note: "Auto sedán/SUV compacto (~1.72 × 3.92 m). Holgura lateral de ~0.50 m respecto al muro sala; entra sesgado por el chaflán evitando el poste exterior.",
+    },
+    {
+      type: "sofa-l",
+      x: 5.25, y: 1.85, w: 2.45, h: 1.55,
+      orient: "ne",
+      label: "Sofá en L",
+    },
+    { type: "table-round", x: 6.18, y: 3.85, r: 0.45, label: "Mesa centro" },
+    { type: "tv-console", x: 7.45, y: 3.30, w: 0.36, h: 1.45, label: "Mueble TV" },
+    { type: "dining", x: 2.58, y: 6.32, w: 1.48, h: 0.88, seats: 4, label: "Comedor 4p" },
+    {
+      type: "kitchen-counter-l",
+      x: 2.50, y: 8.55, w: 2.46, h: 1.84,
+      label: "Mesón cocina en L",
+    },
+    { type: "fridge", x: 4.30, y: 9.05, w: 0.65, h: 0.68, label: "Refri" },
+    { type: "bar-stools", x: 4.18, y: 7.66, count: 2, label: "Barra 2 bancos" },
+    { type: "toilet", x: 6.12, y: 7.82, w: 0.40, h: 0.48, orient: "s", label: "Inodoro" },
+    { type: "basin", x: 6.42, y: 7.34, w: 0.38, h: 0.30, label: "Lavamanos bajo esc." },
+    { type: "bed", x: 5.75, y: 8.95, w: 1.98, h: 1.32, size: "double", orient: "e", label: "Cama" },
+    { type: "laundry", x: 0.14, y: 11.12, w: 0.90, h: 0.78, label: "Lavadero SO" },
+    { type: "washer", x: 7.22, y: 11.20, w: 0.66, h: 0.66, label: "Lavadora" },
+  ],
+
+  exteriorObjects: [
+    {
+      id: "ext-poste",
+      type: "pole",
+      x: 0.85, y: -1.50,
+      label: "Poste exterior (calle)",
+      note: "Poste en vía pública a 1.50 m del borde Norte del predio; obliga a entrar sesgado por el portón en L.",
+    },
+  ],
+
+  dimensions: [
+    // Cadena horizontal superior (anchos E–O)
+    { axis: "h", y: -0.32, x1: 0.09, x2: 2.84, text: "2.75 cochera", side: "top" },
+    { axis: "h", y: -0.32, x1: 2.93, x2: 7.94, text: "5.01 sala", side: "top" },
+
+    // Cadena vertical izquierda (N–S)
+    { axis: "v", x: 1.76, y1: 0.00, y2: 5.85, text: "5.85", side: "left" },
+    { axis: "v", x: 1.76, y1: 5.94, y2: 7.56, text: "1.62", side: "left" },
+    { axis: "v", x: 1.76, y1: 7.65, y2: 10.46, text: "2.90", side: "left" },
+    { axis: "v", x: 1.76, y1: 10.55, y2: 12.00, text: "1.45", side: "left" },
+
+    // Cadena vertical derecha (fuera del catastro 8.50 m)
+    { axis: "v", x: 8.88, y1: 0.00, y2: 1.53, text: "1.53", side: "right" },
+    { axis: "v", x: 8.88, y1: 1.62, y2: 6.17, text: "4.55", side: "right" },
+    { axis: "v", x: 8.88, y1: 6.26, y2: 9.35, text: "3.09 esc.", side: "right" },
+    { axis: "v", x: 8.88, y1: 9.44, y2: 10.46, text: "1.02", side: "right" },
+    { axis: "v", x: 8.88, y1: 10.55, y2: 12.00, text: "1.45", side: "right" },
+
+    // Ancho interior cocina
+    { axis: "h", y: 10.78, x1: 2.45, x2: 5.03, text: "2.58 cocina", side: "bottom" },
+    { axis: "h", y: 10.78, x1: 5.12, x2: 7.94, text: "2.82 dorm.", side: "bottom" },
+
+    // Ancho total ocupado actual
+    { axis: "h", y: 12.34, x1: 0.00, x2: 8.03, text: "8.03 m (ocupado actual)", side: "bottom" },
+  ],
+
+  notes: [
+    "Cochera de 2.75 m libres: se recorta ~0.83 m del antiguo Cuarto NO; portón en L abre hacia afuera esquivando el poste exterior.",
+    "ATENCIÓN ESTRUCTURAL: la columna existente C1 (x=2.055) queda dentro de la cochera → requiere viga de transferencia o nueva columna C1' (x=2.885).",
+    "Escalera en L fijada exactamente en x = 5.12→7.94, y = 6.26→9.35 (alineada con 2.ª y 3.ª planta).",
+    "Baño social (0.91 × 1.06 m) bajo la escalera incluye lavamanos e inodoro.",
+    "Revisar altura libre bajo el tramo final de la escalera sobre la esquina NE del Dormitorio 1.",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Prototipo Propuesto — 2.ª Planta (estructura metálica liviana, 4 dormitorios + 2 baños + balcón).
+ * Huella de voladizo Oeste: x = 0.81 → 8.03 (7.22 m), y = 0.50 → 11.50 (11.00 m), con chaflán NO.
+ * Escalera en L alineada exactamente con 1.ª y 3.ª planta (x = 5.12→7.94, y = 6.26→9.35).
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PROTOTIPO_P2_DATA = {
+  id: "p2",
+  shortLabel: "2.ª Planta",
+  badge: "Prototipo · P2",
+  subtitle: "4 dormitorios · 2 baños (principal en suite) · Balcón NO · Escalera en L con estar interior",
+
+  meta: {
+    titulo: "Prototipo Propuesto — 2.ª Planta",
+    codigoPredial: "048-5153-010-0-0-0-1",
+    areaCatastralM2: 100.87,
+    areaConstruidaM2: 78.6,
+    alturaLibreM: 2.60,
+    espesorMuroM: 0.09,
+    sistemaEstructural: "Estructura metálica liviana sobre 1.ª planta",
+  },
+
+  lot: {
+    widthM: 8.50,
+    actualWidthM: 8.03,
+    heightM: 12.00,
+    nwCurveRadiusM: 1.50,
+    points: [
+      { x: 1.50, y: 0.00 },
+      { x: 8.03, y: 0.00 },
+      { x: 8.03, y: 12.00 },
+      { x: 0.00, y: 12.00 },
+      { x: 0.00, y: 1.50 },
+    ],
+    labels: [
+      { text: "NORTE — Calle Vehicular (9.12 m catastro)", x: 4.25, y: -0.95, anchor: "middle", rotate: 0, kind: "street" },
+      { text: "ESTE — Solar #11 · Sin vecino (12.00 m)", x: 9.65, y: 6.00, anchor: "middle", rotate: 90, kind: "neighbor" },
+      { text: "SUR — Solar #9 (8.50 m catastro)", x: 4.25, y: 12.92, anchor: "middle", rotate: 0, kind: "neighbor" },
+      { text: "OESTE — Calle Vehicular · Acera (10.50 m)", x: -0.92, y: 6.75, anchor: "middle", rotate: -90, kind: "street" },
+    ],
+    chamferLabel: { text: "Límite solar NO", x: 0.44, y: 0.44 },
+    patioLabels: [
+      { text: "Retiro aéreo O (0.81 m)", sub: "Proyección sobre patio/cochera", x: 0.40, y: 6.20, rotate: -90 },
+    ],
+  },
+
+  // Huella de 2.ª planta (voladizo hacia Oeste y Norte/Sur respecto a P1)
+  houseFootprint: [
+    { x: 1.65, y: 0.50 },
+    { x: 8.03, y: 0.50 },
+    { x: 8.03, y: 11.50 },
+    { x: 0.81, y: 11.50 },
+    { x: 0.81, y: 1.35 },
+  ],
+
+  // Silueta de 1.ª planta para referencia visual conmutable
+  refFootprintP1: [
+    { x: 2.84, y: 1.00 },
+    { x: 5.12, y: 1.00 },
+    { x: 5.12, y: 1.53 },
+    { x: 8.03, y: 1.53 },
+    { x: 8.03, y: 10.55 },
+    { x: 2.36, y: 10.55 },
+    { x: 2.36, y: 7.65 },
+    { x: 2.01, y: 7.65 },
+    { x: 2.01, y: 5.85 },
+    { x: 2.84, y: 5.85 },
+  ],
+
+  officialCadastre: {
+    id: "cadastre-official",
+    name: "Registro oficial (Catastro / Plano No. 67)",
+    badge: "Catastro · 100.87 m²",
+    dimensions: "8.50 × 12.00 m · Brecha Este +0.47 m (~5.6 m²)",
+    areaM2: "100.87",
+    note: "Matrícula 484833 · Plano Urbanístico No. 67 (08-jul-2015). El voladizo de 2.ª planta queda dentro de la proyección del solar actual (8.03 × 12.00 m).",
+    points: [
+      { x: 1.50, y: 0.00 },
+      { x: 8.50, y: 0.00 },
+      { x: 8.50, y: 12.00 },
+      { x: 0.00, y: 12.00 },
+      { x: 0.00, y: 1.50 },
+    ],
+    eastGap: {
+      x: 8.03, y: 0.00, w: 0.47, h: 12.00,
+      label: "+0.47 m · Brecha Este (~5.6 m²)",
+    },
+    edgeLabels: [
+      { text: "7.00 m", x: 5.00, y: 0.22, rotate: 0 },
+      { text: "10.50 m", x: 0.28, y: 6.75, rotate: -90 },
+      { text: "8.50 m", x: 4.25, y: 11.82, rotate: 0 },
+    ],
+    badgePos: { x: 1.05, y: 1.85 },
+  },
+
+  rooms: [
+    {
+      id: "p2-balcon",
+      name: "Balcón NO",
+      x: 0.81, y: 0.50, w: 4.22, h: 1.50,
+      points: [
+        { x: 1.65, y: 0.50 },
+        { x: 5.03, y: 0.50 },
+        { x: 5.03, y: 2.00 },
+        { x: 0.81, y: 2.00 },
+        { x: 0.81, y: 1.35 },
+      ],
+      fill: "#eaf2e0",
+      exterior: true,
+      areaOverride: 5.97,
+      labelPos: { x: 3.15, y: 1.15 },
+      areaLabel: "con baranda",
+      note: "Balcón exterior con chaflán NO sobre la cochera. Acceso desde el hall central; espacio para sillón lounge.",
+    },
+    {
+      id: "p2-dorm-principal",
+      name: "Dorm. Principal",
+      x: 5.12, y: 0.59, w: 2.82, h: 3.61,
+      fill: "#dbeafe",
+      labelPos: { x: 6.48, y: 3.10 },
+      note: "Dormitorio principal en suite (esquina NE). Clóset en pared Oeste, cama matrimonial bajo ventana Norte y acceso directo al baño privado.",
+    },
+    {
+      id: "p2-bano-principal",
+      name: "Baño Principal",
+      x: 5.12, y: 4.29, w: 2.82, h: 1.88,
+      fill: "#e0f2fe",
+      labelPos: { x: 6.52, y: 4.78 },
+      note: "Baño en suite: tina/ducha al Oeste, inodoro centro y lavamanos al Este. Pendiente definir ducto de ventilación o extractor mecánico.",
+    },
+    {
+      id: "p2-dorm-2",
+      name: "Dormitorio 2",
+      x: 0.90, y: 2.09, w: 2.79, h: 3.56,
+      fill: "#f8fafc",
+      labelPos: { x: 2.28, y: 4.48 },
+      note: "Dormitorio secundario NO con ventana al balcón frontal, cama matrimonial y escritorio.",
+    },
+    {
+      id: "p2-bano-compartido",
+      name: "Baño Compartido",
+      x: 0.90, y: 5.74, w: 1.95, h: 2.06,
+      fill: "#e0f2fe",
+      labelPos: { x: 1.88, y: 6.58 },
+      note: "Baño compartido para dormitorios 2, 3 y 4. Lavamanos Norte, ducha SO e inodoro SE. Prever ventana alta al Oeste para ventilación natural.",
+    },
+    {
+      id: "p2-hall",
+      name: "Hall / Pasillo",
+      x: 3.78, y: 2.09, w: 1.25, h: 9.32,
+      fill: "#f1f5f9",
+      labelPos: { x: 4.40, y: 5.50 },
+      note: "Eje de circulación central de 1.25 m libres. Conecta balcón NO, todos los dormitorios, baño compartido, estar interior y escalera en L.",
+    },
+    {
+      id: "p2-acceso-bano",
+      name: "Acceso baño",
+      x: 2.94, y: 5.74, w: 0.84, h: 2.06,
+      fill: "#f1f5f9",
+      compact: true,
+      note: "Ensanche del hall para puerta de baño compartido y flujo hacia el dormitorio 3.",
+    },
+    {
+      id: "p2-estar-esc",
+      name: "Estar escalera",
+      x: 5.12, y: 7.20, w: 1.74, h: 2.15,
+      fill: "#fef9c3",
+      labelPos: { x: 5.98, y: 7.62 },
+      note: "Descanso/balcón interior junto a la baranda de subida de la escalera en L. Incluye sillón individual sin obstruir el paso.",
+    },
+    {
+      id: "p2-dorm-3",
+      name: "Dormitorio 3",
+      x: 0.90, y: 7.89, w: 2.79, h: 3.52,
+      fill: "#f8fafc",
+      labelPos: { x: 2.28, y: 8.65 },
+      note: "Dormitorio secundario SO con escritorio Norte, cama matrimonial Sur y ventana al Oeste.",
+    },
+    {
+      id: "p2-dorm-4",
+      name: "Dormitorio 4",
+      x: 5.12, y: 9.44, w: 2.82, h: 1.97,
+      fill: "#f8fafc",
+      labelPos: { x: 6.45, y: 10.05 },
+      note: "Dormitorio secundario SE con cama individual y acceso desde el extremo Sur del hall central.",
+    },
+  ],
+
+  // Escalera en L alineada con P1 y P3
+  stairs: {
+    id: "p2-escalera",
+    name: "Escalera en L (sube a 3.ª pl.)",
+    mode: "up",
+    x: 5.12, y: 6.26,
+    note: "Mismo recorrido que en 1.ª planta: ingreso por el Oeste → Este (7 peldaños) → descanso NE → giro 90° al Sur (8 peldaños) subiendo pegada al muro Este hacia la terraza techada.",
+    runs: [
+      { x: 5.12, y: 6.26, w: 1.83, h: 0.94, steps: 7, dir: "east" },
+      { x: 6.95, y: 7.20, w: 0.99, h: 2.15, steps: 8, dir: "south" },
+    ],
+    landing: { x: 6.95, y: 6.26, w: 0.99, h: 0.94 },
+    arrowPoints: [
+      [5.25, 6.73],
+      [7.44, 6.73],
+      [7.44, 9.20],
+    ],
+    railingLines: [
+      { x1: 5.12, y1: 7.20, x2: 6.95, y2: 7.20 },
+      { x1: 6.95, y1: 7.20, x2: 6.95, y2: 9.35 },
+    ],
+    label: { x: 6.02, y: 6.50, text: "SUBE →" },
+  },
+
+  walls: [
+    // Perímetro exterior Este
+    { x: 7.94, y: 0.50, w: 0.09, h: 11.00, kind: "new" },
+    // Perímetro Norte (dorm. principal)
+    { x: 5.03, y: 0.50, w: 3.00, h: 0.09, kind: "new" },
+    // Perímetro Norte (dorm. 2 + hall hacia balcón)
+    { x: 0.81, y: 2.00, w: 4.31, h: 0.09, kind: "new" },
+    // Perímetro Oeste (dorm. 2, baño, dorm. 3)
+    { x: 0.81, y: 2.00, w: 0.09, h: 9.50, kind: "new" },
+    // Perímetro Sur completo
+    { x: 0.81, y: 11.41, w: 7.22, h: 0.09, kind: "new" },
+
+    // Eje central Este (separa hall de dorm. principal, baño principal y escalera)
+    { x: 5.03, y: 0.50, w: 0.09, h: 5.76, kind: "new" },
+    // Eje central Oeste (separa dorm. 2, baño y dorm. 3 del hall)
+    { x: 3.69, y: 2.00, w: 0.09, h: 3.74, kind: "new" },
+    { x: 3.69, y: 7.80, w: 0.09, h: 3.70, kind: "new" },
+
+    // Divisiones franja Este
+    { x: 5.03, y: 4.20, w: 3.00, h: 0.09, kind: "new" },
+    { x: 5.03, y: 6.17, w: 3.00, h: 0.09, kind: "new" },
+    { x: 5.03, y: 9.35, w: 3.00, h: 0.09, kind: "new" },
+
+    // Divisiones franja Oeste
+    { x: 0.81, y: 5.65, w: 2.97, h: 0.09, kind: "new" },
+    { x: 2.85, y: 5.65, w: 0.09, h: 2.24, kind: "new" },
+    { x: 0.81, y: 7.80, w: 2.97, h: 0.09, kind: "new" },
+
+    // Muro Sur de hall hacia dorm. 4 (con puerta)
+    { x: 5.03, y: 9.35, w: 0.09, h: 2.15, kind: "new" },
+
+    // Baranda del balcón NO (tratada como muro bajo/delgado)
+    { x: 0.81, y: 1.35, w: 0.06, h: 0.65, kind: "railing" },
+    { x: 1.65, y: 0.50, w: 3.38, h: 0.06, kind: "railing" },
+  ],
+
+  openings: [
+    // Chaflán baranda balcón NO
+    { type: "railing-diag", x1: 0.81, y1: 1.35, x2: 1.65, y2: 0.50 },
+    // Puerta hall → balcón NO
+    { type: "door", x: 4.02, y: 2.04, width: 0.86, orient: "h", swing: "se" },
+    // Puerta dorm. principal (desde hall)
+    { type: "door", x: 5.07, y: 2.45, width: 0.82, orient: "v", swing: "sw" },
+    // Ventana dorm. principal Norte
+    { type: "window", x: 6.10, y: 0.50, width: 1.35, orient: "h" },
+    // Puerta baño principal (desde dorm. principal)
+    { type: "door", x: 6.90, y: 4.24, width: 0.72, orient: "h", swing: "se" },
+    // Ventana dorm. 2 hacia balcón
+    { type: "window", x: 1.65, y: 2.00, width: 1.35, orient: "h" },
+    // Puerta dorm. 2
+    { type: "door", x: 2.88, y: 5.69, width: 0.78, orient: "h", swing: "nw" },
+    // Puerta baño compartido
+    { type: "door", x: 2.89, y: 6.25, width: 0.72, orient: "v", swing: "sw" },
+    // Ventana alta baño compartido Oeste
+    { type: "window", x: 0.81, y: 6.30, width: 0.80, orient: "v" },
+    // Puerta dorm. 3
+    { type: "door", x: 2.88, y: 7.84, width: 0.78, orient: "h", swing: "se" },
+    // Ventana dorm. 3 Oeste
+    { type: "window", x: 0.81, y: 8.85, width: 1.25, orient: "v" },
+    // Puerta dorm. 4 (desde hall Sur)
+    { type: "door", x: 5.07, y: 9.68, width: 0.78, orient: "v", swing: "se" },
+    // Ventana dorm. 4 Sur
+    { type: "window", x: 6.00, y: 11.41, width: 1.20, orient: "h" },
+  ],
+
+  columns: [
+    // Borde Oeste del voladizo (estructura metálica)
+    { id: "p2-c1v", shortLabel: "M1", x: 0.855, y: 2.045, status: "new", label: "Columna metálica M1 (borde voladizo NO)", note: "Alineada con fachada de dorm. 2 y borde Oeste de 2.ª planta." },
+    { id: "p2-c4v", shortLabel: "M2", x: 0.855, y: 6.305, status: "new", label: "Columna metálica M2 (borde voladizo O)", note: "Alineada transversalmente con eje C4/C5/C6." },
+    { id: "p2-c7v", shortLabel: "M3", x: 0.855, y: 11.455, status: "new", label: "Columna metálica M3 (esquina SO)", note: "Soporta esquina SO de 2.ª y 3.ª planta." },
+    // Eje central y Este (alineados con columnas de P1)
+    { id: "p2-c2", shortLabel: "C2", x: 5.075, y: 1.575, status: "existing", label: "Proyección C2 (eje central N)", note: "Baja directo a columna existente C2 en 1.ª planta." },
+    { id: "p2-c3", shortLabel: "C3", x: 7.985, y: 1.575, status: "existing", label: "Proyección C3 (muro E dorm. princ.)", note: "Baja directo a columna existente C3 en 1.ª planta." },
+    { id: "p2-c5", shortLabel: "C5", x: 5.075, y: 6.305, status: "existing", label: "Proyección C5 (eje central / escalera)", note: "Baja directo a columna existente C5 en 1.ª planta." },
+    { id: "p2-c6", shortLabel: "C6", x: 7.985, y: 6.305, status: "existing", label: "Proyección C6 (muro E descanso)", note: "Baja directo a columna existente C6 en 1.ª planta." },
+    { id: "p2-c8", shortLabel: "C8", x: 5.075, y: 10.505, status: "existing", label: "Proyección C8 (eje central S)", note: "Baja directo a columna existente C8 en 1.ª planta." },
+    { id: "p2-c9", shortLabel: "C9", x: 7.985, y: 10.505, status: "existing", label: "Proyección C9 (muro E dorm. 4)", note: "Baja directo a columna existente C9 en 1.ª planta." },
+  ],
+
+  furniture: [
+    // Balcón
+    { type: "armchair", x: 1.55, y: 0.90, w: 0.78, h: 0.78, orient: "s", label: "Sillón lounge" },
+    // Dormitorio principal
+    { type: "bed", x: 5.95, y: 0.80, w: 1.72, h: 1.98, size: "queen", orient: "n", label: "Cama matrimonial" },
+    { type: "closet", x: 5.18, y: 1.00, w: 0.56, h: 1.75, label: "Clóset" },
+    // Baño principal
+    { type: "tub", x: 5.20, y: 4.38, w: 0.74, h: 1.66, label: "Tina / ducha" },
+    { type: "toilet", x: 6.30, y: 5.56, w: 0.42, h: 0.52, orient: "n", label: "Inodoro" },
+    { type: "basin", x: 7.12, y: 5.68, w: 0.62, h: 0.38, label: "Lavamanos" },
+    // Estar escalera
+    { type: "armchair", x: 5.52, y: 8.15, w: 0.84, h: 0.82, orient: "e", label: "Sillón interior" },
+    // Dormitorio 2
+    { type: "bed", x: 1.05, y: 2.35, w: 1.88, h: 1.55, size: "double", orient: "w", label: "Cama" },
+    { type: "desk", x: 1.05, y: 4.92, w: 1.15, h: 0.55, label: "Escritorio" },
+    // Baño compartido
+    { type: "basin", x: 1.05, y: 5.82, w: 0.64, h: 0.38, label: "Lavamanos" },
+    { type: "shower", x: 1.00, y: 6.72, w: 0.86, h: 0.96, label: "Ducha" },
+    { type: "toilet", x: 2.22, y: 7.12, w: 0.42, h: 0.54, orient: "n", label: "Inodoro" },
+    // Dormitorio 3
+    { type: "desk", x: 1.05, y: 8.05, w: 1.15, h: 0.55, label: "Escritorio" },
+    { type: "bed", x: 1.18, y: 9.48, w: 1.65, h: 1.85, size: "double", orient: "s", label: "Cama" },
+    // Dormitorio 4
+    { type: "bed", x: 5.82, y: 10.35, w: 1.98, h: 0.96, size: "single", orient: "e", label: "Cama" },
+  ],
+
+  exteriorObjects: [
+    {
+      id: "ext-poste",
+      type: "pole",
+      x: 0.85, y: -1.50,
+      label: "Poste exterior (calle)",
+      note: "Referencia de ubicación en calle Norte respecto al voladizo del balcón NO.",
+    },
+  ],
+
+  dimensions: [
+    // Cadena horizontal superior
+    { axis: "h", y: -0.32, x1: 0.81, x2: 5.03, text: "4.22 balcón", side: "top" },
+    { axis: "h", y: -0.32, x1: 5.12, x2: 7.94, text: "2.82", side: "top" },
+
+    // Cadena horizontal inferior (anchos de franjas)
+    { axis: "h", y: 12.28, x1: 0.90, x2: 3.69, text: "2.79", side: "bottom" },
+    { axis: "h", y: 12.28, x1: 3.78, x2: 5.03, text: "1.25 hall", side: "bottom" },
+    { axis: "h", y: 12.28, x1: 5.12, x2: 7.94, text: "2.82", side: "bottom" },
+
+    // Cadena vertical izquierda
+    { axis: "v", x: 0.45, y1: 0.50, y2: 2.00, text: "1.50", side: "left" },
+    { axis: "v", x: 0.45, y1: 2.09, y2: 5.65, text: "3.56", side: "left" },
+    { axis: "v", x: 0.45, y1: 5.74, y2: 7.80, text: "2.06", side: "left" },
+    { axis: "v", x: 0.45, y1: 7.89, y2: 11.41, text: "3.52", side: "left" },
+
+    // Cadena vertical derecha
+    { axis: "v", x: 8.88, y1: 0.59, y2: 4.20, text: "3.61", side: "right" },
+    { axis: "v", x: 8.88, y1: 4.29, y2: 6.17, text: "1.88", side: "right" },
+    { axis: "v", x: 8.88, y1: 6.26, y2: 9.35, text: "3.09 esc.", side: "right" },
+    { axis: "v", x: 8.88, y1: 9.44, y2: 11.41, text: "1.97", side: "right" },
+  ],
+
+  notes: [
+    "Huella proyectada de 7.22 × 11.00 m con retiro aéreo Oeste de 0.81 m (activa «Huella 1.ª pl.» para ver el voladizo).",
+    "El sillón junto a la escalera ocupa el estar interior sin estorbar el giro de subida.",
+    "Baño principal (en suite) no tiene fachada exterior: considerar ducto de ventilación o extractor mecánico hacia cubierta.",
+    "Verificar con ingeniero la transmisión de cargas de M1–M3 (borde Oeste) hacia vigas/cimentación en la cochera.",
+    "Alineación sanitaria recomendada: bajante de baño compartido queda al Oeste cerca de la tubería principal.",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Prototipo Propuesto — 3.ª Planta (terraza techada con estructura metálica).
+ * Incluye zona gym, sala social, cocineta SE, hueco/llegada correcta de escalera en L
+ * (corrigiendo la omisión de Planner 5D) y reserva para futuro medio baño sobre bajante de P2.
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PROTOTIPO_P3_DATA = {
+  id: "p3",
+  shortLabel: "3.ª Planta",
+  badge: "Prototipo · P3",
+  subtitle: "Terraza techada (estructura metálica) · Gym · Sala · Cocineta SE · Llegada escalera en L",
+
+  meta: {
+    titulo: "Prototipo Propuesto — 3.ª Planta (Terraza techada)",
+    codigoPredial: "048-5153-010-0-0-0-1",
+    areaCatastralM2: 100.87,
+    areaConstruidaM2: 78.6,
+    alturaLibreM: 2.80,
+    espesorMuroM: 0.09,
+    sistemaEstructural: "Cubierta y pórticos metálicos livianos",
+  },
+
+  lot: {
+    widthM: 8.50,
+    actualWidthM: 8.03,
+    heightM: 12.00,
+    nwCurveRadiusM: 1.50,
+    points: [
+      { x: 1.50, y: 0.00 },
+      { x: 8.03, y: 0.00 },
+      { x: 8.03, y: 12.00 },
+      { x: 0.00, y: 12.00 },
+      { x: 0.00, y: 1.50 },
+    ],
+    labels: [
+      { text: "NORTE — Calle Vehicular (9.12 m catastro)", x: 4.25, y: -0.95, anchor: "middle", rotate: 0, kind: "street" },
+      { text: "ESTE — Solar #11 · Sin vecino (12.00 m)", x: 9.65, y: 6.00, anchor: "middle", rotate: 90, kind: "neighbor" },
+      { text: "SUR — Solar #9 (8.50 m catastro)", x: 4.25, y: 12.92, anchor: "middle", rotate: 0, kind: "neighbor" },
+      { text: "OESTE — Calle Vehicular · Acera (10.50 m)", x: -0.92, y: 6.75, anchor: "middle", rotate: -90, kind: "street" },
+    ],
+    chamferLabel: { text: "Límite solar NO", x: 0.44, y: 0.44 },
+    patioLabels: [
+      { text: "Retiro aéreo O (0.81 m)", sub: "Proyección alero / cubierta", x: 0.40, y: 6.20, rotate: -90 },
+    ],
+  },
+
+  houseFootprint: [
+    { x: 1.65, y: 0.50 },
+    { x: 8.03, y: 0.50 },
+    { x: 8.03, y: 11.50 },
+    { x: 0.81, y: 11.50 },
+    { x: 0.81, y: 1.35 },
+  ],
+
+  refFootprintP1: [
+    { x: 2.84, y: 1.00 },
+    { x: 5.12, y: 1.00 },
+    { x: 5.12, y: 1.53 },
+    { x: 8.03, y: 1.53 },
+    { x: 8.03, y: 10.55 },
+    { x: 2.36, y: 10.55 },
+    { x: 2.36, y: 7.65 },
+    { x: 2.01, y: 7.65 },
+    { x: 2.01, y: 5.85 },
+    { x: 2.84, y: 5.85 },
+  ],
+
+  officialCadastre: {
+    id: "cadastre-official",
+    name: "Registro oficial (Catastro / Plano No. 67)",
+    badge: "Catastro · 100.87 m²",
+    dimensions: "8.50 × 12.00 m · Brecha Este +0.47 m (~5.6 m²)",
+    areaM2: "100.87",
+    note: "Matrícula 484833 · Plano Urbanístico No. 67 (08-jul-2015). Toda la terraza techada queda contenida dentro del ancho físico actual (8.03 m).",
+    points: [
+      { x: 1.50, y: 0.00 },
+      { x: 8.50, y: 0.00 },
+      { x: 8.50, y: 12.00 },
+      { x: 0.00, y: 12.00 },
+      { x: 0.00, y: 1.50 },
+    ],
+    eastGap: {
+      x: 8.03, y: 0.00, w: 0.47, h: 12.00,
+      label: "+0.47 m · Brecha Este (~5.6 m²)",
+    },
+    edgeLabels: [
+      { text: "7.00 m", x: 5.00, y: 0.22, rotate: 0 },
+      { text: "10.50 m", x: 0.28, y: 6.75, rotate: -90 },
+      { text: "8.50 m", x: 4.25, y: 11.82, rotate: 0 },
+    ],
+    badgePos: { x: 1.05, y: 1.85 },
+  },
+
+  rooms: [
+    {
+      id: "p3-gym",
+      name: "Zona Gimnasio / Terraza",
+      x: 0.90, y: 0.59, w: 7.04, h: 5.58,
+      points: [
+        { x: 1.65, y: 0.59 },
+        { x: 7.94, y: 0.59 },
+        { x: 7.94, y: 6.17 },
+        { x: 0.90, y: 6.17 },
+        { x: 0.90, y: 1.38 },
+      ],
+      fill: "#f0fdf4",
+      areaOverride: 38.98,
+      labelPos: { x: 4.20, y: 3.10 },
+      note: "Planta libre techada con estructura metálica para gimnasio y actividades sociales. Ventanales amplios hacia Norte y Oeste para ventilación cruzada.",
+    },
+    {
+      id: "p3-sala",
+      name: "Sala / Estar social",
+      x: 0.90, y: 6.17, w: 4.13, h: 3.18,
+      fill: "#fffbeb",
+      labelPos: { x: 2.62, y: 7.65 },
+      note: "Área social junto a la llegada/baranda de la escalera en L. Sofá en L con mesa de centro.",
+    },
+    {
+      id: "p3-libre-so",
+      name: "Área libre / Futuro ½ baño",
+      x: 0.90, y: 9.35, w: 4.13, h: 2.06,
+      fill: "#f8fafc",
+      labelPos: { x: 3.70, y: 10.35 },
+      note: "Espacio flexible (lounge/comedor exterior). La esquina SO (x = 0.90 → 2.85) coincide con la bajante húmeda del baño compartido de 2.ª planta para un eventual medio baño.",
+    },
+    {
+      id: "p3-cocineta",
+      name: "Cocineta y Barra",
+      x: 5.12, y: 9.44, w: 2.82, h: 1.97,
+      fill: "#ffedd5",
+      labelPos: { x: 6.45, y: 10.30 },
+      note: "Cocineta compacta al fondo Sureste con mesón (cocina + lavaplatos) y barra/isla de servicio. Confirmar bajante de desagüe y punto de agua.",
+    },
+  ],
+
+  // Hueco y llegada de escalera en L desde 2.ª planta (corregido respecto a Planner 5D)
+  stairs: {
+    id: "p3-escalera",
+    name: "Hueco y llegada escalera en L",
+    mode: "arrival",
+    x: 5.12, y: 6.26,
+    note: "Hueco de escalera que sube desde la 2.ª planta (no se dibujó en el boceto de Planner 5D). Protegido con baranda de seguridad de altura mínima 0.95 m en lados Norte, Oeste y Sur.",
+    runs: [
+      { x: 5.12, y: 6.26, w: 1.83, h: 0.94, steps: 7, dir: "east" },
+      { x: 6.95, y: 7.20, w: 0.99, h: 2.15, steps: 8, dir: "south" },
+    ],
+    landing: { x: 6.95, y: 6.26, w: 0.99, h: 0.94 },
+    voidBox: { x: 5.12, y: 6.26, w: 2.82, h: 3.09 },
+    arrowPoints: [
+      [5.25, 6.73],
+      [7.44, 6.73],
+      [7.44, 9.20],
+    ],
+    railingLines: [
+      { x1: 5.12, y1: 6.26, x2: 7.94, y2: 6.26 },
+      { x1: 5.12, y1: 6.26, x2: 5.12, y2: 7.20 },
+      { x1: 5.12, y1: 7.20, x2: 6.95, y2: 7.20 },
+      { x1: 6.95, y1: 7.20, x2: 6.95, y2: 9.35 },
+    ],
+    label: { x: 6.02, y: 6.50, text: "LLEGADA" },
+  },
+
+  // Reserva opcional punteada para futuro ½ baño (alineada a P2)
+  futureZones: [
+    {
+      id: "p3-futuro-bano",
+      x: 0.90, y: 9.44, w: 1.95, h: 1.97,
+      title: "Futuro ½ baño",
+      sub: "Eje húmedo P2",
+      note: "Sugerencia arquitectónica: alinear un posible medio baño social con la columna húmeda del baño compartido de 2.ª planta (x = 0.90 → 2.85).",
+    },
+  ],
+
+  walls: [
+    // Perímetro exterior completo (muro bajo o cerramiento con ventanales)
+    { x: 7.94, y: 0.50, w: 0.09, h: 11.00, kind: "new" },
+    { x: 1.65, y: 0.50, w: 6.38, h: 0.09, kind: "new" },
+    { x: 0.81, y: 1.35, w: 0.09, h: 10.15, kind: "new" },
+    { x: 0.81, y: 11.41, w: 7.22, h: 0.09, kind: "new" },
+    // Chaflán NO (muro delgado / ventanal)
+    { x: 5.03, y: 6.26, w: 0.09, h: 3.09, kind: "railing" },
+    { x: 5.03, y: 6.17, w: 3.00, h: 0.09, kind: "railing" },
+  ],
+
+  openings: [
+    { type: "railing-diag", x1: 0.81, y1: 1.35, x2: 1.65, y2: 0.50 },
+    // Ventanales amplios hacia calles Norte y Oeste
+    { type: "window", x: 2.30, y: 0.50, width: 2.20, orient: "h" },
+    { type: "window", x: 5.40, y: 0.50, width: 1.85, orient: "h" },
+    { type: "window", x: 0.81, y: 2.20, width: 2.20, orient: "v" },
+    { type: "window", x: 0.81, y: 6.30, width: 2.10, orient: "v" },
+    { type: "window", x: 5.60, y: 11.41, width: 1.65, orient: "h" },
+  ],
+
+  columns: [
+    { id: "p3-c1v", shortLabel: "M1", x: 0.855, y: 2.045, status: "new", label: "Columna metálica M1 (cubierta)", note: "Soporta pórtico metálico Norte-Oeste." },
+    { id: "p3-c4v", shortLabel: "M2", x: 0.855, y: 6.305, status: "new", label: "Columna metálica M2 (cubierta)", note: "Soporta pórtico metálico central." },
+    { id: "p3-c7v", shortLabel: "M3", x: 0.855, y: 11.455, status: "new", label: "Columna metálica M3 (cubierta)", note: "Soporta pórtico metálico Sur-Oeste." },
+    { id: "p3-c2", shortLabel: "C2", x: 5.075, y: 1.575, status: "existing", label: "Eje C2 (cubierta metálica)", note: "Alineado con C2 de 1.ª y 2.ª planta." },
+    { id: "p3-c3", shortLabel: "C3", x: 7.985, y: 1.575, status: "existing", label: "Eje C3 (muro E cubierta)", note: "Alineado con C3 de 1.ª y 2.ª planta." },
+    { id: "p3-c5", shortLabel: "C5", x: 5.075, y: 6.305, status: "existing", label: "Eje C5 (hueco escalera)", note: "Alineado con C5 de 1.ª y 2.ª planta." },
+    { id: "p3-c6", shortLabel: "C6", x: 7.985, y: 6.305, status: "existing", label: "Eje C6 (muro E escalera)", note: "Alineado con C6 de 1.ª y 2.ª planta." },
+    { id: "p3-c8", shortLabel: "C8", x: 5.075, y: 10.505, status: "existing", label: "Eje C8 (cocineta)", note: "Alineado con C8 de 1.ª y 2.ª planta." },
+    { id: "p3-c9", shortLabel: "C9", x: 7.985, y: 10.505, status: "existing", label: "Eje C9 (esquina SE cubierta)", note: "Alineado con C9 de 1.ª y 2.ª planta." },
+  ],
+
+  furniture: [
+    // Gym
+    { type: "gym-bench", x: 5.85, y: 1.95, w: 1.45, h: 0.72, label: "Banca pesas" },
+    // Sala social junto a la escalera
+    { type: "sofa-l", x: 3.15, y: 6.65, w: 1.72, h: 1.85, orient: "se", label: "Sofá en L" },
+    { type: "table-round", x: 2.55, y: 7.55, r: 0.36, label: "Mesa centro" },
+    // Cocineta SE
+    { type: "kitchenette", x: 5.30, y: 10.72, w: 2.55, h: 0.62, label: "Cocineta (cocina + lavaplatos)" },
+    { type: "bar-island", x: 5.35, y: 9.75, w: 2.25, h: 0.48, label: "Barra / isla" },
+  ],
+
+  exteriorObjects: [
+    {
+      id: "ext-poste",
+      type: "pole",
+      x: 0.85, y: -1.50,
+      label: "Poste exterior (calle)",
+      note: "Referencia exterior en calle Norte.",
+    },
+  ],
+
+  dimensions: [
+    { axis: "h", y: -0.32, x1: 0.81, x2: 8.03, text: "7.22 ancho cubierta", side: "top" },
+    { axis: "h", y: 12.28, x1: 0.90, x2: 5.03, text: "4.13 sala / libre", side: "bottom" },
+    { axis: "h", y: 12.28, x1: 5.12, x2: 7.94, text: "2.82 cocineta", side: "bottom" },
+
+    { axis: "v", x: 0.45, y1: 0.59, y2: 6.17, text: "5.58 gym", side: "left" },
+    { axis: "v", x: 0.45, y1: 6.17, y2: 9.35, text: "3.18 sala", side: "left" },
+    { axis: "v", x: 0.45, y1: 9.35, y2: 11.41, text: "2.06 libre", side: "left" },
+
+    { axis: "v", x: 8.88, y1: 0.59, y2: 6.17, text: "5.58", side: "right" },
+    { axis: "v", x: 8.88, y1: 6.26, y2: 9.35, text: "3.09 esc.", side: "right" },
+    { axis: "v", x: 8.88, y1: 9.44, y2: 11.41, text: "1.97", side: "right" },
+  ],
+
+  notes: [
+    "Terraza techada completamente con estructura metálica liviana (por economía y rapidez de montaje).",
+    "Se dibuja el hueco y llegada de la escalera en L (omitido en Planner 5D) protegido con baranda de seguridad ≥ 0.95 m.",
+    "La zona punteada SO coincide con el baño compartido de 2.ª planta para facilitar un futuro medio baño sin cruzar tuberías.",
+    "La cocineta SE requiere punto de agua y bajante sanitaria vertical alineada con los baños/cuarto inferior.",
+    "Considerar pendiente de cubierta metálica, canaletas y bajante pluvial hacia el patio Oeste.",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Datos de Transición (Estado Actual → Prototipo Propuesto, 1.ª Planta).
+ * Compara exactamente estado-actual-data.js vs prototipo-p1-data.js para mostrar:
+ *   - Qué muros y sistemas existentes SE MANTIENEN sin dañar.
+ *   - Qué tramos deben DEMOLERSE / RECORTARSE (marcando ahorro opcional en cocina/C7).
+ *   - Qué instalaciones existentes requieren REUBICARSE.
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
+  // Ambientes reales actuales (fondo fantasma en modo Estado Actual / Transición)
+  existingRooms: [
+    { id: "ex-cuarto-no", name: "Cuarto NO (actual)", x: 2.10, y: 1.09, w: 2.93, h: 2.38 },
+    { id: "ex-sala", name: "Sala (actual)", x: 5.12, y: 1.62, w: 2.82, h: 5.95 },
+    { id: "ex-cocina", name: "Cocina (actual)", x: 2.10, y: 3.56, w: 2.93, h: 2.70 },
+    { id: "ex-bano", name: "Baño (actual)", x: 2.10, y: 6.35, w: 1.90, h: 1.22 },
+    { id: "ex-pasillo", name: "Pasillo (actual)", x: 4.09, y: 6.35, w: 0.94, h: 1.22 },
+    { id: "ex-hab-so", name: "Hab. SO (actual)", x: 2.10, y: 7.66, w: 2.93, h: 2.80 },
+    { id: "ex-hab-se", name: "Hab. SE (actual)", x: 5.12, y: 7.66, w: 2.82, h: 2.80 },
+  ],
+
+  // Muros existentes que se MANTIENEN sin dañar
+  keepWalls: [
+    {
+      id: "kw-cerramiento-o",
+      name: "Cerramiento Oeste trasero",
+      x: 0.00, y: 4.55, w: 0.09, h: 7.45,
+      lenM: 7.45,
+      note: "Se conserva intacto desde el fin del portón en L hasta la esquina SO. Puede recibir el medidor de luz reubicado (y ≥ 4.60 m).",
+    },
+    {
+      id: "kw-perimetro-e",
+      name: "Perímetro Este completo",
+      x: 7.94, y: 1.53, w: 0.09, h: 9.02,
+      lenM: 9.02,
+      note: "Muro medianero hacia Solar #11: se conserva íntegro sin demoliciones.",
+    },
+    {
+      id: "kw-fachada-n-no",
+      name: "Fachada Norte (tramo Sala)",
+      x: 2.84, y: 1.00, w: 2.28, h: 0.09,
+      lenM: 2.28,
+      note: "Tramo existente del antiguo Cuarto NO que pasa a cerrar la nueva Sala ampliada.",
+    },
+    {
+      id: "kw-quiebre-n",
+      name: "Quiebre fachada Norte (C2)",
+      x: 5.03, y: 1.00, w: 0.09, h: 0.53,
+      lenM: 0.53,
+      note: "Pequeño muro existente en el quiebre junto a la columna C2; se mantiene.",
+    },
+    {
+      id: "kw-fachada-n-sala",
+      name: "Fachada Norte Sala Este",
+      x: 5.03, y: 1.53, w: 3.00, h: 0.09,
+      lenM: 3.00,
+      note: "Fachada principal actual de la Sala: se conserva sin tocar estructura.",
+    },
+    {
+      id: "kw-oeste-comedor",
+      name: "Muro Oeste Comedor",
+      x: 2.01, y: 5.85, w: 0.09, h: 1.80,
+      lenM: 1.80,
+      note: "Tramo existente que coincide con el cerramiento Oeste del nuevo Comedor.",
+    },
+    {
+      id: "kw-sur-casa",
+      name: "Muro Sur casa (tramo conservado)",
+      x: 2.36, y: 10.46, w: 5.67, h: 0.09,
+      lenM: 5.67,
+      note: "Se conserva casi todo el muro Sur (cocina y dormitorio SE).",
+    },
+    {
+      id: "kw-central-sur",
+      name: "Muro central Sur (Cocina / Dorm. 1)",
+      x: 5.03, y: 7.20, w: 0.09, h: 3.35,
+      lenM: 3.35,
+      note: "Se conserva intacto bajo el arranque de la escalera y como división Cocina / Dormitorio 1. Ideal para reubicar el tablero eléctrico.",
+    },
+  ],
+
+  // Muros existentes a DEMOLER / RECORTAR
+  demolishWalls: [
+    {
+      id: "dw-porton-l",
+      name: "Apertura portón en L (cerram. O)",
+      x: 0.00, y: 1.50, w: 0.09, h: 3.05,
+      lenM: 3.05,
+      reason: "Necesario para abrir el portón vehicular en L. Implica mover el medidor de luz actual (y = 1.55 m).",
+      optionalSave: false,
+    },
+    {
+      id: "dw-fachada-cochera",
+      name: "Recorte fachada Norte (cochera)",
+      x: 2.01, y: 1.00, w: 0.83, h: 0.09,
+      lenM: 0.83,
+      reason: "Se recorta para lograr 2.75 m libres de ancho en la cochera. Afecta a la columna C1 (x = 2.055).",
+      optionalSave: false,
+    },
+    {
+      id: "dw-oeste-no-cocina",
+      name: "Muro Oeste Cuarto NO / Cocina",
+      x: 2.01, y: 1.09, w: 0.09, h: 4.76,
+      lenM: 4.76,
+      reason: "Se retira y se reemplaza por el nuevo muro en x = 2.84 m para dar paso a la cochera.",
+      optionalSave: false,
+    },
+    {
+      id: "dw-div-no-cocina",
+      name: "División Cuarto NO / Cocina",
+      x: 2.10, y: 3.47, w: 2.93, h: 0.09,
+      lenM: 2.93,
+      reason: "Tabique interior que se demuele para integrar el área de la nueva Sala.",
+      optionalSave: false,
+    },
+    {
+      id: "dw-central-sala",
+      name: "Muro central N–S (tramo Sala)",
+      x: 5.03, y: 1.62, w: 0.09, h: 5.58,
+      lenM: 5.58,
+      reason: "Se demuele para abrir la Sala en L. OJO: contiene el tablero de breakers (x = 4.85, y = 4.80) y debe respetar soporte hacia C2/C5 (evaluar viga).",
+      optionalSave: false,
+    },
+    {
+      id: "dw-cocina-bano",
+      name: "División Cocina / Baño actual",
+      x: 2.10, y: 6.26, w: 2.93, h: 0.09,
+      lenM: 2.93,
+      reason: "Se demuele para formar el nuevo Comedor abierto hacia la Sala.",
+      optionalSave: false,
+    },
+    {
+      id: "dw-bano-pasillo",
+      name: "División Baño / Pasillo actual",
+      x: 4.00, y: 6.35, w: 0.09, h: 1.22,
+      lenM: 1.22,
+      reason: "Tabique del baño actual que se elimina al trasladar el baño bajo la escalera.",
+      optionalSave: false,
+    },
+    {
+      id: "dw-bano-hab-so",
+      name: "División Baño-Pasillo / Hab. SO",
+      x: 2.10, y: 7.57, w: 2.93, h: 0.09,
+      lenM: 2.93,
+      reason: "Se elimina para unir visualmente el Comedor con la nueva Cocina abierta y su barra.",
+      optionalSave: false,
+    },
+    {
+      id: "dw-sala-hab-se",
+      name: "División Sala / Hab. SE actual",
+      x: 5.12, y: 7.57, w: 2.82, h: 0.09,
+      lenM: 2.82,
+      reason: "Se retira para ubicar el baño social bajo la escalera y el nuevo límite de Dormitorio 1 (y = 8.35).",
+      optionalSave: false,
+    },
+    {
+      id: "dw-retranqueo-cocina-o",
+      name: "Retranqueo Oeste Cocina (opcional)",
+      x: 2.01, y: 7.65, w: 0.09, h: 2.90,
+      lenM: 2.90,
+      reason: "AHORRO OPCIONAL: si mantienes la pared de la cocina en x = 2.01 m (como hoy), evitas demoler este tramo y conservas la columna C7 dentro del muro.",
+      optionalSave: true,
+    },
+    {
+      id: "dw-retranqueo-cocina-s",
+      name: "Esquina Sur Cocina (opcional)",
+      x: 2.01, y: 10.46, w: 0.35, h: 0.09,
+      lenM: 0.35,
+      reason: "AHORRO OPCIONAL: ligado al retranqueo de la cocina; se evita demoler si la cocina conserva su alineación actual en x = 2.01 m.",
+      optionalSave: true,
+    },
+  ],
+
+  // Instalaciones existentes: conservar vs reubicar
+  existingSystems: [
+    {
+      id: "sys-agua",
+      status: "keep",
+      short: "Agua",
+      name: "Caja / medidor de agua potable",
+      x: 1.58, y: -0.15,
+      note: "Ubicada fuera del predio al Norte: se conserva sin cambios (verificar protección al paso vehicular por chaflán NO).",
+    },
+    {
+      id: "sys-cr1",
+      status: "keep",
+      short: "CR-1",
+      name: "Caja de registro exterior CR-1",
+      x: 1.15, y: -0.15,
+      note: "Se conserva en la vereda Norte; colocar tapa reforzada si queda cerca del acceso vehicular.",
+    },
+    {
+      id: "sys-cr2",
+      status: "keep",
+      short: "CR-2",
+      name: "Caja de registro exterior CR-2",
+      x: 0.08, y: 0.15,
+      note: "Se conserva fuera de la semicurva NO.",
+    },
+    {
+      id: "sys-cr-p1",
+      status: "keep",
+      short: "Reg.",
+      name: "Caja de registro patio (junto a baño actual)",
+      x: 1.45, y: 7.35,
+      note: "Se conserva bajo el patio Oeste y sirve como referencia para conectar desagües de cocina y baño social.",
+    },
+    {
+      id: "sys-cr-p2",
+      status: "keep",
+      short: "Reg.",
+      name: "Caja de registro patio (zona Sur)",
+      x: 1.50, y: 10.90,
+      note: "Se conserva en el patio Oeste cerca del retiro Sur.",
+    },
+    {
+      id: "sys-lavadero",
+      status: "keep",
+      short: "Lav.",
+      name: "Lavadero exterior (esquina SO)",
+      x: 0.56, y: 11.52,
+      note: "Permanece exactamente en la misma esquina Suroeste del patio.",
+    },
+    {
+      id: "sys-medidor-luz",
+      status: "relocate",
+      short: "Med.!",
+      name: "Medidor de luz (REUBICAR)",
+      x: 0.00, y: 1.55,
+      note: "Cae exactamente dentro de la apertura del portón en L (y = 1.50 → 4.55). Coordinar con CNEL su traslado al cerramiento conservado (y ≥ 4.60 m).",
+    },
+    {
+      id: "sys-tablero",
+      status: "relocate",
+      short: "Tab.!",
+      name: "Tablero de breakers (REUBICAR)",
+      x: 4.85, y: 4.80,
+      note: "Está empotrado en el tramo de muro central a demoler (y = 1.62 → 7.20). Reubicarlo hacia el muro central conservado en cocina (y ≥ 7.20 m).",
+    },
+    {
+      id: "sys-bano-actual",
+      status: "relocate",
+      short: "Baño!",
+      name: "Baño actual (TRASLADAR)",
+      x: 3.05, y: 6.96,
+      note: "Se desmontan aparatos para abrir el Comedor y se traslada el baño social bajo la escalera en L (x = 5.95 → 6.86).",
+    },
+    {
+      id: "sys-fregadero",
+      status: "relocate",
+      short: "Freg.!",
+      name: "Fregadero cocina actual (TRASLADAR)",
+      x: 3.16, y: 6.07,
+      note: "Se mueve desde y = 5.90 m hacia el nuevo mesón en L al Sur de la cocina (y ≈ 10.1 m).",
+    },
+  ],
+
+  // Notas prácticas de obra (sin dañar lo existente)
+  notes: [
+    "Primero reubicar instalaciones críticas: medidor de luz (cae en el portón L) y tablero de breakers (cae en muro central a demoler).",
+    "AHORRO FÁCIL (~3.25 m de demolición): si la cocina NO se retrae y queda en x = 2.01 m, conservas la pared Oeste actual y la columna C7.",
+    "La columna C1 (x = 2.055) requiere viga de transferencia o nueva columna C1' antes de demoler el muro Oeste del Cuarto NO.",
+    "Antes de abrir el muro central N–S (tramo Sala, 5.58 m), verificar con ingeniero que exista viga superior entre C2 y C5.",
+    "Se conservan intactos ~33.1 m de muros perimetrales/divisorios clave, además de las cajas de agua, registros y lavadero SO.",
+  ],
+};
+
+</script>
+<script>
+/**
+ * Renderizador SVG modular para el Prototipo Propuesto (3 plantas).
+ * Expone window.CasaPlan.COORDS (compatible con pan-zoom.js, measure-tool.js y coord-picker.js)
+ * y window.CasaPlan.renderPrototipoFloor.
+ *
+ * IMPORTANTE: nunca vacía svgEl.innerHTML al cambiar de planta; solo reemplaza #layer-floor-root
+ * para preservar #layer-measure y #layer-pins usados por las herramientas interactivas.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const SCALE = 58; // px por metro
+  const PAD_X = 110;
+  const PAD_Y = 116;
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== "" && v !== null && v !== undefined) {
+        node.setAttribute(k, v);
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function addTitle(node, text) {
+    if (!text) return;
+    const t = el("title", {}, node);
+    t.textContent = text;
+  }
+
+  function tx(xm) {
+    return PAD_X + xm * SCALE;
+  }
+
+  function ty(ym) {
+    return PAD_Y + ym * SCALE;
+  }
+
+  function toMeters(svgX, svgY) {
+    return {
+      x: (svgX - PAD_X) / SCALE,
+      y: (svgY - PAD_Y) / SCALE,
+    };
+  }
+
+  function wireInteractive(node, item, { onHoverItem, onSelectItem }) {
+    node.classList.add("interactive-item");
+    node.setAttribute("data-item-id", item.id);
+    addTitle(node, item.title || item.name || item.label);
+    node.addEventListener("mouseenter", () => onHoverItem && onHoverItem(item));
+    node.addEventListener("mouseleave", () => onHoverItem && onHoverItem(null));
+    node.addEventListener("click", (e) => {
+      if (e.defaultPrevented) return;
+      e.stopPropagation();
+      if (onSelectItem) onSelectItem(item);
+    });
+  }
+
+  function pointsAttr(pts) {
+    return pts.map((p) => `${tx(p.x)},${ty(p.y)}`).join(" ");
+  }
+
+  function ensureShell(svgEl, lot) {
+    const totalW = lot.widthM * SCALE + PAD_X * 2 + 24;
+    const totalH = lot.heightM * SCALE + PAD_Y * 2 + 12;
+    if (!svgEl.getAttribute("viewBox")) {
+      svgEl.setAttribute("viewBox", `0 0 ${totalW} ${totalH}`);
+    }
+
+    if (svgEl.querySelector("#layer-floor-root")) {
+      return svgEl.querySelector("#layer-floor-root");
+    }
+
+    // Defs compartidos
+    const defs = el("defs", {}, svgEl);
+
+    const shadow = el("filter", { id: "house-shadow", x: "-10%", y: "-10%", width: "125%", height: "125%" }, defs);
+    el("feDropShadow", { dx: 0, dy: 2, stdDeviation: 3, "flood-color": "#0f172a", "flood-opacity": 0.11 }, shadow);
+
+    const wallExisting = el("pattern", {
+      id: "wall-existing-hatch", width: 6, height: 6,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+    }, defs);
+    el("rect", { width: 6, height: 6, fill: "#1e293b" }, wallExisting);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#334155", "stroke-width": 1.6 }, wallExisting);
+
+    const wallNew = el("pattern", {
+      id: "wall-new-hatch", width: 6, height: 6,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)",
+    }, defs);
+    el("rect", { width: 6, height: 6, fill: "#0f766e" }, wallNew);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#14b8a6", "stroke-width": 1.3 }, wallNew);
+
+    const retiroPat = el("pattern", {
+      id: "retiro-hatch", width: 8, height: 8,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)",
+    }, defs);
+    el("rect", { width: 8, height: 8, fill: "#eaf2e0" }, retiroPat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#d4e3c3", "stroke-width": 1.2 }, retiroPat);
+
+    const cadastrePat = el("pattern", {
+      id: "cadastre-shadow-hatch", width: 10, height: 10,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+    }, defs);
+    el("rect", { width: 10, height: 10, fill: "#7c3aed", "fill-opacity": 0.08 }, cadastrePat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 10, stroke: "#7c3aed", "stroke-opacity": 0.22, "stroke-width": 1.4 }, cadastrePat);
+
+    const voidPat = el("pattern", {
+      id: "void-hatch", width: 8, height: 8,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+    }, defs);
+    el("rect", { width: 8, height: 8, fill: "#f8fafc" }, voidPat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#cbd5e1", "stroke-width": 1.2 }, voidPat);
+
+    const floorRoot = el("g", { id: "layer-floor-root" }, svgEl);
+    el("g", { id: "layer-measure", "pointer-events": "none" }, svgEl);
+    el("g", { id: "layer-pins", "pointer-events": "none" }, svgEl);
+    return floorRoot;
+  }
+
+  function drawContextStrips(root, lot) {
+    const g = el("g", { id: "layer-context" }, root);
+    el("rect", {
+      x: tx(-1.25), y: ty(-1.35),
+      width: (lot.widthM + 1.45) * SCALE, height: 1.25 * SCALE,
+      rx: 6, fill: "#f1f5f9", stroke: "#e2e8f0", "stroke-width": 1,
+    }, g);
+    el("rect", {
+      x: tx(-1.25), y: ty(-0.10),
+      width: 1.15 * SCALE, height: (lot.heightM + 0.35) * SCALE,
+      rx: 6, fill: "#f1f5f9", stroke: "#e2e8f0", "stroke-width": 1,
+    }, g);
+  }
+
+  function drawGrid(root, widthM, heightM) {
+    const g = el("g", { id: "layer-grid" }, root);
+    for (let x = 0.5; x < widthM; x += 1) {
+      el("line", { x1: tx(x), y1: ty(0), x2: tx(x), y2: ty(heightM), stroke: "#eef2f6", "stroke-width": 0.75 }, g);
+    }
+    for (let y = 0.5; y < heightM; y += 1) {
+      el("line", { x1: tx(0), y1: ty(y), x2: tx(widthM), y2: ty(y), stroke: "#eef2f6", "stroke-width": 0.75 }, g);
+    }
+    for (let x = 0; x <= Math.floor(widthM); x++) {
+      el("line", { x1: tx(x), y1: ty(0), x2: tx(x), y2: ty(heightM), stroke: "#dde5ee", "stroke-width": 1 }, g);
+    }
+    for (let y = 0; y <= Math.floor(heightM); y++) {
+      el("line", { x1: tx(0), y1: ty(y), x2: tx(widthM), y2: ty(y), stroke: "#dde5ee", "stroke-width": 1 }, g);
+    }
+    el("line", { x1: tx(widthM), y1: ty(0), x2: tx(widthM), y2: ty(heightM), stroke: "#dde5ee", "stroke-width": 1 }, g);
+    el("line", { x1: tx(0), y1: ty(heightM), x2: tx(widthM), y2: ty(heightM), stroke: "#dde5ee", "stroke-width": 1 }, g);
+  }
+
+  function drawLot(root, lot) {
+    const g = el("g", { id: "layer-lot" }, root);
+    if (lot.nwCurveRadiusM && lot.points.length >= 5) {
+      const rPx = lot.nwCurveRadiusM * SCALE;
+      const [p0, p1, p2, p3, p4] = lot.points;
+      const d = [
+        `M ${tx(p0.x)} ${ty(p0.y)}`,
+        `L ${tx(p1.x)} ${ty(p1.y)}`,
+        `L ${tx(p2.x)} ${ty(p2.y)}`,
+        `L ${tx(p3.x)} ${ty(p3.y)}`,
+        `L ${tx(p4.x)} ${ty(p4.y)}`,
+        `A ${rPx} ${rPx} 0 0 1 ${tx(p0.x)} ${ty(p0.y)}`,
+        "Z",
+      ].join(" ");
+      el("path", {
+        d, fill: "#edf5e3", stroke: "#334155",
+        "stroke-width": 2.1, "stroke-dasharray": "9 4", "stroke-linejoin": "round",
+      }, g);
+    } else {
+      el("polygon", {
+        points: pointsAttr(lot.points),
+        fill: "#edf5e3", stroke: "#334155",
+        "stroke-width": 2.1, "stroke-dasharray": "9 4", "stroke-linejoin": "round",
+      }, g);
+    }
+
+    for (const pl of lot.patioLabels || []) {
+      const grp = el("g", {
+        transform: pl.rotate ? `rotate(${pl.rotate} ${tx(pl.x)} ${ty(pl.y)})` : "",
+        "pointer-events": "none",
+      }, g);
+      const t1 = el("text", {
+        x: tx(pl.x), y: ty(pl.y), fill: "#3f6212",
+        "font-size": 10.5, "font-weight": 650, "text-anchor": "middle",
+      }, grp);
+      t1.textContent = pl.text;
+      if (pl.sub) {
+        const t2 = el("text", {
+          x: tx(pl.x), y: ty(pl.y) + 12, fill: "#65803c",
+          "font-size": 8.8, "text-anchor": "middle",
+        }, grp);
+        t2.textContent = pl.sub;
+      }
+    }
+
+    if (lot.chamferLabel) {
+      const ch = el("text", {
+        x: tx(lot.chamferLabel.x), y: ty(lot.chamferLabel.y),
+        fill: "#475569", "font-size": 8.8, "font-style": "italic", "font-weight": 600,
+        "text-anchor": "middle",
+        transform: `rotate(-45 ${tx(lot.chamferLabel.x)} ${ty(lot.chamferLabel.y)})`,
+      }, g);
+      ch.textContent = lot.chamferLabel.text;
+    }
+
+    for (const l of lot.labels) {
+      const t = el("text", {
+        x: tx(l.x), y: ty(l.y),
+        fill: l.kind === "street" ? "#334155" : "#475569",
+        "font-size": 10.8, "font-weight": 700, "letter-spacing": "0.03em",
+        "text-anchor": l.anchor,
+        transform: l.rotate ? `rotate(${l.rotate} ${tx(l.x)} ${ty(l.y)})` : "",
+      }, g);
+      t.textContent = l.text;
+    }
+  }
+
+  function drawRefFootprintP1(root, refPoints) {
+    const g = el("g", { id: "layer-ref-p1", "pointer-events": "none" }, root);
+    if (!refPoints || !refPoints.length) return;
+    el("polygon", {
+      points: pointsAttr(refPoints),
+      fill: "none",
+      stroke: "#0ea5e9",
+      "stroke-width": 1.8,
+      "stroke-dasharray": "7 5",
+      opacity: 0.72,
+    }, g);
+    const lbl = el("text", {
+      x: tx(5.55), y: ty(10.82),
+      fill: "#0284c7", "font-size": 8.6, "font-weight": 700,
+      "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3,
+    }, g);
+    lbl.textContent = "Proyección 1.ª planta";
+  }
+
+  function drawRooms(root, data, callbacks) {
+    const g = el("g", { id: "layer-rooms" }, root);
+
+    if (data.houseFootprint && data.houseFootprint.length) {
+      el("polygon", {
+        points: pointsAttr(data.houseFootprint),
+        fill: "#ffffff", filter: "url(#house-shadow)", "pointer-events": "none",
+      }, g);
+    }
+
+    for (const r of data.rooms || []) {
+      const areaVal = r.areaOverride != null ? r.areaOverride : r.w * r.h;
+      const area = areaVal.toFixed(2);
+      const fillAttr = r.exterior ? (r.zone === "exterior" ? r.fill : "url(#retiro-hatch)") : r.fill;
+      const commonAttrs = {
+        fill: fillAttr,
+        stroke: r.exterior ? "#b8cca2" : "#cbd5e1",
+        "stroke-width": 1,
+        "stroke-dasharray": r.exterior ? "4 3" : "",
+        class: "room-shape",
+      };
+
+      const shape = r.points
+        ? el("polygon", { ...commonAttrs, points: pointsAttr(r.points) }, g)
+        : el("rect", {
+            ...commonAttrs,
+            x: tx(r.x), y: ty(r.y), width: r.w * SCALE, height: r.h * SCALE,
+          }, g);
+
+      wireInteractive(
+        shape,
+        {
+          id: r.id,
+          category: r.exterior ? "Área exterior / cochera" : "Ambiente interior",
+          badgeColor: r.exterior ? "#4d7c0f" : "#1d4ed8",
+          name: r.name,
+          dimensions: r.points ? `Área irregular (${area} m²)` : `${r.w.toFixed(2)} m (E–O) × ${r.h.toFixed(2)} m (N–S)`,
+          areaM2: area,
+          exterior: !!r.exterior,
+          note: r.note,
+        },
+        callbacks
+      );
+
+      const cx = r.labelPos ? tx(r.labelPos.x) : tx(r.x + r.w / 2);
+      const cy = r.labelPos
+        ? ty(r.labelPos.y)
+        : ty(r.y + r.h / 2) + (r.labelOffsetY ? r.labelOffsetY * SCALE : 0);
+
+      const halo = { "paint-order": "stroke", stroke: "rgba(255,255,255,0.78)", "stroke-width": 2.6, "stroke-linejoin": "round" };
+
+      if (r.compact) {
+        const t = el("text", { x: cx, y: cy - 3, fill: "#0f172a", "font-size": 8.6, "font-weight": 700, "text-anchor": "middle", "pointer-events": "none", ...halo }, g);
+        t.textContent = r.name;
+        const s = el("text", { x: cx, y: cy + 8, fill: "#475569", "font-size": 7.8, "font-weight": 600, "text-anchor": "middle", "pointer-events": "none", ...halo }, g);
+        s.textContent = `${area} m²`;
+      } else {
+        const t = el("text", { x: cx, y: cy - 4, fill: "#0f172a", "font-size": 10.2, "font-weight": 750, "text-anchor": "middle", "pointer-events": "none", ...halo }, g);
+        t.textContent = r.name;
+        const sub = el("text", { x: cx, y: cy + 8, fill: "#475569", "font-size": 8.5, "font-weight": 600, "text-anchor": "middle", "pointer-events": "none", ...halo }, g);
+        sub.textContent = r.areaLabel ? `${area} m² · ${r.areaLabel}` : `${area} m²`;
+      }
+    }
+
+    // Zonas sugeridas futuras (ej. futuro ½ baño en 3.ª planta)
+    for (const fz of data.futureZones || []) {
+      const grp = el("g", {}, g);
+      el("rect", {
+        x: tx(fz.x), y: ty(fz.y), width: fz.w * SCALE, height: fz.h * SCALE,
+        rx: 4, fill: "rgba(14,165,233,0.06)", stroke: "#0284c7",
+        "stroke-width": 1.4, "stroke-dasharray": "5 4",
+      }, grp);
+      const t1 = el("text", {
+        x: tx(fz.x + fz.w / 2), y: ty(fz.y + fz.h / 2) - 2,
+        fill: "#0369a1", "font-size": 9.2, "font-weight": 700, "text-anchor": "middle", "pointer-events": "none",
+      }, grp);
+      t1.textContent = fz.title;
+      const t2 = el("text", {
+        x: tx(fz.x + fz.w / 2), y: ty(fz.y + fz.h / 2) + 10,
+        fill: "#0284c7", "font-size": 8, "font-weight": 600, "text-anchor": "middle", "pointer-events": "none",
+      }, grp);
+      t2.textContent = fz.sub;
+      wireInteractive(
+        grp,
+        {
+          id: fz.id,
+          category: "Previsión futura",
+          badgeColor: "#0284c7",
+          name: fz.title,
+          dimensions: `${fz.w.toFixed(2)} m × ${fz.h.toFixed(2)} m`,
+          note: fz.note,
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawStairs(root, stairs, callbacks) {
+    const g = el("g", { id: "layer-stairs" }, root);
+    if (!stairs) return;
+    const grp = el("g", { class: "symbol-item" }, g);
+
+    // En 3.ª planta, marcar claramente el hueco del entrepiso
+    if (stairs.voidBox) {
+      const vb = stairs.voidBox;
+      el("rect", {
+        x: tx(vb.x), y: ty(vb.y), width: vb.w * SCALE, height: vb.h * SCALE,
+        fill: "url(#void-hatch)", stroke: "#64748b", "stroke-width": 1.2,
+      }, grp);
+    }
+
+    // Descanso
+    if (stairs.landing) {
+      const l = stairs.landing;
+      el("rect", {
+        x: tx(l.x), y: ty(l.y), width: l.w * SCALE, height: l.h * SCALE,
+        fill: "#e2e8f0", stroke: "#475569", "stroke-width": 1.2,
+      }, grp);
+    }
+
+    // Tramos con peldaños
+    for (const run of stairs.runs || []) {
+      el("rect", {
+        x: tx(run.x), y: ty(run.y), width: run.w * SCALE, height: run.h * SCALE,
+        fill: stairs.mode === "arrival" ? "#f1f5f9" : "#f8fafc",
+        stroke: "#475569", "stroke-width": 1.2,
+      }, grp);
+      if (run.dir === "east") {
+        const stepW = (run.w * SCALE) / run.steps;
+        for (let i = 1; i < run.steps; i++) {
+          const sx = tx(run.x) + i * stepW;
+          el("line", { x1: sx, y1: ty(run.y), x2: sx, y2: ty(run.y + run.h), stroke: "#64748b", "stroke-width": 0.9 }, grp);
+        }
+      } else {
+        const stepH = (run.h * SCALE) / run.steps;
+        for (let i = 1; i < run.steps; i++) {
+          const sy = ty(run.y) + i * stepH;
+          el("line", { x1: tx(run.x), y1: sy, x2: tx(run.x + run.w), y2: sy, stroke: "#64748b", "stroke-width": 0.9 }, grp);
+        }
+      }
+    }
+
+    // Barandas de seguridad
+    for (const rl of stairs.railingLines || []) {
+      el("line", {
+        x1: tx(rl.x1), y1: ty(rl.y1), x2: tx(rl.x2), y2: ty(rl.y2),
+        stroke: "#0f172a", "stroke-width": 3, "stroke-linecap": "round",
+      }, grp);
+      el("line", {
+        x1: tx(rl.x1), y1: ty(rl.y1), x2: tx(rl.x2), y2: ty(rl.y2),
+        stroke: "#f8fafc", "stroke-width": 1.2, "stroke-dasharray": "4 4",
+      }, grp);
+    }
+
+    // Línea de recorrido y flecha
+    if (stairs.arrowPoints && stairs.arrowPoints.length >= 2) {
+      const pts = stairs.arrowPoints.map((p) => `${tx(p[0])},${ty(p[1])}`).join(" ");
+      el("polyline", {
+        points: pts, fill: "none",
+        stroke: "#1d4ed8", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round",
+      }, grp);
+      const last = stairs.arrowPoints[stairs.arrowPoints.length - 1];
+      el("polygon", {
+        points: `${tx(last[0])},${ty(last[1]) + 4} ${tx(last[0]) - 5},${ty(last[1]) - 5} ${tx(last[0]) + 5},${ty(last[1]) - 5}`,
+        fill: "#1d4ed8",
+      }, grp);
+    }
+
+    if (stairs.label) {
+      const lbl = el("text", {
+        x: tx(stairs.label.x), y: ty(stairs.label.y),
+        fill: "#1e3a8a", "font-size": 8.4, "font-weight": 800,
+        "text-anchor": "middle",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 3,
+      }, grp);
+      lbl.textContent = stairs.label.text;
+    }
+
+    wireInteractive(
+      grp,
+      {
+        id: stairs.id,
+        category: "Circulación vertical",
+        badgeColor: "#1d4ed8",
+        name: stairs.name,
+        dimensions: "Escalera en L · Eje común (x 5.12→7.94 · y 6.26→9.35)",
+        note: stairs.note,
+      },
+      callbacks
+    );
+  }
+
+  function drawFurniture(root, furniture, callbacks) {
+    const g = el("g", { id: "layer-furniture" }, root);
+    for (const f of furniture || []) {
+      const grp = el("g", { class: f.id ? "symbol-item" : "" }, g);
+      const x = tx(f.x);
+      const y = ty(f.y);
+      const w = (f.w || 0) * SCALE;
+      const h = (f.h || 0) * SCALE;
+
+      if (f.type === "car") {
+        // Silueta esquemática de vehículo
+        el("rect", { x, y, width: w, height: h, rx: 14, fill: "rgba(180,83,9,0.20)", stroke: "#9a3412", "stroke-width": 2 }, grp);
+        el("rect", { x: x + w * 0.14, y: y + h * 0.22, width: w * 0.72, height: h * 0.56, rx: 9, fill: "rgba(15,23,42,0.18)", stroke: "#7c2d12", "stroke-width": 1.2 }, grp);
+        // Parabrisas delantero y trasero
+        el("rect", { x: x + w * 0.18, y: y + h * 0.26, width: w * 0.64, height: h * 0.14, rx: 3, fill: "#334155", opacity: 0.55 }, grp);
+        el("rect", { x: x + w * 0.20, y: y + h * 0.64, width: w * 0.60, height: h * 0.10, rx: 3, fill: "#334155", opacity: 0.45 }, grp);
+        // Espejos
+        el("rect", { x: x - 5, y: y + h * 0.26, width: 5, height: 10, rx: 2, fill: "#9a3412" }, grp);
+        el("rect", { x: x + w, y: y + h * 0.26, width: 5, height: 10, rx: 2, fill: "#9a3412" }, grp);
+        const t = el("text", { x: x + w / 2, y: y + h / 2 + 2, fill: "#7c2d12", "font-size": 8.6, "font-weight": 800, "text-anchor": "middle" }, grp);
+        t.textContent = "AUTO";
+      } else if (f.type === "bed") {
+        el("rect", { x, y, width: w, height: h, rx: 3, fill: "#e2e8f0", stroke: "#64748b", "stroke-width": 1.2 }, grp);
+        // Cobija y almohadas según orientación
+        if (f.orient === "n" || f.orient === "s") {
+          const pY = f.orient === "n" ? y + 4 : y + h - 18;
+          el("rect", { x: x + 6, y: pY, width: w / 2 - 9, height: 13, rx: 2, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 0.9 }, grp);
+          if (f.size !== "single") {
+            el("rect", { x: x + w / 2 + 3, y: pY, width: w / 2 - 9, height: 13, rx: 2, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 0.9 }, grp);
+          }
+          const bY = f.orient === "n" ? y + h * 0.30 : y + 4;
+          el("rect", { x: x + 3, y: bY, width: w - 6, height: h * 0.66, rx: 2, fill: "#bfdbfe", opacity: 0.7 }, grp);
+        } else {
+          const pX = f.orient === "w" ? x + 4 : x + w - 18;
+          el("rect", { x: pX, y: y + 6, width: 13, height: h / 2 - 9, rx: 2, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 0.9 }, grp);
+          if (f.size !== "single") {
+            el("rect", { x: pX, y: y + h / 2 + 3, width: 13, height: h / 2 - 9, rx: 2, fill: "#ffffff", stroke: "#94a3b8", "stroke-width": 0.9 }, grp);
+          }
+          const bX = f.orient === "w" ? x + w * 0.30 : x + 4;
+          el("rect", { x: bX, y: y + 3, width: w * 0.66, height: h - 6, rx: 2, fill: "#bfdbfe", opacity: 0.7 }, grp);
+        }
+      } else if (f.type === "sofa-l") {
+        const d = f.orient === "se"
+          ? `M ${x} ${y + h - 24} L ${x + w - 26} ${y + h - 24} L ${x + w - 26} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x} ${y + h} Z`
+          : `M ${x} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x + w - 28} ${y + h} L ${x + w - 28} ${y + 28} L ${x} ${y + 28} Z`;
+        el("path", { d, fill: "#e2e8f0", stroke: "#64748b", "stroke-width": 1.3, "stroke-linejoin": "round" }, grp);
+      } else if (f.type === "armchair") {
+        el("rect", { x, y, width: w, height: h, rx: 6, fill: "#cbd5e1", stroke: "#475569", "stroke-width": 1.2 }, grp);
+        el("rect", { x: x + 6, y: y + 6, width: w - 12, height: h - 12, rx: 4, fill: "#f1f5f9", stroke: "#94a3b8", "stroke-width": 0.9 }, grp);
+      } else if (f.type === "table-round") {
+        el("circle", { cx: x, cy: y, r: f.r * SCALE, fill: "#f1f5f9", stroke: "#64748b", "stroke-width": 1.2 }, grp);
+      } else if (f.type === "tv-console") {
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#fef3c7", stroke: "#92400e", "stroke-width": 1 }, grp);
+      } else if (f.type === "dining") {
+        el("rect", { x, y, width: w, height: h, rx: 4, fill: "#d6b38b", stroke: "#78350f", "stroke-width": 1.2 }, grp);
+        for (let i = 0; i < 2; i++) {
+          const cx = x + w * (0.28 + i * 0.44) - 9;
+          el("rect", { x: cx, y: y - 10, width: 18, height: 8, rx: 2, fill: "#a16207", opacity: 0.75 }, grp);
+          el("rect", { x: cx, y: y + h + 2, width: 18, height: 8, rx: 2, fill: "#a16207", opacity: 0.75 }, grp);
+        }
+      } else if (f.type === "kitchen-counter-l") {
+        const tPx = 0.56 * SCALE;
+        const d = `M ${x} ${y} L ${x + tPx} ${y} L ${x + tPx} ${y + h - tPx} L ${x + w} ${y + h - tPx} L ${x + w} ${y + h} L ${x} ${y + h} Z`;
+        el("path", { d, fill: "#f3ead8", stroke: "#78716c", "stroke-width": 1.2 }, grp);
+        // Cocina (4 quemadores)
+        el("rect", { x: x + 4, y: y + 8, width: tPx - 8, height: 24, rx: 2, fill: "#475569", opacity: 0.75 }, grp);
+        // Fregadero
+        el("rect", { x: x + w * 0.46, y: y + h - tPx + 6, width: 26, height: tPx - 12, rx: 2, fill: "#bae6fd", stroke: "#0284c7", "stroke-width": 1 }, grp);
+      } else if (f.type === "fridge") {
+        el("rect", { x, y, width: w, height: h, rx: 3, fill: "#334155", stroke: "#0f172a", "stroke-width": 1.2 }, grp);
+        const t = el("text", { x: x + w / 2, y: y + h / 2 + 3, fill: "#f8fafc", "font-size": 7.5, "font-weight": 700, "text-anchor": "middle" }, grp);
+        t.textContent = "REF";
+      } else if (f.type === "bar-stools") {
+        for (let i = 0; i < (f.count || 2); i++) {
+          el("circle", { cx: x + i * 24 + 12, cy: y + 8, r: 8, fill: "#ffffff", stroke: "#475569", "stroke-width": 1.2 }, grp);
+        }
+      } else if (f.type === "toilet") {
+        el("rect", { x: x + 2, y: f.orient === "s" ? y : y + h * 0.65, width: w - 4, height: h * 0.32, rx: 2, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 1.1 }, grp);
+        el("ellipse", { cx: x + w / 2, cy: f.orient === "s" ? y + h * 0.65 : y + h * 0.34, rx: w * 0.40, ry: h * 0.30, fill: "#f0f9ff", stroke: "#0284c7", "stroke-width": 1.1 }, grp);
+      } else if (f.type === "basin") {
+        el("rect", { x, y, width: w, height: h, rx: 3, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.1 }, grp);
+        el("ellipse", { cx: x + w / 2, cy: y + h / 2, rx: w * 0.34, ry: h * 0.32, fill: "#ffffff", stroke: "#38bdf8", "stroke-width": 0.9 }, grp);
+      } else if (f.type === "shower") {
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.2 }, grp);
+        el("line", { x1: x, y1: y, x2: x + w, y2: y + h, stroke: "#7dd3fc", "stroke-width": 1 }, grp);
+        el("line", { x1: x + w, y1: y, x2: x, y2: y + h, stroke: "#7dd3fc", "stroke-width": 1 }, grp);
+        el("circle", { cx: x + w / 2, cy: y + h / 2, r: 3, fill: "#0284c7" }, grp);
+      } else if (f.type === "tub") {
+        el("rect", { x, y, width: w, height: h, rx: 6, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.3 }, grp);
+        el("rect", { x: x + 5, y: y + 6, width: w - 10, height: h - 12, rx: 10, fill: "#ffffff", stroke: "#38bdf8", "stroke-width": 1 }, grp);
+      } else if (f.type === "closet") {
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#f1f5f9", stroke: "#64748b", "stroke-width": 1.1 }, grp);
+        el("line", { x1: x + w / 2, y1: y, x2: x + w / 2, y2: y + h, stroke: "#94a3b8", "stroke-width": 1, "stroke-dasharray": "4 3" }, grp);
+      } else if (f.type === "desk") {
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#fef3c7", stroke: "#92400e", "stroke-width": 1.1 }, grp);
+      } else if (f.type === "laundry") {
+        el("rect", { x, y, width: w, height: h, rx: 3, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.4 }, grp);
+        el("rect", { x: x + 5, y: y + 5, width: w * 0.45, height: h - 10, rx: 2, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 1 }, grp);
+      } else if (f.type === "washer") {
+        el("rect", { x, y, width: w, height: h, rx: 4, fill: "#ffffff", stroke: "#475569", "stroke-width": 1.3 }, grp);
+        el("circle", { cx: x + w / 2, cy: y + h / 2, r: Math.min(w, h) * 0.28, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1 }, grp);
+      } else if (f.type === "gym-bench") {
+        el("rect", { x, y: y + h * 0.30, width: w * 0.72, height: h * 0.40, rx: 4, fill: "#be123c", stroke: "#881337", "stroke-width": 1.2 }, grp);
+        // Barra y discos
+        const bx = x + w * 0.76;
+        el("line", { x1: bx, y1: y - 4, x2: bx, y2: y + h + 4, stroke: "#1e293b", "stroke-width": 2.4 }, grp);
+        el("rect", { x: bx - 4, y: y - 2, width: 8, height: 10, rx: 1, fill: "#0f172a" }, grp);
+        el("rect", { x: bx - 4, y: y + h - 8, width: 8, height: 10, rx: 1, fill: "#0f172a" }, grp);
+      } else if (f.type === "kitchenette") {
+        el("rect", { x, y, width: w, height: h, rx: 2, fill: "#f3ead8", stroke: "#78716c", "stroke-width": 1.2 }, grp);
+        el("rect", { x: x + 8, y: y + 6, width: 28, height: h - 12, rx: 2, fill: "#475569", opacity: 0.78 }, grp);
+        el("rect", { x: x + w - 42, y: y + 6, width: 32, height: h - 12, rx: 2, fill: "#bae6fd", stroke: "#0284c7", "stroke-width": 1 }, grp);
+      } else if (f.type === "bar-island") {
+        el("rect", { x, y, width: w, height: h, rx: 4, fill: "#ffffff", stroke: "#78716c", "stroke-width": 1.3 }, grp);
+      }
+
+      if (f.id) {
+        wireInteractive(
+          grp,
+          {
+            id: f.id,
+            category: "Equipamiento",
+            badgeColor: "#b45309",
+            name: f.label,
+            dimensions: f.w ? `${f.w.toFixed(2)} m × ${f.h.toFixed(2)} m` : "",
+            note: f.note || "",
+          },
+          callbacks
+        );
+      } else if (f.label) {
+        addTitle(grp, f.label);
+      }
+    }
+  }
+
+  function drawWalls(root, walls) {
+    const g = el("g", { id: "layer-walls" }, root);
+    for (const w of walls || []) {
+      const fill =
+        w.kind === "existing"
+          ? "url(#wall-existing-hatch)"
+          : w.kind === "railing"
+          ? "#64748b"
+          : "url(#wall-new-hatch)";
+      el("rect", {
+        x: tx(w.x), y: ty(w.y),
+        width: w.w * SCALE, height: w.h * SCALE,
+        fill,
+        stroke: w.kind === "railing" ? "#334155" : w.kind === "existing" ? "#0f172a" : "#0f766e",
+        "stroke-width": 0.8,
+      }, g);
+    }
+  }
+
+  function drawOpenings(root, openings, callbacks) {
+    const g = el("g", { id: "layer-openings" }, root);
+    for (const o of openings || []) {
+      if (o.type === "window") {
+        const len = o.width * SCALE;
+        if (o.orient === "h") {
+          el("rect", { x: tx(o.x), y: ty(o.y) - 0.5, width: len, height: 6.5, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.1 }, g);
+          el("line", { x1: tx(o.x), y1: ty(o.y) + 2.75, x2: tx(o.x) + len, y2: ty(o.y) + 2.75, stroke: "#0284c7", "stroke-width": 1 }, g);
+        } else {
+          el("rect", { x: tx(o.x) - 0.5, y: ty(o.y), width: 6.5, height: len, fill: "#e0f2fe", stroke: "#0284c7", "stroke-width": 1.1 }, g);
+          el("line", { x1: tx(o.x) + 2.75, y1: ty(o.y), x2: tx(o.x) + 2.75, y2: ty(o.y) + len, stroke: "#0284c7", "stroke-width": 1 }, g);
+        }
+      } else if (o.type === "door") {
+        const r = o.width * SCALE;
+        const x = tx(o.x);
+        const y = ty(o.y);
+        // Hoja y arco de abatimiento simplificado
+        let leafX2 = x, leafY2 = y, arcEndX = x, arcEndY = y, sweep = 1;
+        if (o.orient === "h") {
+          const dirY = o.swing && o.swing.includes("s") ? 1 : -1;
+          leafX2 = x;
+          leafY2 = y + dirY * r;
+          arcEndX = x + r;
+          arcEndY = y;
+          sweep = dirY > 0 ? 0 : 1;
+        } else {
+          const dirX = o.swing && o.swing.includes("e") ? 1 : -1;
+          leafX2 = x + dirX * r;
+          leafY2 = y;
+          arcEndX = x;
+          arcEndY = y + r;
+          sweep = dirX > 0 ? 1 : 0;
+        }
+        el("line", { x1: x, y1: y, x2: leafX2, y2: leafY2, stroke: "#92400e", "stroke-width": 2.1, "stroke-linecap": "round" }, g);
+        el("path", {
+          d: `M ${leafX2} ${leafY2} A ${r} ${r} 0 0 ${sweep} ${arcEndX} ${arcEndY}`,
+          fill: "none", stroke: "#b45309", "stroke-width": 1, "stroke-dasharray": "3 3",
+        }, g);
+      } else if (o.type === "railing-diag") {
+        el("line", {
+          x1: tx(o.x1), y1: ty(o.y1), x2: tx(o.x2), y2: ty(o.y2),
+          stroke: "#334155", "stroke-width": 3, "stroke-linecap": "round",
+        }, g);
+      } else if (o.type === "l-gate") {
+        const grp = el("g", { class: "symbol-item" }, g);
+        el("polyline", {
+          points: `${tx(o.p1.x)},${ty(o.p1.y)} ${tx(o.p2.x)},${ty(o.p2.y)} ${tx(o.p3.x)},${ty(o.p3.y)}`,
+          fill: "none", stroke: "#b45309", "stroke-width": 4.2, "stroke-linejoin": "round",
+        }, grp);
+        // Representación apertura exterior
+        if (o.swingOuter && o.swingOuter.length === 2) {
+          el("line", {
+            x1: tx(o.p1.x), y1: ty(o.p1.y), x2: tx(o.swingOuter[0].x), y2: ty(o.swingOuter[0].y),
+            stroke: "#d97706", "stroke-width": 1.6, "stroke-dasharray": "4 3",
+          }, grp);
+          el("line", {
+            x1: tx(o.p2.x), y1: ty(o.p2.y), x2: tx(o.swingOuter[1].x), y2: ty(o.swingOuter[1].y),
+            stroke: "#d97706", "stroke-width": 1.6, "stroke-dasharray": "4 3",
+          }, grp);
+        }
+        wireInteractive(
+          grp,
+          {
+            id: o.id,
+            category: "Acceso vehicular",
+            badgeColor: "#d97706",
+            name: o.label,
+            dimensions: "Portón en L (chaflán NO + tramo Oeste)",
+            note: o.note,
+          },
+          callbacks
+        );
+      }
+    }
+  }
+
+  function drawColumns(root, columns, callbacks) {
+    const g = el("g", { id: "layer-structure" }, root);
+    const size = 13;
+    for (const c of columns || []) {
+      const grp = el("g", { class: "symbol-item" }, g);
+      const cx = tx(c.x);
+      const cy = ty(c.y);
+
+      let fill = "#dc2626";
+      let stroke = "#7f1d1d";
+      let dash = "";
+      let category = "Estructura · Existente";
+      if (c.status === "relocate") {
+        fill = "#fef3c7";
+        stroke = "#d97706";
+        dash = "3 2";
+        category = "Estructura · REUBICAR";
+      } else if (c.status === "new") {
+        fill = "#0284c7";
+        stroke = "#075985";
+        category = "Estructura · Nueva / Metálica";
+      }
+
+      el("rect", {
+        x: cx - size / 2, y: cy - size / 2, width: size, height: size, rx: 1.5,
+        fill, stroke, "stroke-width": 1.8, "stroke-dasharray": dash,
+      }, grp);
+
+      if (c.shortLabel) {
+        const lbl = el("text", {
+          x: cx + 9, y: cy - 7,
+          fill: stroke, "font-size": 8.4, "font-weight": 800,
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 2.8,
+        }, grp);
+        lbl.textContent = c.shortLabel;
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: c.id,
+          category,
+          badgeColor: c.status === "relocate" ? "#d97706" : c.status === "new" ? "#0284c7" : "#dc2626",
+          name: c.label,
+          dimensions: `Eje: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
+          note: c.note,
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawExteriorObjects(root, objects, callbacks) {
+    const g = el("g", { id: "layer-exterior" }, root);
+    for (const obj of objects || []) {
+      const grp = el("g", { class: "symbol-item" }, g);
+      const cx = tx(obj.x);
+      const cy = ty(obj.y);
+      el("circle", { cx, cy, r: 9, fill: "#475569", stroke: "#0f172a", "stroke-width": 1.6 }, grp);
+      el("line", { x1: cx - 5, y1: cy - 5, x2: cx + 5, y2: cy + 5, stroke: "#f8fafc", "stroke-width": 1.5 }, grp);
+      el("line", { x1: cx + 5, y1: cy - 5, x2: cx - 5, y2: cy + 5, stroke: "#f8fafc", "stroke-width": 1.5 }, grp);
+      const t = el("text", {
+        x: cx + 12, y: cy + 3, fill: "#334155", "font-size": 8.6, "font-weight": 700,
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.9)", "stroke-width": 2.5,
+      }, grp);
+      t.textContent = "Poste";
+
+      wireInteractive(
+        grp,
+        {
+          id: obj.id,
+          category: "Contexto vial",
+          badgeColor: "#475569",
+          name: obj.label,
+          dimensions: `Coordenada: X ${obj.x.toFixed(2)} m · Y ${obj.y.toFixed(2)} m`,
+          note: obj.note,
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawOfficialCadastreShadow(root, cadastre, callbacks) {
+    const g = el("g", { id: "layer-cadastre" }, root);
+    if (!cadastre) return;
+
+    const poly = el("polygon", {
+      points: pointsAttr(cadastre.points),
+      fill: "url(#cadastre-shadow-hatch)",
+      stroke: "#7c3aed",
+      "stroke-width": 2,
+      "stroke-dasharray": "7 4",
+      "stroke-linejoin": "round",
+    }, g);
+
+    wireInteractive(
+      poly,
+      {
+        id: cadastre.id,
+        category: "Registro oficial",
+        badgeColor: "#7c3aed",
+        name: cadastre.name,
+        dimensions: cadastre.dimensions,
+        areaM2: cadastre.areaM2,
+        exterior: true,
+        note: cadastre.note,
+      },
+      callbacks
+    );
+
+    if (cadastre.eastGap) {
+      const gap = cadastre.eastGap;
+      el("rect", {
+        x: tx(gap.x), y: ty(gap.y), width: gap.w * SCALE, height: gap.h * SCALE,
+        fill: "#7c3aed", "fill-opacity": 0.14, stroke: "#7c3aed", "stroke-width": 1.2, "stroke-dasharray": "4 3",
+        "pointer-events": "none",
+      }, g);
+      const gl = el("text", {
+        x: tx(gap.x + gap.w / 2), y: ty(gap.h / 2),
+        fill: "#5b21b6", "font-size": 8.6, "font-weight": 800,
+        "text-anchor": "middle", "pointer-events": "none",
+        transform: `rotate(90 ${tx(gap.x + gap.w / 2)} ${ty(gap.h / 2)})`,
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 2.6,
+      }, g);
+      gl.textContent = gap.label;
+    }
+
+    for (const elbl of cadastre.edgeLabels || []) {
+      const t = el("text", {
+        x: tx(elbl.x), y: ty(elbl.y),
+        fill: "#6d28d9", "font-size": 8.5, "font-weight": 700,
+        "text-anchor": "middle", "pointer-events": "none",
+        transform: elbl.rotate ? `rotate(${elbl.rotate} ${tx(elbl.x)} ${ty(elbl.y)})` : "",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 2.4,
+      }, g);
+      t.textContent = elbl.text;
+    }
+  }
+
+  function drawTick(parent, x, y) {
+    el("line", { x1: x - 3.5, y1: y + 3.5, x2: x + 3.5, y2: y - 3.5, stroke: "#475569", "stroke-width": 1.2 }, parent);
+  }
+
+  function drawDimensions(root, dimensions) {
+    const g = el("g", { id: "layer-dims", "pointer-events": "none" }, root);
+    for (const d of dimensions || []) {
+      if (d.axis === "h") {
+        const y = ty(d.y), x1 = tx(d.x1), x2 = tx(d.x2);
+        el("line", { x1, y1: y, x2, y2: y, stroke: "#64748b", "stroke-width": 1 }, g);
+        el("line", { x1, y1: y - 4, x2: x1, y2: y + 4, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        el("line", { x1: x2, y1: y - 4, x2: x2, y2: y + 4, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        drawTick(g, x1, y);
+        drawTick(g, x2, y);
+        const lbl = el("text", {
+          x: (x1 + x2) / 2, y: d.side === "bottom" ? y + 12 : y - 5,
+          fill: "#334155", "font-size": 8.9, "font-weight": 650, "text-anchor": "middle",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3, "stroke-linejoin": "round",
+        }, g);
+        lbl.textContent = d.text;
+      } else {
+        const x = tx(d.x), y1 = ty(d.y1), y2 = ty(d.y2);
+        el("line", { x1: x, y1, x2: x, y2, stroke: "#64748b", "stroke-width": 1 }, g);
+        el("line", { x1: x - 4, y1, x2: x + 4, y2: y1, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        el("line", { x1: x - 4, y1: y2, x2: x + 4, y2: y2, stroke: "#94a3b8", "stroke-width": 0.9 }, g);
+        drawTick(g, x, y1);
+        drawTick(g, x, y2);
+        const lbl = el("text", {
+          x: x + (d.side === "left" ? -7 : 7), y: (y1 + y2) / 2 + 3,
+          fill: "#334155", "font-size": 8.9, "font-weight": 650,
+          "text-anchor": d.side === "left" ? "end" : "start",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3, "stroke-linejoin": "round",
+        }, g);
+        lbl.textContent = d.text;
+      }
+    }
+  }
+
+  function drawAnnotations(root, lot) {
+    const g = el("g", { id: "layer-annotations", "pointer-events": "none" }, root);
+    // Flecha Norte
+    const cx = PAD_X + lot.widthM * SCALE + 62;
+    const cy = 46;
+    const ng = el("g", { transform: `translate(${cx}, ${cy})` }, g);
+    el("circle", { cx: 0, cy: 0, r: 20, fill: "#ffffff", stroke: "#cbd5e1", "stroke-width": 1.2 }, ng);
+    el("polygon", { points: "0,-15 5.5,5 0,1.5", fill: "#0f172a" }, ng);
+    el("polygon", { points: "0,-15 -5.5,5 0,1.5", fill: "#94a3b8" }, ng);
+    const nt = el("text", { x: 0, y: 31, "text-anchor": "middle", fill: "#0f172a", "font-size": 10.5, "font-weight": 800 }, ng);
+    nt.textContent = "N";
+
+    // Barra de escala
+    const startX = PAD_X;
+    const baseY = PAD_Y + lot.heightM * SCALE + 64;
+    for (let i = 0; i < 3; i++) {
+      el("rect", {
+        x: startX + i * SCALE, y: baseY, width: SCALE, height: 6,
+        fill: i % 2 === 0 ? "#1e293b" : "#ffffff", stroke: "#1e293b", "stroke-width": 1,
+      }, g);
+    }
+    for (let i = 0; i <= 3; i++) {
+      const lbl = el("text", { x: startX + i * SCALE, y: baseY - 4, fill: "#475569", "font-size": 8.5, "font-weight": 650, "text-anchor": "middle" }, g);
+      lbl.textContent = i === 3 ? "3 m" : `${i}`;
+    }
+    const cap = el("text", { x: startX + 3 * SCALE + 10, y: baseY + 5, fill: "#64748b", "font-size": 8.5, "font-weight": 600 }, g);
+    cap.textContent = "Escala gráfica (1 cuadro = 1.00 m)";
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.COORDS = { SCALE, PAD_X, PAD_Y, tx, ty, toMeters };
+  window.CasaPlan.renderPrototipoFloor = function renderPrototipoFloor(svgEl, data, callbacks = {}) {
+    const floorRoot = ensureShell(svgEl, data.lot);
+    floorRoot.innerHTML = "";
+
+    drawContextStrips(floorRoot, data.lot);
+    drawGrid(floorRoot, data.lot.widthM, data.lot.heightM);
+    drawLot(floorRoot, data.lot);
+    drawRefFootprintP1(floorRoot, data.refFootprintP1);
+    drawRooms(floorRoot, data, callbacks);
+    drawFurniture(floorRoot, data.furniture, callbacks);
+    drawStairs(floorRoot, data.stairs, callbacks);
+    drawWalls(floorRoot, data.walls);
+    drawOpenings(floorRoot, data.openings, callbacks);
+    drawOfficialCadastreShadow(floorRoot, data.officialCadastre, callbacks);
+    drawColumns(floorRoot, data.columns, callbacks);
+    drawExteriorObjects(floorRoot, data.exteriorObjects, callbacks);
+    drawDimensions(floorRoot, data.dimensions);
+    drawAnnotations(floorRoot, data.lot);
+  };
+})();
+
+</script>
+<script>
+/**
+ * Renderizador SVG de la capa de Transición (Estado Actual → Prototipo Propuesto, 1.ª Planta).
+ * Inserta dos capas dentro de #layer-floor-root:
+ *   - #layer-transition-existing: ambientes fantasma de la casa actual (antes de #layer-rooms).
+ *   - #layer-transition-diff: resalte de muros conservados, muros a demoler (y ahorro opcional)
+ *     e instalaciones existentes (CONSERVA / REUBICAR), sobre los muros propuestos.
+ * Expone window.CasaPlan.renderTransicionLayer y window.CasaPlan.applyTransicionBlend.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== "" && v !== null && v !== undefined) {
+        node.setAttribute(k, v);
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function addTitle(node, text) {
+    if (!text) return;
+    const t = el("title", {}, node);
+    t.textContent = text;
+  }
+
+  function wireInteractive(node, item, callbacks = {}) {
+    const { onHoverItem, onSelectItem } = callbacks;
+    node.classList.add("interactive-item");
+    node.setAttribute("data-item-id", item.id);
+    addTitle(node, item.name);
+    node.addEventListener("mouseenter", () => onHoverItem && onHoverItem(item));
+    node.addEventListener("mouseleave", () => onHoverItem && onHoverItem(null));
+    node.addEventListener("click", (e) => {
+      if (e.defaultPrevented) return;
+      e.stopPropagation();
+      if (onSelectItem) onSelectItem(item);
+    });
+  }
+
+  function ensureTransicionDefs(svgEl) {
+    const defs = svgEl.querySelector("defs");
+    if (!defs || defs.querySelector("#demolish-hatch")) return;
+
+    const demPat = el("pattern", {
+      id: "demolish-hatch", width: 8, height: 8,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+    }, defs);
+    el("rect", { width: 8, height: 8, fill: "#fecaca", "fill-opacity": 0.78 }, demPat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#dc2626", "stroke-width": 2.1 }, demPat);
+
+    const demOptPat = el("pattern", {
+      id: "demolish-opt-hatch", width: 8, height: 8,
+      patternUnits: "userSpaceOnUse", patternTransform: "rotate(-45)",
+    }, defs);
+    el("rect", { width: 8, height: 8, fill: "#ffedd5", "fill-opacity": 0.85 }, demOptPat);
+    el("line", { x1: 0, y1: 0, x2: 0, y2: 8, stroke: "#ea580c", "stroke-width": 2 }, demOptPat);
+  }
+
+  function renderTransicionLayer(floorRoot, transData, callbacks = {}) {
+    const { SCALE, tx, ty } = window.CasaPlan.COORDS;
+    if (!floorRoot || !transData) return;
+
+    const svgEl = floorRoot.ownerSVGElement;
+    if (svgEl) ensureTransicionDefs(svgEl);
+
+    // Limpiar capas previas si existen
+    const oldEx = floorRoot.querySelector("#layer-transition-existing");
+    if (oldEx) oldEx.remove();
+    const oldDiff = floorRoot.querySelector("#layer-transition-diff");
+    if (oldDiff) oldDiff.remove();
+
+    // 1. Capa fantasma de ambientes actuales (debajo de #layer-rooms)
+    const gEx = el("g", { id: "layer-transition-existing", "pointer-events": "none" });
+    for (const r of transData.existingRooms || []) {
+      const rx = tx(r.x);
+      const ry = ty(r.y);
+      const rw = r.w * SCALE;
+      const rh = r.h * SCALE;
+      el("rect", {
+        x: rx, y: ry, width: rw, height: rh,
+        fill: "#f1f5f9", "fill-opacity": 0.88,
+        stroke: "#64748b", "stroke-width": 1.4, "stroke-dasharray": "5 3",
+      }, gEx);
+      const t = el("text", {
+        x: rx + rw / 2, y: ry + rh / 2 + 3,
+        fill: "#334155", "font-size": 9.4, "font-weight": 700,
+        "text-anchor": "middle",
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 3,
+      }, gEx);
+      t.textContent = r.name;
+    }
+
+    const roomsLayer = floorRoot.querySelector("#layer-rooms");
+    if (roomsLayer) {
+      floorRoot.insertBefore(gEx, roomsLayer);
+    } else {
+      floorRoot.appendChild(gEx);
+    }
+
+    // 2. Capa de diferencias: muros conservados, muros a demoler e instalaciones
+    const gDiff = el("g", { id: "layer-transition-diff" });
+
+    // Resalte sutil interactivo sobre muros existentes conservados
+    for (const kw of transData.keepWalls || []) {
+      const grp = el("g", { class: "symbol-item trans-keep-wall" }, gDiff);
+      // Halo verde/gris discreto para facilitar hover/clic
+      el("rect", {
+        x: tx(kw.x) - 2, y: ty(kw.y) - 2,
+        width: kw.w * SCALE + 4, height: kw.h * SCALE + 4,
+        fill: "rgba(15,23,42,0.08)", stroke: "#334155",
+        "stroke-width": 1.3, rx: 1,
+      }, grp);
+      wireInteractive(
+        grp,
+        {
+          id: kw.id,
+          category: "Muro · SE MANTIENE",
+          badgeColor: "#334155",
+          name: kw.name,
+          dimensions: `${kw.lenM.toFixed(2)} m lineales · Sin demolición`,
+          note: kw.note,
+        },
+        callbacks
+      );
+    }
+
+    // Muros a demoler / recortar (rojo discontinuo; naranja si es ahorro opcional)
+    for (const dw of transData.demolishWalls || []) {
+      const isOpt = !!dw.optionalSave;
+      const strokeCol = isOpt ? "#ea580c" : "#dc2626";
+      const fillPat = isOpt ? "url(#demolish-opt-hatch)" : "url(#demolish-hatch)";
+      const grp = el("g", { class: "symbol-item trans-demolish-wall" }, gDiff);
+
+      // Área de clic ligeramente más ancha
+      el("rect", {
+        x: tx(dw.x) - 4, y: ty(dw.y) - 4,
+        width: dw.w * SCALE + 8, height: dw.h * SCALE + 8,
+        fill: "transparent",
+      }, grp);
+
+      el("rect", {
+        x: tx(dw.x) - 1.5, y: ty(dw.y) - 1.5,
+        width: dw.w * SCALE + 3, height: dw.h * SCALE + 3,
+        fill: fillPat, stroke: strokeCol,
+        "stroke-width": 2, "stroke-dasharray": "6 3", rx: 1,
+      }, grp);
+
+      // Pequeñas marcas "X" en el centro del segmento a demoler
+      const cx = tx(dw.x + dw.w / 2);
+      const cy = ty(dw.y + dw.h / 2);
+      el("line", { x1: cx - 4.5, y1: cy - 4.5, x2: cx + 4.5, y2: cy + 4.5, stroke: strokeCol, "stroke-width": 1.6 }, grp);
+      el("line", { x1: cx + 4.5, y1: cy - 4.5, x2: cx - 4.5, y2: cy + 4.5, stroke: strokeCol, "stroke-width": 1.6 }, grp);
+
+      if (isOpt) {
+        const badge = el("text", {
+          x: cx - 10, y: cy + 3,
+          fill: "#9a3412", "font-size": 7.4, "font-weight": 800, "text-anchor": "end",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.95)", "stroke-width": 2.6,
+          "pointer-events": "none",
+        }, grp);
+        badge.textContent = "OPC.";
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: dw.id,
+          category: isOpt ? "Demolición · AHORRO OPCIONAL" : "Muro · DEMOLER / RECORTAR",
+          badgeColor: strokeCol,
+          name: dw.name,
+          dimensions: `${dw.lenM.toFixed(2)} m lineales`,
+          note: dw.reason,
+        },
+        callbacks
+      );
+    }
+
+    // Marcadores de instalaciones existentes (CONSERVA verde vs REUBICAR ámbar)
+    for (const sys of transData.existingSystems || []) {
+      const isReloc = sys.status === "relocate";
+      const bg = isReloc ? "#fef3c7" : "#dcfce7";
+      const border = isReloc ? "#d97706" : "#15803d";
+      const txtCol = isReloc ? "#92400e" : "#166534";
+      const cx = tx(sys.x);
+      const cy = ty(sys.y);
+      const label = sys.short;
+      const pillW = Math.max(34, label.length * 6.2 + 10);
+
+      const grp = el("g", { class: "symbol-item trans-system-pin" }, gDiff);
+      el("circle", { cx, cy, r: 4.5, fill: border, stroke: "#ffffff", "stroke-width": 1.4 }, grp);
+      el("rect", {
+        x: cx + 6, y: cy - 8, width: pillW, height: 15, rx: 4,
+        fill: bg, stroke: border, "stroke-width": 1.3,
+      }, grp);
+      const t = el("text", {
+        x: cx + 6 + pillW / 2, y: cy + 2.5,
+        fill: txtCol, "font-size": 7.6, "font-weight": 800, "text-anchor": "middle",
+        "pointer-events": "none",
+      }, grp);
+      t.textContent = label;
+
+      wireInteractive(
+        grp,
+        {
+          id: sys.id,
+          category: isReloc ? "Instalación · REUBICAR" : "Instalación · SE CONSERVA",
+          badgeColor: border,
+          name: sys.name,
+          dimensions: `Coordenada: X ${sys.x.toFixed(2)} m · Y ${sys.y.toFixed(2)} m`,
+          note: sys.note,
+        },
+        callbacks
+      );
+    }
+
+    const openingsLayer = floorRoot.querySelector("#layer-openings");
+    if (openingsLayer && openingsLayer.nextSibling) {
+      floorRoot.insertBefore(gDiff, openingsLayer.nextSibling);
+    } else {
+      floorRoot.appendChild(gDiff);
+    }
+  }
+
+  function applyTransicionBlend(svgEl, mode, blendPct = 50) {
+    if (!svgEl) return;
+    const gEx = svgEl.querySelector("#layer-transition-existing");
+    const gDiff = svgEl.querySelector("#layer-transition-diff");
+    const proposedSoft = [
+      svgEl.querySelector("#layer-rooms"),
+      svgEl.querySelector("#layer-furniture"),
+      svgEl.querySelector("#layer-stairs"),
+    ].filter(Boolean);
+    const proposedWalls = [
+      svgEl.querySelector("#layer-walls"),
+      svgEl.querySelector("#layer-openings"),
+    ].filter(Boolean);
+
+    if (mode === "proposed" || !gEx || !gDiff) {
+      if (gEx) gEx.style.display = "none";
+      if (gDiff) gDiff.style.display = "none";
+      for (const l of [...proposedSoft, ...proposedWalls]) {
+        l.style.opacity = "1";
+      }
+      return;
+    }
+
+    gEx.style.display = "";
+    gDiff.style.display = "";
+    gDiff.style.opacity = "1";
+
+    if (mode === "existing") {
+      gEx.style.opacity = "1";
+      for (const l of proposedSoft) l.style.opacity = "0.08";
+      for (const l of proposedWalls) l.style.opacity = "0.14";
+      return;
+    }
+
+    // mode === "compare"
+    const t = Math.max(0, Math.min(1, Number(blendPct) / 100));
+    gEx.style.opacity = (1 - t * 0.85).toFixed(2);
+    for (const l of proposedSoft) l.style.opacity = (0.12 + t * 0.88).toFixed(2);
+    for (const l of proposedWalls) l.style.opacity = (0.18 + t * 0.82).toFixed(2);
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.renderTransicionLayer = renderTransicionLayer;
+  window.CasaPlan.applyTransicionBlend = applyTransicionBlend;
+})();
+
+</script>
+<script>
+/**
+ * Módulo de zoom y paneo (SVG viewBox) usando getScreenCTM() para precisión 1:1
+ * independiente de preserveAspectRatio o letterboxing.
+ * Soporta rueda del mouse, arrastrar con umbral de movimiento, botones y atajos (+ / - / 0).
+ */
+(function () {
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initPanZoom = function initPanZoom(svgEl, opts = {}) {
+    const { zoomInBtn, zoomOutBtn, resetBtn, labelEl, isPanBlocked } = opts;
+    const baseAttr = svgEl.getAttribute("viewBox");
+    if (!baseAttr) return null;
+    const [bx, by, bw, bh] = baseAttr.split(/\s+/).map(Number);
+
+    const DRAG_THRESHOLD_PX = 4;
+
+    const state = {
+      scale: 1,
+      minScale: 0.65,
+      maxScale: 6,
+      x: bx,
+      y: by,
+      w: bw,
+      h: bh,
+      pointerDown: false,
+      dragging: false,
+      justDragged: false,
+      pointerId: null,
+      startClientX: 0,
+      startClientY: 0,
+      startSvgX: 0,
+      startSvgY: 0,
+      startX: bx,
+      startY: by,
+    };
+
+    function screenToSvg(clientX, clientY) {
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm) return { x: state.x + state.w / 2, y: state.y + state.h / 2 };
+      const pt = svgEl.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const transformed = pt.matrixTransform(ctm.inverse());
+      return { x: transformed.x, y: transformed.y };
+    }
+
+    function apply() {
+      svgEl.setAttribute(
+        "viewBox",
+        `${state.x.toFixed(2)} ${state.y.toFixed(2)} ${state.w.toFixed(2)} ${state.h.toFixed(2)}`
+      );
+      if (labelEl) labelEl.textContent = `${Math.round(state.scale * 100)}%`;
+    }
+
+    function zoomAt(factor, clientX, clientY) {
+      const nextScale = Math.min(state.maxScale, Math.max(state.minScale, state.scale * factor));
+      if (Math.abs(nextScale - state.scale) < 1e-4) return;
+
+      const focus = screenToSvg(clientX, clientY);
+      const ratio = state.scale / nextScale;
+
+      state.scale = nextScale;
+      state.w = bw / state.scale;
+      state.h = bh / state.scale;
+      state.x = focus.x - (focus.x - state.x) * ratio;
+      state.y = focus.y - (focus.y - state.y) * ratio;
+      apply();
+    }
+
+    function zoomCenter(factor) {
+      const rect = svgEl.getBoundingClientRect();
+      zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    }
+
+    function reset() {
+      state.scale = 1;
+      state.x = bx;
+      state.y = by;
+      state.w = bw;
+      state.h = bh;
+      apply();
+    }
+
+    svgEl.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+        zoomAt(factor, e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
+
+    svgEl.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      if (isPanBlocked && isPanBlocked()) return;
+      state.pointerDown = true;
+      state.dragging = false;
+      state.justDragged = false;
+      state.pointerId = e.pointerId;
+      state.startClientX = e.clientX;
+      state.startClientY = e.clientY;
+      state.startX = state.x;
+      state.startY = state.y;
+    });
+
+    svgEl.addEventListener("pointermove", (e) => {
+      if (!state.pointerDown) return;
+      const dist = Math.hypot(e.clientX - state.startClientX, e.clientY - state.startClientY);
+
+      if (!state.dragging) {
+        if (dist < DRAG_THRESHOLD_PX) return;
+        state.dragging = true;
+        svgEl.classList.add("is-panning");
+        try {
+          svgEl.setPointerCapture(e.pointerId);
+        } catch (_) {
+          // Ignorar si el navegador rechaza captura en punteros sintéticos
+        }
+      }
+
+      // Escala real pantalla → SVG usando la matriz CTM actual (unidades SVG por px pantalla)
+      const ctm = svgEl.getScreenCTM();
+      if (!ctm || ctm.a === 0 || ctm.d === 0) return;
+      const dx = (e.clientX - state.startClientX) / ctm.a;
+      const dy = (e.clientY - state.startClientY) / ctm.d;
+      state.x = state.startX - dx;
+      state.y = state.startY - dy;
+      apply();
+    });
+
+    function stopDrag(e) {
+      if (!state.pointerDown) return;
+      const wasDrag = state.dragging;
+      state.pointerDown = false;
+      state.dragging = false;
+      svgEl.classList.remove("is-panning");
+      if (e.pointerId != null && svgEl.hasPointerCapture(e.pointerId)) {
+        svgEl.releasePointerCapture(e.pointerId);
+      }
+      if (wasDrag) {
+        state.justDragged = true;
+        window.setTimeout(() => {
+          state.justDragged = false;
+        }, 0);
+      }
+    }
+
+    svgEl.addEventListener("pointerup", stopDrag);
+    svgEl.addEventListener("pointercancel", stopDrag);
+
+    // Evitar que soltar tras un paneo dispare clicks en ambientes
+    svgEl.addEventListener(
+      "click",
+      (e) => {
+        if (state.justDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true
+    );
+
+    if (zoomInBtn) zoomInBtn.addEventListener("click", () => zoomCenter(1.25));
+    if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => zoomCenter(1 / 1.25));
+    if (resetBtn) resetBtn.addEventListener("click", reset);
+
+    // Atajos de teclado cuando no se está escribiendo en un input
+    window.addEventListener("keydown", (e) => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        zoomCenter(1.25);
+      } else if (e.key === "-") {
+        e.preventDefault();
+        zoomCenter(1 / 1.25);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        reset();
+      }
+    });
+
+    apply();
+
+    return {
+      screenToSvg,
+      reset,
+      zoomIn: () => zoomCenter(1.25),
+      zoomOut: () => zoomCenter(1 / 1.25),
+      isDragging: () => state.dragging,
+    };
+  };
+})();
+
+</script>
+<script>
+/**
+ * Módulo de coordenadas en vivo (X, Y en metros) y herramienta de medición 2-puntos.
+ * Totalmente independiente del renderizador; usa window.CasaPlan.COORDS y panZoom.screenToSvg.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl }) {
+    const { COORDS } = window.CasaPlan;
+    const layer = svgEl.querySelector("#layer-measure");
+    if (!layer || !panZoom || !COORDS) return null;
+
+    const state = {
+      active: false,
+      p1: null,
+      p2: null,
+      hover: null,
+    };
+
+    function clearDrawing() {
+      layer.innerHTML = "";
+    }
+
+    function updateStatus() {
+      if (!statusEl) return;
+      if (!state.active) {
+        statusEl.textContent = "Rueda: zoom · Arrastrar: mover · Clic: inspeccionar";
+        return;
+      }
+      if (!state.p1) {
+        statusEl.textContent = "Regla activa: haz clic en el punto inicial (Esc para salir)";
+      } else if (!state.p2) {
+        statusEl.textContent = "Haz clic en el punto final para fijar la medida (Esc para cancelar)";
+      } else {
+        const dx = Math.abs(state.p2.x - state.p1.x);
+        const dy = Math.abs(state.p2.y - state.p1.y);
+        const dist = Math.hypot(dx, dy);
+        statusEl.textContent = `Medida: ${dist.toFixed(2)} m (ΔX ${dx.toFixed(2)} m · ΔY ${dy.toFixed(2)} m) — Clic para nueva medida`;
+      }
+    }
+
+    function renderMeasurement() {
+      clearDrawing();
+      if (!state.active || !state.p1) return;
+      const end = state.p2 || state.hover;
+      if (!end) {
+        el("circle", {
+          cx: COORDS.tx(state.p1.x), cy: COORDS.ty(state.p1.y), r: 4.5,
+          fill: "#e11d48", stroke: "#ffffff", "stroke-width": 1.5,
+        }, layer);
+        return;
+      }
+
+      const x1 = COORDS.tx(state.p1.x);
+      const y1 = COORDS.ty(state.p1.y);
+      const x2 = COORDS.tx(end.x);
+      const y2 = COORDS.ty(end.y);
+
+      // Guías ortogonales sutiles
+      el("line", {
+        x1, y1, x2, y2: y1,
+        stroke: "#fda4af", "stroke-width": 1, "stroke-dasharray": "3 3",
+      }, layer);
+      el("line", {
+        x1: x2, y1, x2, y2,
+        stroke: "#fda4af", "stroke-width": 1, "stroke-dasharray": "3 3",
+      }, layer);
+
+      // Línea principal de medición
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "#e11d48", "stroke-width": 2,
+        "stroke-dasharray": state.p2 ? "" : "6 3",
+      }, layer);
+
+      // Puntos extremos
+      el("circle", { cx: x1, cy: y1, r: 4.5, fill: "#e11d48", stroke: "#ffffff", "stroke-width": 1.5 }, layer);
+      el("circle", { cx: x2, cy: y2, r: 4.5, fill: "#e11d48", stroke: "#ffffff", "stroke-width": 1.5 }, layer);
+
+      // Etiqueta flotante con distancia exacta
+      const dx = Math.abs(end.x - state.p1.x);
+      const dy = Math.abs(end.y - state.p1.y);
+      const dist = Math.hypot(dx, dy);
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2 - 12;
+      const labelText = `${dist.toFixed(2)} m`;
+      const pillW = Math.max(54, labelText.length * 7.2 + 12);
+
+      el("rect", {
+        x: mx - pillW / 2, y: my - 11, width: pillW, height: 18, rx: 4,
+        fill: "#be123c", stroke: "#ffffff", "stroke-width": 1,
+      }, layer);
+      const txt = el("text", {
+        x: mx, y: my + 1.5,
+        fill: "#ffffff", "font-size": 10, "font-weight": 700, "text-anchor": "middle",
+      }, layer);
+      txt.textContent = labelText;
+    }
+
+    function setActive(next) {
+      state.active = next;
+      state.p1 = null;
+      state.p2 = null;
+      state.hover = null;
+      clearDrawing();
+      svgEl.classList.toggle("is-measuring", state.active);
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("is-active", state.active);
+        toggleBtn.setAttribute("aria-pressed", String(state.active));
+      }
+      updateStatus();
+    }
+
+    function getMeterPoint(e) {
+      const svgPt = panZoom.screenToSvg(e.clientX, e.clientY);
+      const m = COORDS.toMeters(svgPt.x, svgPt.y);
+      // Redondeo a 1 cm (0.01 m) para lectura limpia
+      return {
+        x: Math.round(m.x * 100) / 100,
+        y: Math.round(m.y * 100) / 100,
+      };
+    }
+
+    svgEl.addEventListener("pointermove", (e) => {
+      const pt = getMeterPoint(e);
+      if (coordsEl) {
+        coordsEl.textContent = `X ${pt.x.toFixed(2)} m · Y ${pt.y.toFixed(2)} m`;
+      }
+      if (state.active && state.p1 && !state.p2) {
+        state.hover = pt;
+        renderMeasurement();
+      }
+    });
+
+    svgEl.addEventListener("pointerleave", () => {
+      if (coordsEl) coordsEl.textContent = "X — · Y —";
+    });
+
+    svgEl.addEventListener("click", (e) => {
+      if (!state.active || e.defaultPrevented) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const pt = getMeterPoint(e);
+      if (!state.p1 || state.p2) {
+        state.p1 = pt;
+        state.p2 = null;
+        state.hover = pt;
+      } else {
+        state.p2 = pt;
+        state.hover = null;
+      }
+      renderMeasurement();
+      updateStatus();
+    }, true);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => setActive(!state.active));
+    }
+
+    updateStatus();
+
+    return {
+      isActive: () => state.active,
+      deactivate: () => setActive(false),
+    };
+  };
+})();
+
+</script>
+<script>
+/**
+ * Módulo de captura y fijación de coordenadas (X, Y en metros).
+ * Permite:
+ *   1. Presionar tecla 'C' sobre el plano para congelar y copiar la coordenada bajo el cursor.
+ *   2. Activar modo "Fijar X,Y" (o Shift+Clic) para colocar pines numerados (P1, P2...)
+ *      y copiar toda la lista de una sola vez.
+ * Independiente del renderizador; usa window.CasaPlan.COORDS y panZoom.screenToSvg.
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {
+      // Ignorar si el navegador bloquea execCommand
+    }
+    document.body.removeChild(ta);
+  }
+
+  function formatCoord(pt) {
+    return `x: ${pt.x.toFixed(2)}, y: ${pt.y.toFixed(2)}`;
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initCoordPicker = function initCoordPicker(
+    svgEl,
+    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate }
+  ) {
+    const { COORDS } = window.CasaPlan;
+    if (!svgEl || !panZoom || !COORDS) return null;
+
+    let layer = svgEl.querySelector("#layer-pins");
+    if (!layer) {
+      layer = el("g", { id: "layer-pins", "pointer-events": "none" }, svgEl);
+    }
+
+    const state = {
+      active: false,
+      lastHover: null,
+      frozen: null,
+      pins: [],
+      nextIndex: 1,
+      toastTimer: null,
+    };
+
+    function getMeterPoint(e) {
+      const svgPt = panZoom.screenToSvg(e.clientX, e.clientY);
+      const m = COORDS.toMeters(svgPt.x, svgPt.y);
+      return {
+        x: Math.round(m.x * 100) / 100,
+        y: Math.round(m.y * 100) / 100,
+      };
+    }
+
+    function showFrozenHud(pt, copied = false) {
+      if (!pinnedHudEl) return;
+      pinnedHudEl.classList.remove("is-hidden");
+      const badge = copied ? ' <span class="hud-copied">Copiado</span>' : "";
+      pinnedHudEl.innerHTML = `Fijada: <strong>${formatCoord(pt)}</strong>${badge}`;
+      pinnedHudEl.title = "Clic para copiar nuevamente esta coordenada";
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      if (copied) {
+        state.toastTimer = setTimeout(() => {
+          if (state.frozen) showFrozenHud(state.frozen, false);
+        }, 1600);
+      }
+    }
+
+    function renderPinsOnSvg() {
+      layer.innerHTML = "";
+      for (const pin of state.pins) {
+        const cx = COORDS.tx(pin.x);
+        const cy = COORDS.ty(pin.y);
+        const g = el("g", { class: "coord-pin-marker" }, layer);
+
+        el("circle", {
+          cx,
+          cy,
+          r: 4.5,
+          fill: "#7c3aed",
+          stroke: "#ffffff",
+          "stroke-width": 1.6,
+        }, g);
+
+        const tagW = Math.max(22, pin.label.length * 6.5 + 8);
+        el("rect", {
+          x: cx + 6,
+          y: cy - 14,
+          width: tagW,
+          height: 14,
+          rx: 4,
+          fill: "#5b21b6",
+          stroke: "#ffffff",
+          "stroke-width": 0.9,
+        }, g);
+
+        const txt = el("text", {
+          x: cx + 6 + tagW / 2,
+          y: cy - 4,
+          fill: "#ffffff",
+          "font-size": 9,
+          "font-weight": 700,
+          "text-anchor": "middle",
+        }, g);
+        txt.textContent = pin.label;
+      }
+    }
+
+    function renderTray() {
+      if (!trayEl) return;
+      if (state.pins.length === 0) {
+        trayEl.classList.add("is-hidden");
+        trayEl.innerHTML = "";
+        return;
+      }
+
+      trayEl.classList.remove("is-hidden");
+      const chips = state.pins
+        .map(
+          (p) => `
+          <span class="pin-chip" data-pin-id="${p.id}" title="Clic para copiar ${p.label}">
+            <strong>${p.label}</strong> ${formatCoord(p)}
+            <button type="button" class="pin-del" data-del-id="${p.id}" aria-label="Quitar ${p.label}">×</button>
+          </span>`
+        )
+        .join("");
+
+      trayEl.innerHTML = `
+        <div class="pin-tray-list">${chips}</div>
+        <div class="pin-tray-actions">
+          <button type="button" id="btn-pins-copy-all" class="pin-action-btn is-primary">Copiar todos (${state.pins.length})</button>
+          <button type="button" id="btn-pins-clear" class="pin-action-btn">Limpiar</button>
+        </div>
+      `;
+
+      trayEl.querySelectorAll(".pin-chip").forEach((chip) => {
+        chip.addEventListener("click", (ev) => {
+          if (ev.target.closest(".pin-del")) return;
+          const id = Number(chip.dataset.pinId);
+          const pin = state.pins.find((p) => p.id === id);
+          if (!pin) return;
+          const text = `${pin.label}: ${formatCoord(pin)}`;
+          copyText(text);
+          showFrozenHud(pin, true);
+        });
+      });
+
+      trayEl.querySelectorAll(".pin-del").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const id = Number(btn.dataset.delId);
+          state.pins = state.pins.filter((p) => p.id !== id);
+          renderPinsOnSvg();
+          renderTray();
+        });
+      });
+
+      const copyAllBtn = trayEl.querySelector("#btn-pins-copy-all");
+      if (copyAllBtn) {
+        copyAllBtn.addEventListener("click", () => {
+          const lines = state.pins.map((p) => `${p.label}: ${formatCoord(p)}`).join("\n");
+          copyText(lines);
+          copyAllBtn.textContent = "¡Copiado!";
+          setTimeout(() => {
+            if (copyAllBtn) copyAllBtn.textContent = `Copiar todos (${state.pins.length})`;
+          }, 1400);
+        });
+      }
+
+      const clearBtn = trayEl.querySelector("#btn-pins-clear");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", clearPins);
+      }
+    }
+
+    function addPin(pt) {
+      const pin = {
+        id: Date.now() + Math.random(),
+        label: `P${state.nextIndex++}`,
+        x: pt.x,
+        y: pt.y,
+      };
+      state.pins.push(pin);
+      state.frozen = pt;
+      showFrozenHud(pt, true);
+      copyText(`${pin.label}: ${formatCoord(pin)}`);
+      renderPinsOnSvg();
+      renderTray();
+    }
+
+    function clearPins() {
+      state.pins = [];
+      state.nextIndex = 1;
+      renderPinsOnSvg();
+      renderTray();
+    }
+
+    function setActive(next) {
+      state.active = next;
+      if (state.active && typeof onActivate === "function") {
+        onActivate();
+      }
+      svgEl.classList.toggle("is-pinning", state.active);
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("is-active", state.active);
+        toggleBtn.setAttribute("aria-pressed", String(state.active));
+      }
+      if (statusEl) {
+        statusEl.textContent = state.active
+          ? "Modo Fijar X,Y: clic para poner pin (P1, P2...) · Tecla C copia sin clic · Esc para salir"
+          : "Rueda: zoom · Arrastrar: mover · Clic: inspeccionar · Tecla C: fijar y copiar X,Y";
+      }
+    }
+
+    svgEl.addEventListener("pointermove", (e) => {
+      state.lastHover = getMeterPoint(e);
+    });
+
+    svgEl.addEventListener("pointerleave", () => {
+      state.lastHover = null;
+    });
+
+    svgEl.addEventListener(
+      "click",
+      (e) => {
+        const shouldPin = state.active || e.shiftKey;
+        if (!shouldPin || e.defaultPrevented) return;
+        e.preventDefault();
+        e.stopPropagation();
+        addPin(getMeterPoint(e));
+      },
+      true
+    );
+
+    if (pinnedHudEl) {
+      pinnedHudEl.addEventListener("click", () => {
+        if (!state.frozen) return;
+        copyText(formatCoord(state.frozen));
+        showFrozenHud(state.frozen, true);
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => setActive(!state.active));
+    }
+
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if ((e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (!state.lastHover) return;
+        state.frozen = { ...state.lastHover };
+        copyText(formatCoord(state.frozen));
+        showFrozenHud(state.frozen, true);
+      }
+    });
+
+    return {
+      isActive: () => state.active,
+      deactivate: () => setActive(false),
+      clearPins,
+    };
+  };
+})();
+
+</script>
+<script>
+/**
+ * Orquestador UI del Prototipo Propuesto (3 plantas).
+ * Conmuta entre 1.ª, 2.ª y 3.ª planta, controla capas, tabla resumen, inspector,
+ * zoom/paneo, regla de medición y pines de coordenadas.
+ */
+(function () {
+  const {
+    PROTOTIPO_P1_DATA,
+    PROTOTIPO_P2_DATA,
+    PROTOTIPO_P3_DATA,
+    PROTOTIPO_TRANSICION_DATA,
+    renderPrototipoFloor,
+    renderTransicionLayer,
+    applyTransicionBlend,
+    initPanZoom,
+    initMeasureTool,
+    initCoordPicker,
+  } = window.CasaPlan;
+
+  const FLOORS = {
+    p1: PROTOTIPO_P1_DATA,
+    p2: PROTOTIPO_P2_DATA,
+    p3: PROTOTIPO_P3_DATA,
+  };
+
+  const LEGENDS = {
+    p1: [
+      { color: "#1e293b", text: "Muro existente (bloque 0.09 m)" },
+      { color: "#0f766e", text: "Muro nuevo / modificado (0.09 m)" },
+      { color: "#dc2626", text: "Columna existente conservada (C2–C9)" },
+      { color: "#fef3c7", border: "#d97706", text: "Columna C1 a reubicar (viga de transferencia)" },
+      { color: "#0284c7", text: "Nueva columna / apoyo propuesto (C1')" },
+      { color: "#b45309", text: "Portón en L (abre hacia afuera)" },
+      { color: "rgba(124,58,237,0.16)", border: "#7c3aed", text: "Sombra catastro oficial (8.50 × 12.00 m)" },
+    ],
+    p2: [
+      { color: "#0f766e", text: "Muros nuevos (estructura liviana 0.09 m)" },
+      { color: "#dc2626", text: "Eje columnas P1 (C2, C3, C5, C6, C8, C9)" },
+      { color: "#0284c7", text: "Columnas metálicas borde voladizo (M1–M3)" },
+      { color: "#0ea5e9", border: "#0284c7", text: "Línea punteada azul: proyección 1.ª planta" },
+      { color: "#eaf2e0", border: "#b8cca2", text: "Balcón NO exterior con baranda" },
+      { color: "rgba(124,58,237,0.16)", border: "#7c3aed", text: "Sombra catastro oficial (8.50 × 12.00 m)" },
+    ],
+    p3: [
+      { color: "#0f766e", text: "Cerramiento terraza techada (est. metálica)" },
+      { color: "#f8fafc", border: "#475569", text: "Hueco y llegada escalera en L (con baranda)" },
+      { color: "#0284c7", text: "Columnas metálicas borde Oeste (M1–M3)" },
+      { color: "rgba(14,165,233,0.10)", border: "#0284c7", text: "Reserva sugerida futuro ½ baño (eje P2)" },
+      { color: "rgba(124,58,237,0.16)", border: "#7c3aed", text: "Sombra catastro oficial (8.50 × 12.00 m)" },
+    ],
+    transicion: [
+      { color: "#334155", text: "Muro existente que se mantiene sin dañar" },
+      { color: "#fecaca", border: "#dc2626", text: "Muro existente a demoler / recortar" },
+      { color: "#ffedd5", border: "#ea580c", text: "Demolición opcional (ahorro cocina / C7)" },
+      { color: "#0f766e", text: "Muro nuevo (obra nueva propuesta)" },
+      { color: "#dcfce7", border: "#15803d", text: "Instalación existente conservada" },
+      { color: "#fef3c7", border: "#d97706", text: "Instalación / columna a reubicar" },
+    ],
+  };
+
+  const state = {
+    floorId: "p1",
+    transMode: "proposed", // "existing" | "compare" | "proposed"
+    transBlend: 50,
+    pinnedItem: null,
+    hoveredItem: null,
+  };
+
+  function calcRoomArea(r) {
+    return r.areaOverride != null ? r.areaOverride : r.w * r.h;
+  }
+
+  function calcInteriorTotal(data) {
+    return (data.rooms || []).filter((r) => !r.exterior).reduce((acc, r) => acc + calcRoomArea(r), 0);
+  }
+
+  function buildRoomItem(r) {
+    const area = calcRoomArea(r).toFixed(2);
+    return {
+      id: r.id,
+      category: r.exterior ? "Área exterior / cochera" : "Ambiente interior",
+      badgeColor: r.exterior ? "#4d7c0f" : "#1d4ed8",
+      name: r.name,
+      dimensions: r.points ? `Área irregular (${area} m²)` : `${r.w.toFixed(2)} m (E–O) × ${r.h.toFixed(2)} m (N–S)`,
+      areaM2: area,
+      exterior: !!r.exterior,
+      note: r.note,
+    };
+  }
+
+  function syncSelectionHighlight() {
+    const activeId = state.pinnedItem ? state.pinnedItem.id : null;
+    document.querySelectorAll(".interactive-item.is-selected").forEach((n) => n.classList.remove("is-selected"));
+    document.querySelectorAll("#summary-body tr.is-selected").forEach((n) => n.classList.remove("is-selected"));
+    if (!activeId) return;
+    const svgNode = document.querySelector(`[data-item-id="${activeId}"]`);
+    if (svgNode) svgNode.classList.add("is-selected");
+    const rowNode = document.querySelector(`#summary-body tr[data-row-id="${activeId}"]`);
+    if (rowNode) rowNode.classList.add("is-selected");
+  }
+
+  function renderInspector() {
+    const box = document.getElementById("inspector");
+    const item = state.hoveredItem || state.pinnedItem;
+    const floor = FLOORS[state.floorId];
+
+    if (!item) {
+      const isTrans = state.floorId === "p1" && state.transMode !== "proposed";
+      box.style.borderLeftColor = isTrans ? "#b45309" : "#0f766e";
+      box.innerHTML = isTrans
+        ? `
+        <strong>Inspector de transición — Actual → Propuesto</strong>
+        <div class="info-note">Pasa el cursor o haz clic sobre un muro gris (se mantiene), rojo (demoler), naranja (ahorro opcional) o pin de instalación. Tecla <strong>T</strong> alterna Transición.</div>
+      `
+        : `
+        <strong>Inspector — ${floor.shortLabel}</strong>
+        <div class="info-note">Pasa el cursor o haz clic sobre cualquier ambiente, columna, escalera o portón para ver detalles. Atajos: <strong>1 / 2 / 3</strong> cambian de planta · <strong>T</strong> transición P1 · <strong>C</strong> copia X,Y.</div>
+      `;
+      return;
+    }
+
+    const isPinned = state.pinnedItem && state.pinnedItem.id === item.id;
+    const areaChunk = item.areaM2
+      ? ` · ${item.areaM2} m²${!item.exterior ? ` (${(Number(item.areaM2) * floor.meta.alturaLibreM).toFixed(1)} m³)` : ""}`
+      : "";
+
+    box.style.borderLeftColor = item.badgeColor || "#0f766e";
+    box.innerHTML = `
+      <div class="info-header">
+        <span class="info-badge" style="background:${item.badgeColor || "#0f766e"}">${item.category || "Elemento"}</span>
+        ${isPinned ? '<button type="button" class="btn-unpin" id="btn-unpin">Soltar (Esc)</button>' : ""}
+      </div>
+      <strong>${item.name}</strong>
+      <div class="info-meta">${item.dimensions || ""}${areaChunk}</div>
+      <div class="info-note">${item.note || ""}</div>
+    `;
+
+    const unpinBtn = document.getElementById("btn-unpin");
+    if (unpinBtn) {
+      unpinBtn.addEventListener("click", () => {
+        state.pinnedItem = null;
+        state.hoveredItem = null;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    }
+  }
+
+  function applyLayerToggles() {
+    const mapping = [
+      ["toggle-dims", "#layer-dims"],
+      ["toggle-structure", "#layer-structure"],
+      ["toggle-furniture", "#layer-furniture"],
+      ["toggle-grid", "#layer-grid"],
+      ["toggle-cadastre", "#layer-cadastre"],
+      ["toggle-ref-p1", "#layer-ref-p1"],
+    ];
+    for (const [inputId, selector] of mapping) {
+      const input = document.getElementById(inputId);
+      const layer = document.querySelector(selector);
+      if (input && layer) {
+        layer.style.display = input.checked ? "" : "none";
+      }
+    }
+  }
+
+  function populateSidebar(data) {
+    const total3Floors = calcInteriorTotal(FLOORS.p1) + calcInteriorTotal(FLOORS.p2) + calcInteriorTotal(FLOORS.p3);
+    const currentInterior = calcInteriorTotal(data);
+
+    const kpiStrip = document.getElementById("kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = `
+        <div class="kpi-card">
+          <span class="kpi-val">${data.meta.areaCatastralM2.toFixed(2)} m²</span>
+          <span class="kpi-lbl">Solar catastro</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${currentInterior.toFixed(2)} m²</span>
+          <span class="kpi-lbl">Útil ${data.shortLabel}</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${total3Floors.toFixed(1)} m²</span>
+          <span class="kpi-lbl">Útil 3 plantas</span>
+        </div>
+      `;
+    }
+
+    document.getElementById("summary-heading").textContent = `Ambientes — ${data.shortLabel}`;
+    document.getElementById("summary-head").innerHTML = "<tr><th>Ambiente</th><th>E–O × N–S</th><th>m²</th></tr>";
+    const tbody = document.getElementById("summary-body");
+    tbody.innerHTML = (data.rooms || [])
+      .map((r) => {
+        const area = calcRoomArea(r).toFixed(2);
+        const dim = r.points ? "Polígono" : `${r.w.toFixed(2)} × ${r.h.toFixed(2)}`;
+        const cls = r.exterior ? ' class="is-exterior"' : "";
+        return `<tr data-row-id="${r.id}"${cls}><td>${r.name}</td><td>${dim}</td><td>${area}</td></tr>`;
+      })
+      .join("");
+
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      const room = data.rooms.find((r) => r.id === tr.dataset.rowId);
+      if (!room) return;
+      const item = buildRoomItem(room);
+      tr.addEventListener("mouseenter", () => {
+        state.hoveredItem = item;
+        renderInspector();
+      });
+      tr.addEventListener("mouseleave", () => {
+        state.hoveredItem = null;
+        renderInspector();
+      });
+      tr.addEventListener("click", () => {
+        state.pinnedItem = state.pinnedItem && state.pinnedItem.id === item.id ? null : item;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    });
+
+    const interiorCount = (data.rooms || []).filter((r) => !r.exterior).length;
+    document.getElementById("summary-foot").innerHTML =
+      `<tr><td>Total interior útil</td><td>${interiorCount} amb.</td><td>${currentInterior.toFixed(2)}</td></tr>`;
+
+    const legendEl = document.getElementById("legend-list");
+    legendEl.innerHTML = (LEGENDS[data.id] || [])
+      .map((item) => {
+        const borderRule = item.border ? `;border-color:${item.border}` : "";
+        return `<li><span class="swatch" style="background:${item.color}${borderRule}"></span>${item.text}</li>`;
+      })
+      .join("");
+
+    document.getElementById("notes-heading").textContent = `Notas técnicas — ${data.shortLabel}`;
+    document.getElementById("notes-list").innerHTML = (data.notes || []).map((n) => `<li>${n}</li>`).join("");
+  }
+
+  function populateTransicionSidebar() {
+    const td = PROTOTIPO_TRANSICION_DATA;
+    if (!td) return;
+
+    const keepM = (td.keepWalls || []).reduce((s, w) => s + w.lenM, 0);
+    const demolishM = (td.demolishWalls || []).reduce((s, w) => s + w.lenM, 0);
+    const newM = (PROTOTIPO_P1_DATA.walls || [])
+      .filter((w) => w.kind === "new")
+      .reduce((s, w) => s + Math.max(w.w, w.h), 0);
+
+    const kpiStrip = document.getElementById("kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = `
+        <div class="kpi-card">
+          <span class="kpi-val">${keepM.toFixed(1)} m</span>
+          <span class="kpi-lbl">Conserva</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${demolishM.toFixed(1)} m</span>
+          <span class="kpi-lbl">Demuele</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">${newM.toFixed(1)} m</span>
+          <span class="kpi-lbl">Nuevo</span>
+        </div>
+      `;
+    }
+
+    document.getElementById("summary-heading").textContent = "Intervención — 1.ª Planta";
+    document.getElementById("summary-head").innerHTML = "<tr><th>Elemento</th><th>Long.</th><th>Acción</th></tr>";
+
+    const rows = [
+      ...(td.keepWalls || []).map((kw) => ({
+        id: kw.id,
+        name: kw.name,
+        spec: `${kw.lenM.toFixed(2)} m`,
+        tag: '<span class="trans-tag is-keep">Conserva</span>',
+        item: {
+          id: kw.id,
+          category: "Muro · SE MANTIENE",
+          badgeColor: "#334155",
+          name: kw.name,
+          dimensions: `${kw.lenM.toFixed(2)} m lineales · Sin demolición`,
+          note: kw.note,
+        },
+      })),
+      ...(td.demolishWalls || []).map((dw) => ({
+        id: dw.id,
+        name: dw.name,
+        spec: `${dw.lenM.toFixed(2)} m`,
+        tag: dw.optionalSave
+          ? '<span class="trans-tag is-opt">Opcional</span>'
+          : '<span class="trans-tag is-demolish">Demoler</span>',
+        item: {
+          id: dw.id,
+          category: dw.optionalSave ? "Demolición · AHORRO OPCIONAL" : "Muro · DEMOLER / RECORTAR",
+          badgeColor: dw.optionalSave ? "#ea580c" : "#dc2626",
+          name: dw.name,
+          dimensions: `${dw.lenM.toFixed(2)} m lineales`,
+          note: dw.reason,
+        },
+      })),
+      ...(td.existingSystems || []).map((sys) => ({
+        id: sys.id,
+        name: sys.name,
+        spec: "Punto",
+        tag:
+          sys.status === "relocate"
+            ? '<span class="trans-tag is-reloc">Reubicar</span>'
+            : '<span class="trans-tag is-keep-sys">Conserva</span>',
+        item: {
+          id: sys.id,
+          category: sys.status === "relocate" ? "Instalación · REUBICAR" : "Instalación · SE CONSERVA",
+          badgeColor: sys.status === "relocate" ? "#d97706" : "#15803d",
+          name: sys.name,
+          dimensions: `Coordenada: X ${sys.x.toFixed(2)} m · Y ${sys.y.toFixed(2)} m`,
+          note: sys.note,
+        },
+      })),
+    ];
+
+    const tbody = document.getElementById("summary-body");
+    tbody.innerHTML = rows
+      .map((r) => `<tr data-row-id="${r.id}"><td>${r.name}</td><td>${r.spec}</td><td>${r.tag}</td></tr>`)
+      .join("");
+
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      const entry = rows.find((r) => r.id === tr.dataset.rowId);
+      if (!entry) return;
+      tr.addEventListener("mouseenter", () => {
+        state.hoveredItem = entry.item;
+        renderInspector();
+      });
+      tr.addEventListener("mouseleave", () => {
+        state.hoveredItem = null;
+        renderInspector();
+      });
+      tr.addEventListener("click", () => {
+        state.pinnedItem = state.pinnedItem && state.pinnedItem.id === entry.item.id ? null : entry.item;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    });
+
+    const optM = (td.demolishWalls || []).filter((d) => d.optionalSave).reduce((s, w) => s + w.lenM, 0);
+    document.getElementById("summary-foot").innerHTML =
+      `<tr><td>Ahorro opcional</td><td>cocina/C7</td><td>${optM.toFixed(2)} m</td></tr>`;
+
+    const legendEl = document.getElementById("legend-list");
+    legendEl.innerHTML = LEGENDS.transicion
+      .map((item) => {
+        const borderRule = item.border ? `;border-color:${item.border}` : "";
+        return `<li><span class="swatch" style="background:${item.color}${borderRule}"></span>${item.text}</li>`;
+      })
+      .join("");
+
+    document.getElementById("notes-heading").textContent = "Cómo conservar sin dañar";
+    document.getElementById("notes-list").innerHTML = (td.notes || []).map((n) => `<li>${n}</li>`).join("");
+  }
+
+  function syncTransitionUI() {
+    const isP1 = state.floorId === "p1";
+    const bar = document.getElementById("transition-bar");
+    const card = document.getElementById("canvas-card");
+    const slider = document.getElementById("trans-slider");
+    const pct = document.getElementById("trans-pct");
+    const sliderWrap = document.getElementById("trans-slider-wrap");
+
+    if (bar) bar.classList.toggle("is-hidden", !isP1);
+    if (card) card.classList.toggle("has-transition-bar", isP1);
+
+    document.querySelectorAll(".trans-btn[data-trans-mode]").forEach((btn) => {
+      const active = btn.dataset.transMode === state.transMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    if (slider) slider.value = String(state.transBlend);
+    if (pct) pct.textContent = `${state.transBlend}%`;
+    if (sliderWrap) sliderWrap.style.opacity = state.transMode === "compare" ? "1" : "0.45";
+
+    const svgEl = document.getElementById("plan-svg");
+    applyTransicionBlend(svgEl, isP1 ? state.transMode : "proposed", state.transBlend);
+  }
+
+  function setTransitionMode(mode) {
+    if (state.floorId !== "p1") return;
+    state.transMode = mode;
+    if (mode === "existing") state.transBlend = 0;
+    else if (mode === "proposed") state.transBlend = 100;
+    else if (state.transBlend === 0 || state.transBlend === 100) state.transBlend = 50;
+
+    state.pinnedItem = null;
+    state.hoveredItem = null;
+    syncTransitionUI();
+
+    if (mode === "proposed") {
+      populateSidebar(FLOORS.p1);
+    } else {
+      populateTransicionSidebar();
+    }
+    syncSelectionHighlight();
+    renderInspector();
+  }
+
+  function switchFloor(floorId) {
+    if (!FLOORS[floorId]) return;
+    state.floorId = floorId;
+    state.pinnedItem = null;
+    state.hoveredItem = null;
+
+    const data = FLOORS[floorId];
+    const svgEl = document.getElementById("plan-svg");
+    const callbacks = {
+      onHoverItem: (item) => {
+        state.hoveredItem = item;
+        renderInspector();
+      },
+      onSelectItem: (item) => {
+        state.pinnedItem = state.pinnedItem && state.pinnedItem.id === item.id ? null : item;
+        syncSelectionHighlight();
+        renderInspector();
+      },
+    };
+    renderPrototipoFloor(svgEl, data, callbacks);
+
+    if (floorId === "p1" && renderTransicionLayer && PROTOTIPO_TRANSICION_DATA) {
+      renderTransicionLayer(svgEl.querySelector("#layer-floor-root"), PROTOTIPO_TRANSICION_DATA, callbacks);
+    }
+
+    // Actualizar botones y encabezado
+    document.querySelectorAll(".view-btn[data-floor]").forEach((btn) => {
+      const active = btn.dataset.floor === floorId;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    document.getElementById("topbar-subtitle").textContent = `${data.subtitle} · Sistema: ${data.meta.sistemaEstructural}`;
+    const refToggleWrap = document.getElementById("wrap-ref-p1");
+    if (refToggleWrap) {
+      refToggleWrap.classList.toggle("is-hidden", floorId === "p1");
+    }
+
+    applyLayerToggles();
+    syncTransitionUI();
+    if (floorId === "p1" && state.transMode !== "proposed") {
+      populateTransicionSidebar();
+    } else {
+      populateSidebar(data);
+    }
+    syncSelectionHighlight();
+    renderInspector();
+  }
+
+  function init() {
+    const svgEl = document.getElementById("plan-svg");
+
+    // Primer render para crear shell (#layer-floor-root, #layer-measure, #layer-pins y viewBox)
+    switchFloor("p1");
+
+    // Inicializar herramientas interactivas una sola vez
+    const toolState = { measure: null, picker: null };
+    const panZoom = initPanZoom(svgEl, {
+      zoomInBtn: document.getElementById("zoom-in"),
+      zoomOutBtn: document.getElementById("zoom-out"),
+      resetBtn: document.getElementById("zoom-reset"),
+      labelEl: document.getElementById("zoom-level"),
+      isPanBlocked: () =>
+        (toolState.measure && toolState.measure.isActive()) ||
+        (toolState.picker && toolState.picker.isActive()),
+    });
+
+    toolState.measure = initMeasureTool(svgEl, {
+      panZoom,
+      toggleBtn: document.getElementById("tool-measure"),
+      coordsEl: document.getElementById("hud-coords"),
+      statusEl: document.getElementById("hud-status"),
+    });
+
+    toolState.picker = initCoordPicker(svgEl, {
+      panZoom,
+      toggleBtn: document.getElementById("tool-pin"),
+      pinnedHudEl: document.getElementById("hud-pinned-coord"),
+      trayEl: document.getElementById("pin-tray"),
+      statusEl: document.getElementById("hud-status"),
+      onActivate: () => {
+        if (toolState.measure && toolState.measure.isActive()) toolState.measure.setActive(false);
+      },
+    });
+
+    // Clic en vacío suelta selección
+    svgEl.addEventListener("click", () => {
+      if (state.pinnedItem) {
+        state.pinnedItem = null;
+        syncSelectionHighlight();
+        renderInspector();
+      }
+    });
+
+    // Botones de cambio de planta
+    document.querySelectorAll(".view-btn[data-floor]").forEach((btn) => {
+      btn.addEventListener("click", () => switchFloor(btn.dataset.floor));
+    });
+
+    // Controles de transición (1.ª planta)
+    document.querySelectorAll(".trans-btn[data-trans-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => setTransitionMode(btn.dataset.transMode));
+    });
+    const transSlider = document.getElementById("trans-slider");
+    if (transSlider) {
+      transSlider.addEventListener("input", () => {
+        if (state.floorId !== "p1") return;
+        const wasProposed = state.transMode === "proposed";
+        state.transBlend = Number(transSlider.value);
+        state.transMode = "compare";
+        syncTransitionUI();
+        if (wasProposed) {
+          populateTransicionSidebar();
+          syncSelectionHighlight();
+          renderInspector();
+        }
+      });
+    }
+
+    // Checkboxes de capas
+    ["toggle-dims", "toggle-structure", "toggle-furniture", "toggle-grid", "toggle-cadastre", "toggle-ref-p1"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("change", applyLayerToggles);
+    });
+
+    // Imprimir
+    const printBtn = document.getElementById("btn-print");
+    if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+    // Atajos de teclado
+    window.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "1") switchFloor("p1");
+      else if (e.key === "2") switchFloor("p2");
+      else if (e.key === "3") switchFloor("p3");
+      else if ((e.key === "t" || e.key === "T") && state.floorId === "p1") {
+        setTransitionMode(state.transMode === "compare" ? "proposed" : "compare");
+      } else if (e.key === "Escape" && state.pinnedItem) {
+        state.pinnedItem = null;
+        state.hoveredItem = null;
+        syncSelectionHighlight();
+        renderInspector();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>
