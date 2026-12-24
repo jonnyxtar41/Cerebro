@@ -49,7 +49,7 @@
   window.CasaPlan = window.CasaPlan || {};
   window.CasaPlan.initCoordPicker = function initCoordPicker(
     svgEl,
-    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate }
+    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate, isBlocked }
   ) {
     const { COORDS } = window.CasaPlan;
     if (!svgEl || !panZoom || !COORDS) return null;
@@ -250,6 +250,7 @@
       (e) => {
         const shouldPin = state.active || e.shiftKey;
         if (!shouldPin || e.defaultPrevented) return;
+        if (typeof isBlocked === "function" && isBlocked()) return;
         e.preventDefault();
         e.stopPropagation();
         addPin(getMeterPoint(e));

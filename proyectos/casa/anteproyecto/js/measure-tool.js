@@ -15,7 +15,7 @@
   }
 
   window.CasaPlan = window.CasaPlan || {};
-  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl }) {
+  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl, onActivate }) {
     const { COORDS } = window.CasaPlan;
     const layer = svgEl.querySelector("#layer-measure");
     if (!layer || !panZoom || !COORDS) return null;
@@ -109,6 +109,9 @@
 
     function setActive(next) {
       state.active = next;
+      if (state.active && typeof onActivate === "function") {
+        onActivate();
+      }
       state.p1 = null;
       state.p2 = null;
       state.hover = null;

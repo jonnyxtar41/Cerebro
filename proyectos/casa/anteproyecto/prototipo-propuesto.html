@@ -17,17 +17,31 @@
           <button type="button" class="view-btn" data-floor="p2" aria-pressed="false">2.ª Planta</button>
           <button type="button" class="view-btn" data-floor="p3" aria-pressed="false">3.ª Planta</button>
         </div>
+        <div class="view-switcher plan-mode-switcher" role="group" aria-label="Tipo de plano">
+          <button type="button" class="view-btn is-active" data-plan-mode="arch" aria-pressed="true">Arquitectónico</button>
+          <button type="button" class="view-btn" data-plan-mode="sanitary" aria-pressed="false">Plano Sanitario</button>
+        </div>
       </div>
       <p id="topbar-subtitle">Cargando planta...</p>
     </div>
 
     <div class="controls" aria-label="Capas del plano">
       <label class="toggle"><input type="checkbox" id="toggle-dims" checked /><span class="dot" style="background:#475569"></span>Cotas</label>
-      <label class="toggle"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
-      <label class="toggle"><input type="checkbox" id="toggle-furniture" checked /><span class="dot" style="background:#b45309"></span>Mobiliario</label>
+      <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
+      <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-furniture" checked /><span class="dot" style="background:#b45309"></span>Mobiliario</label>
       <label class="toggle"><input type="checkbox" id="toggle-grid" checked /><span class="dot" style="background:#94a3b8"></span>Cuadrícula</label>
-      <label class="toggle"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
-      <label class="toggle is-hidden" id="wrap-ref-p1"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+      <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
+      <label class="toggle toggle-proposal" data-plan-only="arch"><input type="checkbox" id="toggle-proposals" checked /><span class="dot" style="background:#db2777"></span>Propuestas IA</label>
+      <label class="toggle is-hidden" id="wrap-ref-p1" data-plan-only="arch"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-potable" checked /><span class="dot" style="background:#0284c7"></span>Agua potable</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-hotwater" checked /><span class="dot" style="background:#ef4444"></span>Agua caliente</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-greywater" checked /><span class="dot" style="background:#0d9488"></span>Aguas grises</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-blackwater" checked /><span class="dot" style="background:#b45309"></span>Aguas negras</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-stormwater" checked /><span class="dot" style="background:#6366f1"></span>Aguas lluvias</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-nodes" checked /><span class="dot" style="background:#dc2626"></span>Bajantes / Cajas</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-wetwalls" checked /><span class="dot" style="background:#0ea5e9"></span>Muros 15 cm</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-dim-arch" checked /><span class="dot" style="background:#64748b"></span>Atenuar fondo</label>
 
       <button type="button" id="btn-print" class="btn-print" title="Imprimir o guardar como PDF">Imprimir</button>
     </div>
@@ -57,12 +71,14 @@
         <span class="bar-divider" aria-hidden="true"></span>
         <button type="button" id="tool-measure" aria-pressed="false" title="Medir distancia entre 2 puntos (Esc para salir)">Medir</button>
         <button type="button" id="tool-pin" aria-pressed="false" title="Fijar pines de coordenadas X,Y (o Shift+Clic / tecla C)">Fijar X,Y</button>
+        <button type="button" id="tool-sketch" aria-pressed="false" title="Dibujar muros, vigas o demoliciones con imán a columnas (tecla M · Esc para salir)">Dibujar muro</button>
       </div>
 
       <div class="canvas-stage">
         <svg id="plan-svg" role="img" aria-label="Plano arquitectónico propuesto de 3 plantas a escala"></svg>
       </div>
 
+      <div id="sketch-tray" class="sketch-tray is-hidden" aria-label="Herramienta de dibujo de muros"></div>
       <div id="pin-tray" class="pin-tray is-hidden" aria-label="Coordenadas fijadas"></div>
 
       <div class="hud-bar" aria-live="polite">
@@ -70,7 +86,7 @@
           <span id="hud-coords" class="hud-coords">X — · Y —</span>
           <span id="hud-pinned-coord" class="hud-pinned is-hidden"></span>
         </div>
-        <span id="hud-status" class="hud-status">Teclas 1/2/3: cambiar planta · Rueda: zoom · Arrastrar: mover · Tecla C: copiar X,Y</span>
+        <span id="hud-status" class="hud-status">Teclas 1/2/3: cambiar planta · S: plano sanitario · M: dibujar muro · Rueda: zoom · Arrastrar: mover · Tecla C: copiar X,Y</span>
       </div>
     </section>
 
@@ -78,6 +94,30 @@
       <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
 
       <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section panel-proposals" id="panel-proposals" aria-label="Borradores de propuestas IA">
+        <div class="proposals-head">
+          <h2 id="proposals-heading">Propuestas IA — 1.ª Planta</h2>
+          <button type="button" id="btn-copy-approved" class="btn-copy-approved" disabled title="Copia los elementos marcados para aprobarlos en el diseño base">Copiar aprobadas (0)</button>
+        </div>
+        <table class="summary-table proposals-table">
+          <thead>
+            <tr><th style="width:24px" title="Pre-aprobar (borrador)">Ok</th><th>Elemento</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="proposals-body"></tbody>
+        </table>
+        <p class="proposals-hint">Marca lo que quieras aprobar y pulsa <strong>Copiar aprobadas</strong> para pasarlo al diseño base. Atajo: tecla <strong>P</strong>.</p>
+      </section>
+
+      <section class="panel-section panel-san-heights is-hidden" id="panel-san-heights" aria-label="Alturas de salidas empotradas">
+        <h2>Alturas salidas empotradas</h2>
+        <table class="summary-table">
+          <thead>
+            <tr><th>Aparato / Punto</th><th>Altura s/piso</th></tr>
+          </thead>
+          <tbody id="san-heights-body"></tbody>
+        </table>
+      </section>
 
       <section class="panel-section">
         <h2 id="summary-heading">Ambientes</h2>
@@ -106,11 +146,16 @@
   <script src="data/prototipo-p2-data.js"></script>
   <script src="data/prototipo-p3-data.js"></script>
   <script src="data/prototipo-transicion-data.js"></script>
+  <script src="data/prototipo-propuestas-data.js"></script>
+  <script src="data/prototipo-sanitario-data.js"></script>
   <script src="js/prototipo-renderer.js"></script>
   <script src="js/transicion-renderer.js"></script>
+  <script src="js/propuestas-renderer.js"></script>
+  <script src="js/prototipo-sanitario-renderer.js"></script>
   <script src="js/pan-zoom.js"></script>
   <script src="js/measure-tool.js"></script>
   <script src="js/coord-picker.js"></script>
+  <script src="js/wall-sketcher.js"></script>
   <script src="js/prototipo-app.js"></script>
 </body>
 </html>

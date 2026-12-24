@@ -270,8 +270,8 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
     { type: "door", x: 2.88, y: 1.65, width: 0.92, orient: "v", swing: "se", label: "Puerta principal" },
     // Ventana sala hacia Norte
     { type: "window", x: 5.75, y: 1.53, width: 1.65, orient: "h" },
-    // Ventana sala hacia cochera
-    { type: "window", x: 2.84, y: 3.60, width: 1.40, orient: "v" },
+    // Ventana sala hacia cochera (reubicada al Norte para librar pilar aprobado C1b en y = 4.65)
+    { type: "window", x: 2.84, y: 3.15, width: 1.35, orient: "v" },
     // Ventana comedor hacia patio
     { type: "window", x: 2.01, y: 6.25, width: 1.00, orient: "v" },
     // Puerta cocina hacia patio Oeste
@@ -301,6 +301,54 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
       status: "new",
       label: "Nueva columna C1' (muro Oeste sala)",
       note: "Propuesta de apoyo estructural alineada con el nuevo muro de la sala y borde de cochera.",
+    },
+    {
+      id: "p1-po0",
+      shortLabel: "P-O0",
+      x: 0.12, y: 1.575,
+      status: "new",
+      label: "Pilar P-O0 (quiebre chaflán NO — eje Y1)",
+      note: "Aprobado dentro del lindero (cara exterior al ras de la vereda Oeste, x = 0.00) y alineado con C1'–C2–C3 (y = 1.575). Elimina el doble voladizo sobre la cochera, cierra el 4.º pórtico transversal Y1 y sirve de poste firme para colgar la hoja del portón.",
+    },
+    {
+      id: "p1-po1",
+      shortLabel: "P-O1",
+      x: 0.12, y: 4.65,
+      status: "new",
+      label: "Pilar P-O1 (cerramiento calle Oeste)",
+      note: "Aprobado en cerramiento calle Oeste, justo al terminar el portón en L (y = 4.55 m). Reduce el voladizo NO de 2 pisos y rigidiza el marco del portón.",
+    },
+    {
+      id: "p1-po2",
+      shortLabel: "P-O2",
+      x: 0.12, y: 6.305,
+      status: "new",
+      label: "Pilar P-O2 (eje Y2 en cerramiento O)",
+      note: "Aprobado en cerramiento calle Oeste, alineado con el eje Y2 (C4–C5–C6) para formar pórtico sísmico continuo E–O.",
+    },
+    {
+      id: "p1-po3",
+      shortLabel: "P-O3",
+      x: 0.12, y: 10.505,
+      status: "new",
+      label: "Pilar P-O3 (eje Y3 en cerramiento O)",
+      note: "Aprobado en cerramiento calle Oeste, alineado con el eje Y3 (C7–C8–C9, al Norte del lavadero SO) para el pórtico trasero E–O.",
+    },
+    {
+      id: "p1-c1b",
+      shortLabel: "C1b",
+      x: 2.885, y: 4.65,
+      status: "new",
+      label: "Pilar C1b (muro Oeste sala)",
+      note: "Aprobado en el nuevo muro Oeste de la sala (pareja E–O de P-O1). Recibe la viga puente sobre la cochera sin invadir el centro de la sala.",
+    },
+    {
+      id: "p1-c3b",
+      shortLabel: "C3b",
+      x: 7.985, y: 4.65,
+      status: "new",
+      label: "Pilar C3b (muro Este sala)",
+      note: "Aprobado en el muro medianero Este (Solar #11), alineado en y = 4.65 m con P-O1 y C1b. Permite viga continua E–O sobre la sala (5.10 m libres) y rigidiza bajo el baño principal de P2.",
     },
     {
       id: "p1-c2",
@@ -365,6 +413,50 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
       status: "existing",
       label: "Pilar C9 (existente — esquina SE)",
       note: "Se conserva en esquina SE de la casa.",
+    },
+  ],
+
+  // Vigas y pórticos estructurales aprobados
+  beams: [
+    {
+      id: "p1-v-sala",
+      x1: 5.075, y1: 1.575,
+      x2: 5.075, y2: 6.305,
+      kind: "main",
+      shortLabel: "V-Sala 4.73 m",
+      spanM: 4.73,
+      label: "Viga principal N–S Sala (C2–C5)",
+      note: "Viga aprobada oculta en cielo raso entre C2 y C5; deja la sala libre sin pilares en medio.",
+    },
+    {
+      id: "p1-v-y2",
+      x1: 0.12, y1: 6.305,
+      x2: 7.985, y2: 6.305,
+      kind: "portal",
+      shortLabel: "Pórtico Y2",
+      spanM: 7.87,
+      label: "Pórtico continuo Y2 (P-O2 → C4–C5–C6)",
+      note: "Pórtico sísmico aprobado de 4 columnas: puente de 1.94 m sobre patio + 3.02 m comedor + 2.91 m escalera.",
+    },
+    {
+      id: "p1-v-y3",
+      x1: 0.12, y1: 10.505,
+      x2: 7.985, y2: 10.505,
+      kind: "portal",
+      shortLabel: "Pórtico Y3",
+      spanM: 7.87,
+      label: "Pórtico continuo Y3 (P-O3 → C7–C8–C9)",
+      note: "Pórtico sísmico trasero aprobado de 4 columnas: puente de 1.94 m sobre patio + 3.02 m cocina + 2.91 m dormitorio SE.",
+    },
+    {
+      id: "p1-v-c4-c7",
+      x1: 2.055, y1: 6.305,
+      x2: 2.055, y2: 10.505,
+      kind: "main",
+      shortLabel: "Viga C4–C7",
+      spanM: 4.20,
+      label: "Viga / eje continuo N–S C4–C7 (x = 2.055)",
+      note: "Viga aprobada que conecta en línea recta la columna C4 (eje Y2) con C7 (eje Y3) en x = 2.055 m. Amarre longitudinal de 4.20 m que rigidiza el bloque trasero e integra C7 al pórtico.",
     },
   ],
 
@@ -437,6 +529,7 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
   ],
 
   notes: [
+    "Estructura aprobada en diseño base: pilares P-O0, P-O1, P-O2, P-O3, C1b, C3b y vigas V-Sala (C2–C5), Viga C4–C7, Pórtico Y2 y Pórtico Y3.",
     "Cochera de 2.75 m libres: se recorta ~0.83 m del antiguo Cuarto NO; portón en L abre hacia afuera esquivando el poste exterior.",
     "ATENCIÓN ESTRUCTURAL: la columna existente C1 (x=2.055) queda dentro de la cochera → requiere viga de transferencia o nueva columna C1' (x=2.885).",
     "Escalera en L fijada exactamente en x = 5.12→7.94, y = 6.26→9.35 (alineada con 2.ª y 3.ª planta).",

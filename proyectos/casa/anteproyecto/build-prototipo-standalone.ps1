@@ -13,11 +13,16 @@ $scriptFiles = @(
   "data\prototipo-p2-data.js",
   "data\prototipo-p3-data.js",
   "data\prototipo-transicion-data.js",
+  "data\prototipo-propuestas-data.js",
+  "data\prototipo-sanitario-data.js",
   "js\prototipo-renderer.js",
   "js\transicion-renderer.js",
+  "js\propuestas-renderer.js",
+  "js\prototipo-sanitario-renderer.js",
   "js\pan-zoom.js",
   "js\measure-tool.js",
   "js\coord-picker.js",
+  "js\wall-sketcher.js",
   "js\prototipo-app.js"
 )
 

@@ -659,8 +659,58 @@
     }
   }
 
-  function drawColumns(root, columns, callbacks) {
+  function drawBeams(structGroup, beams, callbacks) {
+    for (const b of beams || []) {
+      const grp = el("g", { class: "symbol-item" }, structGroup);
+      const x1 = tx(b.x1);
+      const y1 = ty(b.y1);
+      const x2 = tx(b.x2);
+      const y2 = ty(b.y2);
+
+      // Hitbox transparente para clic cómodo
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "transparent", "stroke-width": 11, "stroke-linecap": "round",
+      }, grp);
+
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "#0284c7", "stroke-width": 3.2, "stroke-linecap": "round", opacity: 0.82,
+      }, grp);
+
+      if (b.shortLabel) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const isVert = Math.abs(y2 - y1) > Math.abs(x2 - x1);
+        const lbl = el("text", {
+          x: isVert ? mx - 7 : mx,
+          y: isVert ? my : my - 6,
+          fill: "#0369a1", "font-size": 7.9, "font-weight": 800,
+          "text-anchor": "middle", "pointer-events": "none",
+          transform: isVert ? `rotate(-90 ${mx - 7} ${my})` : "",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.95)", "stroke-width": 3, "stroke-linejoin": "round",
+        }, grp);
+        lbl.textContent = b.shortLabel;
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: b.id,
+          category: "Estructura · Viga aprobada",
+          badgeColor: "#0284c7",
+          name: b.label,
+          dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
+          note: b.note,
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawColumns(root, columns, beams, callbacks) {
     const g = el("g", { id: "layer-structure" }, root);
+    drawBeams(g, beams, callbacks);
     const size = 13;
     for (const c of columns || []) {
       const grp = el("g", { class: "symbol-item" }, g);
@@ -867,6 +917,7 @@
 
   window.CasaPlan = window.CasaPlan || {};
   window.CasaPlan.COORDS = { SCALE, PAD_X, PAD_Y, tx, ty, toMeters };
+  window.CasaPlan.svgUtils = { el, addTitle, wireInteractive };
   window.CasaPlan.renderPrototipoFloor = function renderPrototipoFloor(svgEl, data, callbacks = {}) {
     const floorRoot = ensureShell(svgEl, data.lot);
     floorRoot.innerHTML = "";
@@ -881,7 +932,7 @@
     drawWalls(floorRoot, data.walls);
     drawOpenings(floorRoot, data.openings, callbacks);
     drawOfficialCadastreShadow(floorRoot, data.officialCadastre, callbacks);
-    drawColumns(floorRoot, data.columns, callbacks);
+    drawColumns(floorRoot, data.columns, data.beams, callbacks);
     drawExteriorObjects(floorRoot, data.exteriorObjects, callbacks);
     drawDimensions(floorRoot, data.dimensions);
     drawAnnotations(floorRoot, data.lot);

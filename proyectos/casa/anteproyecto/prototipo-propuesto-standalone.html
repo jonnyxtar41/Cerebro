@@ -908,13 +908,402 @@ body.view-electric.electric-dim-arch #layer-sanitary {
 }
 
 @media print {
-  .transition-bar {
+  .transition-bar,
+  .sketch-tray,
+  .btn-copy-approved,
+  .proposals-hint {
     display: none !important;
   }
   .topbar {
     display: flex !important;
     justify-content: space-between;
   }
+}
+
+/* Capa "Propuestas IA" */
+.toggle-proposal {
+  border-color: #fbcfe8;
+  background: #fdf2f8;
+  color: #9d174d;
+}
+
+.panel-proposals {
+  border-left: 3px solid #db2777;
+  padding-left: 8px;
+}
+
+.proposals-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.proposals-head h2 {
+  margin: 0;
+}
+
+.btn-copy-approved {
+  border: 1px solid #db2777;
+  background: #fdf2f8;
+  color: #9d174d;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.btn-copy-approved:hover:not(:disabled) {
+  background: #db2777;
+  color: #ffffff;
+}
+
+.btn-copy-approved:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.proposals-table tr.is-approved-draft td {
+  color: #065f46;
+  background: #ecfdf5;
+}
+
+.proposals-table td:first-child {
+  text-align: center;
+}
+
+.proposals-table input[type="checkbox"] {
+  accent-color: #059669;
+  cursor: pointer;
+}
+
+.prop-tag {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.prop-tag.is-pending {
+  background: #fce7f3;
+  color: #9d174d;
+  border: 1px solid #f9a8d4;
+}
+
+.prop-tag.is-optional {
+  background: #f3e8ff;
+  color: #701a75;
+  border: 1px dashed #c084fc;
+}
+
+.prop-tag.is-approved-draft {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.proposals-hint {
+  margin: 6px 0 0;
+  font-size: 0.69rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.prop-item.is-selected {
+  filter: drop-shadow(0 0 4px rgba(219, 39, 119, 0.55));
+}
+
+.prop-item.is-approved-draft.is-selected {
+  filter: drop-shadow(0 0 4px rgba(5, 150, 105, 0.55));
+}
+
+/* Herramienta "Dibujar muro" */
+#tool-sketch.is-active {
+  background: #0d9488;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+#plan-svg.is-sketching {
+  cursor: crosshair;
+}
+
+.sketch-tray {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 12px;
+  border-top: 1px solid #99f6e4;
+  background: #f0fdfa;
+  font-size: 0.74rem;
+}
+
+.sketch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.sketch-kind-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.sketch-kind-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.71rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.sketch-kind-btn:hover {
+  border-color: var(--kind-color, #0d9488);
+}
+
+.sketch-kind-btn.is-active {
+  background: var(--kind-color, #0d9488);
+  border-color: var(--kind-color, #0d9488);
+  color: #ffffff;
+}
+
+.sketch-ortho {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sketch-ortho input {
+  margin: 0;
+  accent-color: #0d9488;
+}
+
+.sketch-note-input {
+  flex: 1 1 150px;
+  min-width: 120px;
+  max-width: 240px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+.sketch-note-input:focus {
+  outline: 2px solid #5eead4;
+  border-color: #0d9488;
+}
+
+.sketch-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.sketch-action-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sketch-action-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.sketch-action-btn.is-primary {
+  background: #0d9488;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.sketch-action-btn.is-primary:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.sketch-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sketch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.sketch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.71rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.sketch-chip:hover {
+  border-color: var(--kind-color, #0d9488);
+}
+
+.sketch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--kind-color, #0d9488);
+  display: inline-block;
+}
+
+.sketch-del {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.sketch-del:hover {
+  color: #dc2626;
+}
+
+.sketch-other-count {
+  font-size: 0.69rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Selector Arquitectónico / Plano Sanitario */
+.plan-mode-switcher .view-btn[data-plan-mode="sanitary"].is-active {
+  color: #0284c7;
+  background: #f0f9ff;
+  box-shadow: inset 0 0 0 1px #bae6fd, 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.badge-sanitary {
+  color: #0369a1;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+}
+
+/* Atenuación de arquitectura base cuando el Plano Sanitario está activo */
+body.view-sanitary.sanitary-dim-arch #layer-lot,
+body.view-sanitary.sanitary-dim-arch #layer-rooms,
+body.view-sanitary.sanitary-dim-arch #layer-walls,
+body.view-sanitary.sanitary-dim-arch #layer-openings,
+body.view-sanitary.sanitary-dim-arch #layer-stairs,
+body.view-sanitary.sanitary-dim-arch #layer-dims {
+  opacity: 0.36;
+  transition: opacity 0.15s ease;
+}
+
+body.view-sanitary.sanitary-dim-arch #layer-furniture {
+  opacity: 0.48;
+  transition: opacity 0.15s ease;
+}
+
+.san-item-selected,
+body.view-sanitary .san-pipe.is-selected,
+body.view-sanitary .san-node.is-selected {
+  filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.6));
+}
+
+.san-net-tag {
+  display: inline-block;
+  font-size: 0.63rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.san-net-tag.is-potable {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #bae6fd;
+}
+
+.san-net-tag.is-caliente {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.san-net-tag.is-grises {
+  background: #ccfbf1;
+  color: #0f766e;
+  border-color: #99f6e4;
+}
+
+.san-net-tag.is-negras {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.san-net-tag.is-lluvias {
+  background: #e0e7ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
+.san-net-tag.is-ducto {
+  background: #fce7f3;
+  color: #9d174d;
+  border-color: #f9a8d4;
+}
+
+.san-net-tag.is-previsto {
+  background: #f8fafc;
+  color: #64748b;
+  border-style: dashed;
+}
+
+.panel-san-heights {
+  border-left: 3px solid #0284c7;
+  padding-left: 8px;
+}
+
+.panel-san-heights h2 {
+  margin-top: 0;
+}
+
+body.view-sanitary .san-wetwall.is-selected {
+  filter: drop-shadow(0 0 4px rgba(14, 165, 233, 0.55));
 }
 
 </style>
@@ -929,17 +1318,31 @@ body.view-electric.electric-dim-arch #layer-sanitary {
           <button type="button" class="view-btn" data-floor="p2" aria-pressed="false">2.ª Planta</button>
           <button type="button" class="view-btn" data-floor="p3" aria-pressed="false">3.ª Planta</button>
         </div>
+        <div class="view-switcher plan-mode-switcher" role="group" aria-label="Tipo de plano">
+          <button type="button" class="view-btn is-active" data-plan-mode="arch" aria-pressed="true">Arquitectónico</button>
+          <button type="button" class="view-btn" data-plan-mode="sanitary" aria-pressed="false">Plano Sanitario</button>
+        </div>
       </div>
       <p id="topbar-subtitle">Cargando planta...</p>
     </div>
 
     <div class="controls" aria-label="Capas del plano">
       <label class="toggle"><input type="checkbox" id="toggle-dims" checked /><span class="dot" style="background:#475569"></span>Cotas</label>
-      <label class="toggle"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
-      <label class="toggle"><input type="checkbox" id="toggle-furniture" checked /><span class="dot" style="background:#b45309"></span>Mobiliario</label>
+      <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-structure" checked /><span class="dot" style="background:#dc2626"></span>Estructura</label>
+      <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-furniture" checked /><span class="dot" style="background:#b45309"></span>Mobiliario</label>
       <label class="toggle"><input type="checkbox" id="toggle-grid" checked /><span class="dot" style="background:#94a3b8"></span>Cuadrícula</label>
-      <label class="toggle"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
-      <label class="toggle is-hidden" id="wrap-ref-p1"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+      <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
+      <label class="toggle toggle-proposal" data-plan-only="arch"><input type="checkbox" id="toggle-proposals" checked /><span class="dot" style="background:#db2777"></span>Propuestas IA</label>
+      <label class="toggle is-hidden" id="wrap-ref-p1" data-plan-only="arch"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-potable" checked /><span class="dot" style="background:#0284c7"></span>Agua potable</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-hotwater" checked /><span class="dot" style="background:#ef4444"></span>Agua caliente</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-greywater" checked /><span class="dot" style="background:#0d9488"></span>Aguas grises</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-blackwater" checked /><span class="dot" style="background:#b45309"></span>Aguas negras</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-stormwater" checked /><span class="dot" style="background:#6366f1"></span>Aguas lluvias</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-nodes" checked /><span class="dot" style="background:#dc2626"></span>Bajantes / Cajas</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-wetwalls" checked /><span class="dot" style="background:#0ea5e9"></span>Muros 15 cm</label>
+      <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-dim-arch" checked /><span class="dot" style="background:#64748b"></span>Atenuar fondo</label>
 
       <button type="button" id="btn-print" class="btn-print" title="Imprimir o guardar como PDF">Imprimir</button>
     </div>
@@ -969,12 +1372,14 @@ body.view-electric.electric-dim-arch #layer-sanitary {
         <span class="bar-divider" aria-hidden="true"></span>
         <button type="button" id="tool-measure" aria-pressed="false" title="Medir distancia entre 2 puntos (Esc para salir)">Medir</button>
         <button type="button" id="tool-pin" aria-pressed="false" title="Fijar pines de coordenadas X,Y (o Shift+Clic / tecla C)">Fijar X,Y</button>
+        <button type="button" id="tool-sketch" aria-pressed="false" title="Dibujar muros, vigas o demoliciones con imán a columnas (tecla M · Esc para salir)">Dibujar muro</button>
       </div>
 
       <div class="canvas-stage">
         <svg id="plan-svg" role="img" aria-label="Plano arquitectónico propuesto de 3 plantas a escala"></svg>
       </div>
 
+      <div id="sketch-tray" class="sketch-tray is-hidden" aria-label="Herramienta de dibujo de muros"></div>
       <div id="pin-tray" class="pin-tray is-hidden" aria-label="Coordenadas fijadas"></div>
 
       <div class="hud-bar" aria-live="polite">
@@ -982,7 +1387,7 @@ body.view-electric.electric-dim-arch #layer-sanitary {
           <span id="hud-coords" class="hud-coords">X — · Y —</span>
           <span id="hud-pinned-coord" class="hud-pinned is-hidden"></span>
         </div>
-        <span id="hud-status" class="hud-status">Teclas 1/2/3: cambiar planta · Rueda: zoom · Arrastrar: mover · Tecla C: copiar X,Y</span>
+        <span id="hud-status" class="hud-status">Teclas 1/2/3: cambiar planta · S: plano sanitario · M: dibujar muro · Rueda: zoom · Arrastrar: mover · Tecla C: copiar X,Y</span>
       </div>
     </section>
 
@@ -990,6 +1395,30 @@ body.view-electric.electric-dim-arch #layer-sanitary {
       <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
 
       <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section panel-proposals" id="panel-proposals" aria-label="Borradores de propuestas IA">
+        <div class="proposals-head">
+          <h2 id="proposals-heading">Propuestas IA — 1.ª Planta</h2>
+          <button type="button" id="btn-copy-approved" class="btn-copy-approved" disabled title="Copia los elementos marcados para aprobarlos en el diseño base">Copiar aprobadas (0)</button>
+        </div>
+        <table class="summary-table proposals-table">
+          <thead>
+            <tr><th style="width:24px" title="Pre-aprobar (borrador)">Ok</th><th>Elemento</th><th>Estado</th></tr>
+          </thead>
+          <tbody id="proposals-body"></tbody>
+        </table>
+        <p class="proposals-hint">Marca lo que quieras aprobar y pulsa <strong>Copiar aprobadas</strong> para pasarlo al diseño base. Atajo: tecla <strong>P</strong>.</p>
+      </section>
+
+      <section class="panel-section panel-san-heights is-hidden" id="panel-san-heights" aria-label="Alturas de salidas empotradas">
+        <h2>Alturas salidas empotradas</h2>
+        <table class="summary-table">
+          <thead>
+            <tr><th>Aparato / Punto</th><th>Altura s/piso</th></tr>
+          </thead>
+          <tbody id="san-heights-body"></tbody>
+        </table>
+      </section>
 
       <section class="panel-section">
         <h2 id="summary-heading">Ambientes</h2>
@@ -1287,8 +1716,8 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
     { type: "door", x: 2.88, y: 1.65, width: 0.92, orient: "v", swing: "se", label: "Puerta principal" },
     // Ventana sala hacia Norte
     { type: "window", x: 5.75, y: 1.53, width: 1.65, orient: "h" },
-    // Ventana sala hacia cochera
-    { type: "window", x: 2.84, y: 3.60, width: 1.40, orient: "v" },
+    // Ventana sala hacia cochera (reubicada al Norte para librar pilar aprobado C1b en y = 4.65)
+    { type: "window", x: 2.84, y: 3.15, width: 1.35, orient: "v" },
     // Ventana comedor hacia patio
     { type: "window", x: 2.01, y: 6.25, width: 1.00, orient: "v" },
     // Puerta cocina hacia patio Oeste
@@ -1318,6 +1747,54 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
       status: "new",
       label: "Nueva columna C1' (muro Oeste sala)",
       note: "Propuesta de apoyo estructural alineada con el nuevo muro de la sala y borde de cochera.",
+    },
+    {
+      id: "p1-po0",
+      shortLabel: "P-O0",
+      x: 0.12, y: 1.575,
+      status: "new",
+      label: "Pilar P-O0 (quiebre chaflán NO — eje Y1)",
+      note: "Aprobado dentro del lindero (cara exterior al ras de la vereda Oeste, x = 0.00) y alineado con C1'–C2–C3 (y = 1.575). Elimina el doble voladizo sobre la cochera, cierra el 4.º pórtico transversal Y1 y sirve de poste firme para colgar la hoja del portón.",
+    },
+    {
+      id: "p1-po1",
+      shortLabel: "P-O1",
+      x: 0.12, y: 4.65,
+      status: "new",
+      label: "Pilar P-O1 (cerramiento calle Oeste)",
+      note: "Aprobado en cerramiento calle Oeste, justo al terminar el portón en L (y = 4.55 m). Reduce el voladizo NO de 2 pisos y rigidiza el marco del portón.",
+    },
+    {
+      id: "p1-po2",
+      shortLabel: "P-O2",
+      x: 0.12, y: 6.305,
+      status: "new",
+      label: "Pilar P-O2 (eje Y2 en cerramiento O)",
+      note: "Aprobado en cerramiento calle Oeste, alineado con el eje Y2 (C4–C5–C6) para formar pórtico sísmico continuo E–O.",
+    },
+    {
+      id: "p1-po3",
+      shortLabel: "P-O3",
+      x: 0.12, y: 10.505,
+      status: "new",
+      label: "Pilar P-O3 (eje Y3 en cerramiento O)",
+      note: "Aprobado en cerramiento calle Oeste, alineado con el eje Y3 (C7–C8–C9, al Norte del lavadero SO) para el pórtico trasero E–O.",
+    },
+    {
+      id: "p1-c1b",
+      shortLabel: "C1b",
+      x: 2.885, y: 4.65,
+      status: "new",
+      label: "Pilar C1b (muro Oeste sala)",
+      note: "Aprobado en el nuevo muro Oeste de la sala (pareja E–O de P-O1). Recibe la viga puente sobre la cochera sin invadir el centro de la sala.",
+    },
+    {
+      id: "p1-c3b",
+      shortLabel: "C3b",
+      x: 7.985, y: 4.65,
+      status: "new",
+      label: "Pilar C3b (muro Este sala)",
+      note: "Aprobado en el muro medianero Este (Solar #11), alineado en y = 4.65 m con P-O1 y C1b. Permite viga continua E–O sobre la sala (5.10 m libres) y rigidiza bajo el baño principal de P2.",
     },
     {
       id: "p1-c2",
@@ -1382,6 +1859,50 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
       status: "existing",
       label: "Pilar C9 (existente — esquina SE)",
       note: "Se conserva en esquina SE de la casa.",
+    },
+  ],
+
+  // Vigas y pórticos estructurales aprobados
+  beams: [
+    {
+      id: "p1-v-sala",
+      x1: 5.075, y1: 1.575,
+      x2: 5.075, y2: 6.305,
+      kind: "main",
+      shortLabel: "V-Sala 4.73 m",
+      spanM: 4.73,
+      label: "Viga principal N–S Sala (C2–C5)",
+      note: "Viga aprobada oculta en cielo raso entre C2 y C5; deja la sala libre sin pilares en medio.",
+    },
+    {
+      id: "p1-v-y2",
+      x1: 0.12, y1: 6.305,
+      x2: 7.985, y2: 6.305,
+      kind: "portal",
+      shortLabel: "Pórtico Y2",
+      spanM: 7.87,
+      label: "Pórtico continuo Y2 (P-O2 → C4–C5–C6)",
+      note: "Pórtico sísmico aprobado de 4 columnas: puente de 1.94 m sobre patio + 3.02 m comedor + 2.91 m escalera.",
+    },
+    {
+      id: "p1-v-y3",
+      x1: 0.12, y1: 10.505,
+      x2: 7.985, y2: 10.505,
+      kind: "portal",
+      shortLabel: "Pórtico Y3",
+      spanM: 7.87,
+      label: "Pórtico continuo Y3 (P-O3 → C7–C8–C9)",
+      note: "Pórtico sísmico trasero aprobado de 4 columnas: puente de 1.94 m sobre patio + 3.02 m cocina + 2.91 m dormitorio SE.",
+    },
+    {
+      id: "p1-v-c4-c7",
+      x1: 2.055, y1: 6.305,
+      x2: 2.055, y2: 10.505,
+      kind: "main",
+      shortLabel: "Viga C4–C7",
+      spanM: 4.20,
+      label: "Viga / eje continuo N–S C4–C7 (x = 2.055)",
+      note: "Viga aprobada que conecta en línea recta la columna C4 (eje Y2) con C7 (eje Y3) en x = 2.055 m. Amarre longitudinal de 4.20 m que rigidiza el bloque trasero e integra C7 al pórtico.",
     },
   ],
 
@@ -1454,6 +1975,7 @@ window.CasaPlan.PROTOTIPO_P1_DATA = {
   ],
 
   notes: [
+    "Estructura aprobada en diseño base: pilares P-O0, P-O1, P-O2, P-O3, C1b, C3b y vigas V-Sala (C2–C5), Viga C4–C7, Pórtico Y2 y Pórtico Y3.",
     "Cochera de 2.75 m libres: se recorta ~0.83 m del antiguo Cuarto NO; portón en L abre hacia afuera esquivando el poste exterior.",
     "ATENCIÓN ESTRUCTURAL: la columna existente C1 (x=2.055) queda dentro de la cochera → requiere viga de transferencia o nueva columna C1' (x=2.885).",
     "Escalera en L fijada exactamente en x = 5.12→7.94, y = 6.26→9.35 (alineada con 2.ª y 3.ª planta).",
@@ -2347,6 +2869,1433 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
 </script>
 <script>
 /**
+ * Capa modular de Propuestas IA (borradores revisables por planta).
+ * Nunca modifica el diseño base (prototipo-p1/p2/p3-data.js). Solo lo que el usuario
+ * aprueba se promueve luego a los archivos base.
+ *
+ * Estructura escalable por planta (p1, p2, p3):
+ *   - columns: pilares propuestos / alternativos
+ *   - beams:   vigas principales, pórticos, voladizos y brochales
+ *   - zones:   zonas de atención estructural o funcional
+ *   - markers: notas puntuales sobre el plano
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PROTOTIPO_PROPUESTAS_DATA = {
+  meta: {
+    batchTitle: "Propuestas IA — Vigas Y1/Oeste, Muro Cocina C4–C7, Comedor y C6–C9",
+    updatedAt: "2026-12-23",
+  },
+
+  p1: {
+    columns: [
+      {
+        id: "prop-p1-c6b",
+        shortLabel: "C6b",
+        x: 7.985,
+        y: 9.35,
+        status: "pending",
+        label: "Pilar C6b (entre C6 y C9 — muro Este)",
+        note: "Coincide exactamente con el fin del 2.º tramo de la escalera en L (P1), la pared divisoria del Dormitorio 4 (P2) y el borde Sur del hueco de escalera / inicio de cocineta (P3). Recibe el brochal Sur sin quitar ancho a los peldaños.",
+      },
+      {
+        id: "prop-p1-c5b",
+        shortLabel: "C5b",
+        x: 5.075,
+        y: 9.35,
+        status: "optional",
+        label: "Pilar opcional C5b (eje central y=9.35)",
+        note: "Pareja opcional de C6b en el muro conservado Cocina/Dorm. 1 (P1), esquina Dorm. 4 (P2) y esquina SO hueco escalera (P3). Cierra un pórtico rígido C5b–C6b (2.91 m) para el remate de la escalera.",
+      },
+      {
+        id: "prop-p1-m2",
+        shortLabel: "M2 (P1)",
+        x: 0.855,
+        y: 6.305,
+        status: "optional",
+        label: "Pilar opcional M2 a suelo (esquina NO comedor)",
+        note: "Solo si se aprueba la ampliación del Comedor hasta x = 0.855 m: permite bajar la columna M2 de P2/P3 directo a cimentación dentro de la esquina NO nueva del comedor (sin invadir el patio), reduciendo carga de transferencia sobre el Pórtico Y2.",
+      },
+    ],
+
+    beams: [
+      {
+        id: "prop-p1-v-y1",
+        x1: 0.12,
+        y1: 1.575,
+        x2: 7.985,
+        y2: 1.575,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y1 (IPE/W)",
+        spanM: 7.87,
+        label: "Pórtico continuo Y1 (P-O0 → C1'–C2–C3)",
+        note: "4.º pórtico transversal continuo (perfil IPE/W): puente corto de 2.76 m sobre la cochera (P-O0 → C1') + 2.19 m + 2.91 m. Elimina el doble voladizo NO y sirve como apoyo #1 de la viga longitudinal V-Oeste.",
+      },
+      {
+        id: "prop-p1-v-po1",
+        x1: 0.12,
+        y1: 4.65,
+        x2: 2.885,
+        y2: 4.65,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Puente 2.76 m",
+        spanM: 2.76,
+        label: "Viga puente P-O1 → C1b",
+        note: "Cruza sobre la parte trasera de la cochera (y = 4.65 m) como apoyo #2 de V-Oeste (perfil IPE/W) para transferir la carga del borde Oeste de P2/P3. Deja 3.08 m libres entre P-O0 y P-O1, justo en la zona de puertas de un auto de ~4.00 m.",
+      },
+      {
+        id: "prop-p1-v-sala-eo",
+        x1: 2.885,
+        y1: 4.65,
+        x2: 7.985,
+        y2: 4.65,
+        kind: "main",
+        status: "optional",
+        shortLabel: "V-Sala E–O 5.10 m",
+        spanM: 5.10,
+        label: "Viga opcional E–O Sala (C1b–C3b)",
+        note: "Continuidad opcional de P-O1 → C1b → C3b (C1b y C3b ya aprobados en P1) salvando los 5.10 m de la sala sin pilar central.",
+      },
+      {
+        id: "prop-p1-v-borde-o",
+        x1: 0.855,
+        y1: 1.575,
+        x2: 0.855,
+        y2: 10.505,
+        kind: "main",
+        status: "pending",
+        shortLabel: "Viga I Oeste (4 apoyos)",
+        spanM: 8.93,
+        label: "Viga longitudinal IPE/W borde Oeste (x = 0.855)",
+        note: "Viga longitudinal en 'I' apoyada en los 4 pórticos transversales (Y1 en 1.575, puente 4.65, Y2 en 6.305 y Y3 en 10.505). Luces cómodas de 3.08 m, 1.65 m y 4.20 m; solo quedan volados livianos de 1.07 m al Norte (balcón) y 0.95 m al Sur.",
+      },
+      {
+        id: "prop-p1-v-esc",
+        x1: 5.075,
+        y1: 9.35,
+        x2: 7.985,
+        y2: 9.35,
+        kind: "header",
+        status: "pending",
+        shortLabel: "Brochal esc.",
+        spanM: 2.91,
+        label: "Brochal Sur hueco escalera",
+        note: "Viga secundaria en y = 9.35 m que cierra el borde Sur del hueco de la escalera en L (descarga en C6b y opcionalmente C5b).",
+      },
+    ],
+
+    zones: [
+      {
+        id: "prop-p1-comedor-ext",
+        x: 0.855,
+        y: 6.305,
+        w: 1.155,
+        h: 1.30,
+        status: "pending",
+        shortLabel: "Ampliación Comedor",
+        label: "Salida / ampliación del Comedor hacia el Oeste (x = 0.855)",
+        wallOutline: [[2.885, 5.85], [2.885, 6.305], [0.855, 6.305], [0.855, 7.605], [2.055, 7.605]],
+        note: "Sigue tu boceto azul: alinea el muro Norte del comedor con Pórtico Y2 (C4 en el muro, ganando +0.41 m de fondo a la cochera) y amplía el comedor +1.15 m hacia el Oeste (ancho útil ~4.08 m), rematando contra el muro Oeste de la Cocina en el eje C4–C7 (x = 2.055 m). OJO: deja ~0.65 m de paso junto a P-O2 (si quieres 0.85 m cómodos, retranquear borde a x = 1.05 m) y obliga a reubicar la caja de registro del patio (x=1.45, y=7.35).",
+      },
+      {
+        id: "prop-p1-cocina-ext",
+        x: 2.055,
+        y: 7.605,
+        w: 0.35,
+        h: 2.90,
+        status: "pending",
+        shortLabel: "Muro C4–C7",
+        label: "Muro Oeste de Cocina alineado a eje C4–C7 (x = 2.055)",
+        wallOutline: [[2.055, 7.605], [2.055, 10.505], [2.405, 10.505]],
+        note: "Mueve el muro Oeste de la Cocina desde el retranqueo (x = 2.36) hacia el eje C4–C7 (x = 2.01–2.10 m), conservando la pared exterior existente de la casa (~3.25 m menos de demolición). La columna C7 (2.055, 10.505) queda integrada dentro del muro, la cocina crece de 2.58 m a 2.93 m de ancho (+1.02 m², ~8.50 m² totales) y el patio lateral Oeste conserva ~1.92 m libres junto a la cocina (la puerta al patio sigue abriendo sin problema).",
+      },
+    ],
+
+    markers: [
+      {
+        id: "prop-p1-m-porton-po0",
+        x: 1.55,
+        y: 1.18,
+        status: "pending",
+        shortLabel: "Portón / auto 4 m",
+        label: "Abertura de portón + holgura auto ~4.00 m",
+        note: "Con P-O0 ya aprobado en diseño base (x=0.12, y=1.575), colgar una hoja del portón en P-O0 y abrir chaflán + frente Norte hasta el muro de sala (x=2.84) para tener ~2.59 m libres rectos (~3.00 m en diagonal). Detrás del eje Y1 caben ~4.28 m hasta y = 5.85 (o ~4.68 m con ampliación del comedor), espacio completo para un auto de ~4.00 m.",
+      },
+      {
+        id: "prop-p1-m-cr-comedor",
+        x: 1.45,
+        y: 7.35,
+        status: "pending",
+        shortLabel: "Mover caja reg.",
+        label: "Reubicar caja de registro (cae dentro del comedor)",
+        note: "La caja de registro sanitaria actual (X 1.45 · Y 7.35) y la tubería de agua (X 1.58) quedan bajo la ampliación del comedor. Trasladar la caja hacia el patio libre (ej. X 0.45 · Y 7.35 o Y 8.05) antes de fundir el piso.",
+      },
+      {
+        id: "prop-p1-m-c7",
+        x: 2.055,
+        y: 9.65,
+        status: "pending",
+        shortLabel: "Ahorro 3.25 m / C7",
+        label: "Conservar muro existente C4–C7 (ahorro demolición)",
+        note: "Al conectar C4 con C7 en x = 2.01–2.10 m se aprovecha la pared existente de la Hab. SO actual (~3.25 m menos de demolición), C7 queda embebida en la esquina y el patio Oeste mantiene ~1.92 m libres frente a la cocina.",
+      },
+    ],
+  },
+
+  p2: {
+    columns: [
+      {
+        id: "prop-p2-m1b",
+        shortLabel: "M1b",
+        x: 0.855,
+        y: 4.65,
+        status: "pending",
+        label: "Apoyo metálico M1b (sobre puente Y=4.65)",
+        note: "Nuevo apoyo metálico en P2 que descarga sobre la viga puente P-O1 → C1b de 1.ª planta.",
+      },
+      {
+        id: "prop-p2-m3r",
+        shortLabel: "M3'",
+        x: 0.855,
+        y: 10.505,
+        status: "pending",
+        label: "Reubicar M3 → M3' (eje Y3)",
+        note: "Mover M3 desde y = 11.455 m hacia y = 10.505 m para descargar directo sobre el pórtico P-O3 → C7 y dejar 1.00 m de volado Sur.",
+      },
+      {
+        id: "prop-p2-c6b",
+        shortLabel: "C6b",
+        x: 7.985,
+        y: 9.35,
+        status: "pending",
+        label: "Continuidad C6b (pared Dorm. 4 — muro Este)",
+        note: "Alineada con C6b de P1 en el muro medianero Este; coincide con el borde Sur del hueco de escalera y la división del Dormitorio 4.",
+      },
+      {
+        id: "prop-p2-c5b",
+        shortLabel: "C5b",
+        x: 5.075,
+        y: 9.35,
+        status: "optional",
+        label: "Continuidad opcional C5b (esquina Dorm. 4)",
+        note: "Alineada con C5b opcional de P1; cae en la esquina NO del Dormitorio 4 / fin del estar de escalera.",
+      },
+      {
+        id: "prop-p2-c3b",
+        shortLabel: "C3b",
+        x: 7.985,
+        y: 4.65,
+        status: "pending",
+        label: "Continuidad C3b (muro Este)",
+        note: "Continúa verticalmente sobre el pilar C3b ya aprobado en P1 (muro medianero Este); rigidiza la división bajo/sobre baño principal.",
+      },
+    ],
+
+    beams: [
+      {
+        id: "prop-p2-v-y1",
+        x1: 0.12,
+        y1: 1.575,
+        x2: 7.985,
+        y2: 1.575,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y1",
+        spanM: 7.87,
+        label: "Pórtico eje Y1 (P-O0 → C1'–C2–C3)",
+        note: "Alineado con el 4.º pórtico continuo Y1 de 1.ª planta (sobre P-O0). Recibe el extremo Norte de la viga longitudinal Oeste y elimina el voladizo sobre la cochera.",
+      },
+      {
+        id: "prop-p2-v-borde-o",
+        x1: 0.855,
+        y1: 1.575,
+        x2: 0.855,
+        y2: 10.505,
+        kind: "main",
+        status: "pending",
+        shortLabel: "Viga I Oeste",
+        spanM: 8.93,
+        label: "Viga longitudinal IPE/W borde Oeste (4 apoyos)",
+        note: "Continúa el apoyo longitudinal de la fachada Oeste de 2.ª planta sobre los 4 pórticos (Y1, y=4.65, Y2 y Y3).",
+      },
+      {
+        id: "prop-p2-v-po1",
+        x1: 0.12,
+        y1: 4.65,
+        x2: 2.885,
+        y2: 4.65,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Puente 2.76 m",
+        spanM: 2.76,
+        label: "Proyección puente P1 (y = 4.65 m)",
+        note: "Línea de apoyo sobre la viga puente P-O1 → C1b donde nace M1b.",
+      },
+      {
+        id: "prop-p2-v-y2",
+        x1: 0.12,
+        y1: 6.305,
+        x2: 7.985,
+        y2: 6.305,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y2",
+        spanM: 7.87,
+        label: "Pórtico eje Y2 (M2–C5–C6)",
+        note: "Alineado con el pórtico sísmico continuo P-O2 → C4–C5–C6 de 1.ª planta.",
+      },
+      {
+        id: "prop-p2-v-y3",
+        x1: 0.12,
+        y1: 10.505,
+        x2: 7.985,
+        y2: 10.505,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y3",
+        spanM: 7.87,
+        label: "Pórtico eje Y3 (M3'–C8–C9)",
+        note: "Alineado con el pórtico trasero P-O3 → C7–C8–C9 de 1.ª planta; recibe M3'.",
+      },
+      {
+        id: "prop-p2-v-central",
+        x1: 5.075,
+        y1: 1.575,
+        x2: 5.075,
+        y2: 10.505,
+        kind: "main",
+        status: "pending",
+        shortLabel: "Eje central",
+        spanM: 8.93,
+        label: "Viga longitudinal central (C2–C5–C8)",
+        note: "Transmite cargas del hall y dormitorios hacia las columnas existentes C2, C5 y C8.",
+      },
+      {
+        id: "prop-p2-v-esc",
+        x1: 5.075,
+        y1: 9.35,
+        x2: 7.985,
+        y2: 9.35,
+        kind: "header",
+        status: "pending",
+        shortLabel: "Brochal esc.",
+        spanM: 2.91,
+        label: "Brochal Sur hueco escalera",
+        note: "Viga de borde Sur para la escalera en L alineada con P1 y P3.",
+      },
+    ],
+
+    zones: [],
+
+    markers: [
+      {
+        id: "prop-p2-m-m3",
+        x: 0.855,
+        y: 11.455,
+        status: "pending",
+        shortLabel: "Mover M3 ↑",
+        label: "Mover M3 al eje Y3 (y = 10.505)",
+        note: "Evita columna flotando en la esquina SO de la 2.ª planta; alinearla con C8–C9 y el puente P-O3–C7.",
+      },
+    ],
+  },
+
+  p3: {
+    columns: [
+      {
+        id: "prop-p3-m1b",
+        shortLabel: "M1b",
+        x: 0.855,
+        y: 4.65,
+        status: "pending",
+        label: "Columna metálica M1b (cubierta)",
+        note: "Continuidad vertical desde P2 hasta la cercha/viga metálica de cubierta en y = 4.65 m.",
+      },
+      {
+        id: "prop-p3-m3r",
+        shortLabel: "M3'",
+        x: 0.855,
+        y: 10.505,
+        status: "pending",
+        label: "Reubicar M3 → M3' (eje Y3)",
+        note: "Alineada con el pórtico trasero Y3 (P-O3 → C7–C8–C9) para cerrar la estructura de cubierta.",
+      },
+      {
+        id: "prop-p3-c6b",
+        shortLabel: "C6b",
+        x: 7.985,
+        y: 9.35,
+        status: "pending",
+        label: "Continuidad C6b (hueco esc. / cocineta)",
+        note: "Alineada con C6b de P1 y P2 en el muro Este; coincide con el borde Sur del hueco de llegada de escalera e inicio de cocineta.",
+      },
+      {
+        id: "prop-p3-c5b",
+        shortLabel: "C5b",
+        x: 5.075,
+        y: 9.35,
+        status: "optional",
+        label: "Continuidad opcional C5b (esquina SO esc.)",
+        note: "Alineada con C5b opcional de P1 y P2; remata la esquina SO del hueco de llegada de escalera.",
+      },
+      {
+        id: "prop-p3-c3b",
+        shortLabel: "C3b",
+        x: 7.985,
+        y: 4.65,
+        status: "pending",
+        label: "Continuidad C3b (cercha Este)",
+        note: "Continúa verticalmente sobre C3b ya aprobado en P1; apoyo para cercha o pórtico metálico de cubierta en muro medianero Este.",
+      },
+    ],
+
+    beams: [
+      {
+        id: "prop-p3-v-y1",
+        x1: 0.855,
+        y1: 1.575,
+        x2: 7.985,
+        y2: 1.575,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y1",
+        spanM: 7.13,
+        label: "Pórtico metálico cubierta Y1",
+        note: "Pórtico metálico frontal de cubierta apoyado sobre el eje Y1 (descarga vía V-Oeste y P-O0 → C1'–C2–C3 sin voladizo lateral).",
+      },
+      {
+        id: "prop-p3-v-po1",
+        x1: 0.855,
+        y1: 4.65,
+        x2: 7.985,
+        y2: 4.65,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico y=4.65",
+        spanM: 7.13,
+        label: "Viga/cercha metálica y = 4.65 m",
+        note: "Divide la luz del área de gimnasio/terraza apoyando sobre M1b (y opcionalmente C3b).",
+      },
+      {
+        id: "prop-p3-v-y2",
+        x1: 0.855,
+        y1: 6.305,
+        x2: 7.985,
+        y2: 6.305,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y2",
+        spanM: 7.13,
+        label: "Pórtico metálico cubierta Y2",
+        note: "Eje central sobre M2–C5–C6.",
+      },
+      {
+        id: "prop-p3-v-y3",
+        x1: 0.855,
+        y1: 10.505,
+        x2: 7.985,
+        y2: 10.505,
+        kind: "portal",
+        status: "pending",
+        shortLabel: "Pórtico Y3",
+        spanM: 7.13,
+        label: "Pórtico metálico cubierta Y3",
+        note: "Eje trasero sobre M3'–C8–C9.",
+      },
+      {
+        id: "prop-p3-v-esc",
+        x1: 5.075,
+        y1: 9.35,
+        x2: 7.985,
+        y2: 9.35,
+        kind: "header",
+        status: "pending",
+        shortLabel: "Brochal esc.",
+        spanM: 2.91,
+        label: "Brochal Sur llegada escalera",
+        note: "Cierre estructural del borde Sur del hueco de llegada de escalera en L.",
+      },
+    ],
+
+    zones: [
+      {
+        id: "prop-p3-z-gym",
+        x: 2.95,
+        y: 0.65,
+        w: 4.92,
+        h: 5.45,
+        status: "pending",
+        shortLabel: "Zona carga pesada Gym",
+        label: "Ubicar pesas/máquinas sobre ejes C1'–C2–C3",
+        note: "Con P-O0 aprobado la zona NO queda firmemente apoyada; aun así, conviene concentrar las máquinas y discos más pesados cerca de las columnas principales (C1'–C2–C3 / M1b–M2) y no sobre el volado frontal de 1.07 m (y = 0.50 → 1.575).",
+      },
+    ],
+
+    markers: [],
+  },
+};
+
+</script>
+<script>
+/**
+ * Datos modulares del Plano Hidrosanitario Propuesto (3 plantas: P1, P2, P3).
+ * Diseñado sobre la geometría real del prototipo (prototipo-p1/p2/p3-data.js),
+ * reutilizando la infraestructura existente confirmada (MED, CR-1, CR-2, CR-P1, CR-P2,
+ * Lavadero SO y Rejilla Patio Sur) y alineando 4 ductos húmedos + 3 bajantes pluviales.
+ *
+ * Redes válidas:
+ *   - "potable"    → Agua potable fría (azul #0284c7)
+ *   - "hotwater"   → Agua caliente CPVC/PPR (rojo #ef4444)
+ *   - "greywater"  → Aguas grises / jabonosas (verde azulado #0d9488)
+ *   - "blackwater" → Aguas negras / fecales (ámbar/café #b45309)
+ *   - "stormwater" → Aguas lluvias independientes (índigo #6366f1)
+ *
+ * Estados:
+ *   - "existente"  → Elemento existente conservado/reutilizado
+ *   - "propuesto"  → Nuevo trazado propuesto del anteproyecto
+ *   - "previsto"   → Reserva futura punteada (ej. ½ baño P3)
+ */
+window.CasaPlan = window.CasaPlan || {};
+window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
+  meta: {
+    titulo: "Plano Hidrosanitario Propuesto — 3 Plantas",
+    normaRef: "Trazado coordinado sobre 4 ductos húmedos y 3 bajantes pluviales",
+    updatedAt: "2026-12-23",
+    routingLabels: {
+      subterraneo: "Bajo piso / contrapiso",
+      empotrado: "Empotrado en muro",
+      "cielo-raso": "Colgado en cielo raso",
+      mocheta: "En mocheta / ducto vertical",
+      exterior: "Exterior visto / canaleta",
+    },
+    fixtureHeights: [
+      { item: "Inodoro (salida AP)", height: "0.20 m" },
+      { item: "Llave de corte baño", height: "0.40 m" },
+      { item: "Lavamanos / Fregadero", height: "0.55–0.60 m" },
+      { item: "Lavadero exterior SO", height: "0.90 m" },
+      { item: "Lavadora (toma y des.)", height: "1.00–1.10 m" },
+      { item: "Mezcladora de ducha", height: "1.10 m" },
+      { item: "Calefón exterior", height: "1.45 m" },
+      { item: "Regadera / rociador", height: "2.05–2.10 m" },
+    ],
+  },
+
+  p1: {
+    subtitle: "Red potable + cisterna + calefón · Colector existente CR-P2→CR-P1→CR-1→CR-2 · 4 ductos verticales · 3 bajantes pluviales",
+    kpis: [
+      { val: "4 ductos", lbl: "DH-O · C · SE · SO" },
+      { val: "4 cajas", lbl: "Reutilizadas" },
+      { val: "3 bajantes", lbl: "Pluviales indep." },
+    ],
+
+    pipes: [
+      // --- AGUA POTABLE FRÍA ---
+      {
+        id: "p1-ap-acometida",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Acometida pública a medidor",
+        diameter: "Ø 3/4\" (25 mm)",
+        material: "PVC presión",
+        status: "existente",
+        points: [
+          [1.58, -0.62],
+          [1.58, -0.15],
+        ],
+        label: { text: "Acometida Ø 3/4\"", x: 2.15, y: -0.45 },
+        note: "Ingreso existente desde red pública en vereda Norte hacia medidor (MED). Proteger la caja al paso vehicular del portón en L.",
+      },
+      {
+        id: "p1-ap-troncal",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Troncal agua fría — MED → Llave general",
+        diameter: "Ø 3/4\" (25 mm)",
+        material: "PVC presión",
+        status: "existente",
+        points: [
+          [1.58, -0.15],
+          [1.58, 6.02],
+        ],
+        label: { text: "AP Ø 3/4\" (bajo cochera)", x: 1.78, y: 3.10, rotate: -90 },
+        note: "Tubería existente bajo el nuevo acceso de cochera. Proteger con funda/ducto de refuerzo o losa armada antes de tráfico vehicular.",
+      },
+      {
+        id: "p1-ap-alimenta-cis",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Alimentación a cisterna subterránea",
+        diameter: "Ø 3/4\" (25 mm)",
+        material: "PVC presión",
+        status: "propuesto",
+        points: [
+          [1.58, 6.02],
+          [1.58, 11.45],
+          [5.55, 11.45],
+        ],
+        label: { text: "AP Ø 3/4\" → Cisterna", x: 3.60, y: 11.62 },
+        note: "Desde la llave de paso general (LL-G) alimenta la cisterna de ~2.5 m³ en Patio Sur, con derivación bypass directo para emergencias.",
+      },
+      {
+        id: "p1-ap-impulsion-o",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Impulsión presurizada → DH-O y Calefón",
+        diameter: "Ø 3/4\" (25 mm)",
+        material: "PVC / PPR presión",
+        status: "propuesto",
+        points: [
+          [5.55, 11.45],
+          [5.55, 10.62],
+          [2.28, 10.62],
+          [2.28, 7.68],
+        ],
+        branches: [
+          [[2.28, 10.15], [3.15, 10.15]],
+        ],
+        label: { text: "Presión Ø 3/4\" → MP-1", x: 2.10, y: 8.65, rotate: -90 },
+        note: "Sube presión desde bomba de cisterna hacia cocina (fregadero), calefón exterior (CAL) y montante MP-1 en ducto DH-O (x=2.28, y=7.68). En pared solo suben derivaciones verticales.",
+      },
+      {
+        id: "p1-ap-impulsion-c",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Impulsión presurizada → DH-C y Baño Social",
+        diameter: "Ø 3/4\" (25 mm)",
+        material: "PVC / PPR presión",
+        status: "propuesto",
+        points: [
+          [5.55, 11.45],
+          [5.55, 10.62],
+          [5.20, 10.62],
+          [5.20, 6.06],
+        ],
+        branches: [
+          [[5.20, 7.49], [6.61, 7.49]],
+          [[6.32, 7.49], [6.32, 7.98]],
+        ],
+        label: { text: "AP Ø 3/4\" → MP-2", x: 5.02, y: 8.95, rotate: -90 },
+        note: "Alimenta el baño social bajo escalera (lavamanos e inodoro Ø 1/2\") y sube por montante MP-2 (Ø 3/4\") en DH-C hacia Baño Principal P2.",
+      },
+      {
+        id: "p1-ap-impulsion-se",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Impulsión → Lavadora y Montante DH-SE",
+        diameter: "Ø 1/2\"–3/4\"",
+        material: "PVC / PPR presión",
+        status: "propuesto",
+        points: [
+          [5.55, 11.45],
+          [7.55, 11.45],
+          [7.55, 11.20],
+          [7.82, 11.20],
+          [7.82, 10.58],
+        ],
+        label: { text: "AP Ø 1/2\" → MP-3", x: 6.65, y: 11.62 },
+        note: "Conecta la lavadora exterior en Patio SE y sube por montante MP-3 en columna C9 hacia la cocineta de 3.ª planta.",
+      },
+      {
+        id: "p1-ap-ramal-lavadero",
+        network: "potable",
+        routing: "subterraneo",
+        name: "Ramal agua fría → Lavadero SO",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "PVC presión",
+        status: "propuesto",
+        points: [
+          [1.58, 11.45],
+          [0.57, 11.45],
+          [0.57, 11.40],
+        ],
+        label: { text: "Ø 1/2\"", x: 1.05, y: 11.62 },
+        note: "Ramal corto de agua fría hacia el lavadero exterior en esquina Suroeste.",
+      },
+
+      // --- AGUA CALIENTE (CPVC / PPR) ---
+      {
+        id: "p1-ac-cocina",
+        network: "hotwater",
+        routing: "empotrado",
+        name: "Agua caliente — Calefón → Cocina P1",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "CPVC / PPR térmico",
+        status: "propuesto",
+        points: [
+          [2.28, 9.35],
+          [2.65, 9.35],
+          [2.65, 10.15],
+          [3.15, 10.15],
+        ],
+        label: { text: "AC Ø 1/2\"", x: 2.86, y: 9.75 },
+        note: "Ramal aislado empotrado en respaldo/muro húmedo de 15 cm (sin rozar horizontalmente el bloque de 9 cm) desde el calefón (CAL) al fregadero P1.",
+      },
+      {
+        id: "p1-ac-montante-o",
+        network: "hotwater",
+        routing: "mocheta",
+        name: "Agua caliente — Calefón → DH-O (MC-1)",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "CPVC / PPR térmico",
+        status: "propuesto",
+        points: [
+          [2.28, 9.35],
+          [2.16, 9.35],
+          [2.16, 7.68],
+          [2.28, 7.68],
+        ],
+        label: { text: "AC → MC-1", x: 1.98, y: 8.40, rotate: -90 },
+        note: "Sube agua caliente por el ducto/mocheta DH-O hacia el Baño Compartido de 2.ª planta.",
+      },
+      {
+        id: "p1-ac-transfer-c",
+        network: "hotwater",
+        routing: "subterraneo",
+        name: "Agua caliente — Calefón → DH-C (MC-2)",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "CPVC / PPR térmico",
+        status: "propuesto",
+        points: [
+          [2.28, 9.35],
+          [2.28, 10.35],
+          [5.30, 10.35],
+          [5.30, 6.06],
+          [5.20, 6.06],
+        ],
+        label: { text: "AC Ø 1/2\" → MC-2", x: 3.90, y: 10.22 },
+        note: "Alimenta en agua caliente (bajo piso aislado térmicamente) el montante MC-2 en DH-C hacia el Baño Principal (en suite) de 2.ª planta.",
+      },
+
+      // --- AGUAS GRISES / JABONOSAS ---
+      {
+        id: "p1-ag-cocina-tg",
+        network: "greywater",
+        routing: "subterraneo",
+        name: "Desagüe cocina → Trampa de grasa TG-1",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [3.15, 10.15],
+          [3.15, 10.90],
+          [2.25, 10.90],
+        ],
+        label: { text: "AG Ø 2\" · S=2%", x: 2.75, y: 10.76 },
+        note: "Conduce el agua jabonosa y con grasa del fregadero hacia la trampa de grasa exterior TG-1 para evitar obstrucciones en el colector.",
+      },
+      {
+        id: "p1-ag-tg-crp2",
+        network: "greywater",
+        routing: "subterraneo",
+        name: "Salida trampa de grasa TG-1 → CR-P2",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [2.25, 10.90],
+          [1.50, 10.90],
+        ],
+        note: "Agua pre-tratada desde trampa de grasa TG-1 descargando en caja de registro existente CR-P2.",
+      },
+      {
+        id: "p1-ag-lavadero",
+        network: "greywater",
+        routing: "subterraneo",
+        name: "Desagüe lavadero SO → CR-P2",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "existente",
+        points: [
+          [0.57, 11.40],
+          [1.20, 11.40],
+          [1.50, 10.90],
+        ],
+        label: { text: "AG Ø 2\"", x: 0.88, y: 11.24 },
+        note: "Reutiliza la descarga existente del lavadero hacia la caja de registro CR-P2.",
+      },
+      {
+        id: "p1-ag-sur-colector",
+        network: "greywater",
+        routing: "subterraneo",
+        name: "Colector Patio Sur: DH-SE + Lavadora + RP → CR-P2",
+        diameter: "Ø 3\" (75 mm)",
+        material: "PVC sanitario · S = 1.5–2%",
+        status: "propuesto",
+        points: [
+          [7.82, 10.58],
+          [7.82, 11.20],
+          [7.55, 11.20],
+          [3.90, 11.25],
+          [1.50, 11.25],
+          [1.50, 10.90],
+        ],
+        label: { text: "AG Ø 3\" · S=2% (Patio Sur)", x: 5.75, y: 11.11 },
+        note: "Recibe la bajante BG-3 de cocineta P3 (en DH-SE), la lavadora exterior P1 y la rejilla existente del patio Sur (RP), descargando en CR-P2.",
+      },
+      {
+        id: "p1-ag-bano-social",
+        network: "greywater",
+        routing: "subterraneo",
+        name: "Aguas grises Baño Social → Ramal DH-C",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [6.61, 7.49],
+          [6.68, 8.12],
+          [6.02, 7.35],
+        ],
+        label: { text: "AG Ø 2\"", x: 6.82, y: 7.78, rotate: -90 },
+        note: "Lavamanos bajo escalera (con codo corto en mocheta de 15 cm) y rejilla de piso se unen bajo piso en 'Y' a 45° hacia el ramal sanitario de DH-C rumbo a CR-P1.",
+      },
+
+      // --- AGUAS NEGRAS / COLECTOR PRINCIPAL ---
+      {
+        id: "p1-an-dh-c-crp1",
+        network: "blackwater",
+        routing: "subterraneo",
+        name: "Colector DH-C + Baño Social → CR-P1",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [5.20, 6.06],
+          [5.20, 7.35],
+          [1.45, 7.35],
+        ],
+        branches: [
+          [[6.32, 7.98], [6.32, 7.35], [5.20, 7.35]],
+        ],
+        label: { text: "AN Ø 4\" · S=2%", x: 3.35, y: 7.21 },
+        note: "Recibe en base de columna C5 (con tapón de limpieza TL-1) la bajante BN-2 del baño principal P2 y el inodoro del baño social P1 (Y a 45°), cruzando bajo piso directo a CR-P1.",
+      },
+      {
+        id: "p1-an-dh-o-crp1",
+        network: "blackwater",
+        routing: "mocheta",
+        name: "Descarga bajante DH-O → CR-P1",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [2.28, 7.68],
+          [1.45, 7.68],
+          [1.45, 7.35],
+        ],
+        note: "Cae en la esquina exterior del retranqueo Comedor/Cocina (en mocheta liviana forrada, nunca picando bloque de 9 cm) y entra directo en CR-P1.",
+      },
+      {
+        id: "p1-an-dh-so-crp2",
+        network: "blackwater",
+        routing: "subterraneo",
+        name: "Previsión descarga DH-SO → CR-P2",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "previsto",
+        points: [
+          [0.96, 11.32],
+          [0.96, 10.90],
+          [1.50, 10.90],
+        ],
+        note: "Conexión futura prevista (0.68 m) para el eventual ½ baño en 3.ª planta, dejando tapón hermético en CR-P2.",
+      },
+      {
+        id: "p1-an-crp2-crp1",
+        network: "blackwater",
+        routing: "subterraneo",
+        name: "Colector patio CR-P2 → CR-P1",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 1.5–2%",
+        status: "existente",
+        points: [
+          [1.50, 10.90],
+          [1.45, 7.35],
+        ],
+        label: { text: "Colector Ø 4\" · S=2%", x: 1.28, y: 9.15, rotate: -90 },
+        note: "Tramo existente reutilizado bajo patio Oeste. Conectar también futura descarga DH-SO y verificar pendiente libre de obstrucciones.",
+      },
+      {
+        id: "p1-an-crp1-cr1",
+        network: "blackwater",
+        routing: "subterraneo",
+        name: "Colector principal CR-P1 → CR-1",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "existente",
+        points: [
+          [1.45, 7.35],
+          [1.15, 7.35],
+          [1.15, -0.15],
+        ],
+        label: { text: "AN Ø 4\" · S=2% (bajo cochera)", x: 0.99, y: 4.10, rotate: -90 },
+        note: "Colector principal existente. OJO: al pasar bajo la cochera nueva, proteger con encamado de hormigón/grava y verificar tapa reforzada en CR-1.",
+      },
+      {
+        id: "p1-an-cr1-red",
+        network: "blackwater",
+        routing: "subterraneo",
+        name: "Salida exterior CR-1 → CR-2 → Red pública",
+        diameter: "Ø 4\"–6\" (110–160 mm)",
+        material: "PVC sanitario",
+        status: "existente",
+        points: [
+          [1.15, -0.15],
+          [0.08, 0.15],
+          [-0.45, 0.15],
+        ],
+        label: { text: "Red pública Ø 4\"–6\"", x: 0.62, y: -0.26 },
+        note: "Enlace entre cajas circulares exteriores existentes hacia alcantarillado municipal.",
+      },
+
+      // --- AGUAS LLUVIAS INDEPENDIENTES ---
+      {
+        id: "p1-all-bp1",
+        network: "stormwater",
+        routing: "exterior",
+        name: "Salida pluvial BP-1 → Cuneta calle Oeste",
+        diameter: "Ø 3\" (75 mm)",
+        material: "PVC lluvia · S = 2%",
+        status: "propuesto",
+        points: [
+          [0.92, 2.08],
+          [0.92, 1.65],
+          [0.14, 1.65],
+          [-0.35, 1.65],
+        ],
+        label: { text: "ALL Ø 3\"", x: 0.50, y: 1.50 },
+        note: "Recibe el agua lluvia de la zona NO de cubierta P3 y el sumidero del balcón NO P2; sale junto a P-O0 directo a la cuneta Oeste (separada de aguas negras).",
+      },
+      {
+        id: "p1-all-bp2",
+        network: "stormwater",
+        routing: "exterior",
+        name: "Salida pluvial BP-2 → Cuneta calle Oeste",
+        diameter: "Ø 3\" (75 mm)",
+        material: "PVC lluvia · S = 2%",
+        status: "propuesto",
+        points: [
+          [0.92, 6.22],
+          [0.92, 6.30],
+          [0.14, 6.30],
+          [-0.35, 6.30],
+        ],
+        label: { text: "ALL Ø 3\"", x: 0.52, y: 6.46 },
+        note: "Corre adosada al pórtico Y2 (entre M2 y P-O2) hasta la cuneta municipal Oeste.",
+      },
+      {
+        id: "p1-all-bp3",
+        network: "stormwater",
+        routing: "exterior",
+        name: "Salida pluvial BP-3 → Cuneta calle Oeste",
+        diameter: "Ø 3\" (75 mm)",
+        material: "PVC lluvia · S = 2%",
+        status: "propuesto",
+        points: [
+          [0.92, 10.42],
+          [0.92, 10.50],
+          [0.14, 10.50],
+          [-0.35, 10.50],
+        ],
+        label: { text: "ALL Ø 3\"", x: 0.52, y: 10.66 },
+        note: "Corre adosada al pórtico Y3 (entre M3' y P-O3) hasta la cuneta municipal Oeste.",
+      },
+    ],
+
+    wetWalls: [
+      {
+        id: "p1-ww-cocina",
+        x: 2.45, y: 10.31, w: 2.58, h: 0.15,
+        label: "Muro húmedo 15 cm · Cocina",
+        shortLabel: "15 cm",
+        note: "Respaldo sanitario de 15 cm tras el mesón Sur para alojar AP/AC Ø 1/2\" y codo Ø 2\" del fregadero sin rozar horizontalmente el bloque de 9 cm.",
+      },
+      {
+        id: "p1-ww-bano-soc",
+        x: 5.95, y: 7.29, w: 0.91, h: 0.15,
+        label: "Mocheta 15 cm · Baño Social",
+        shortLabel: "15 cm",
+        note: "Engrosamiento local de 15 cm tras el lavamanos bajo escalera para ocultar AP Ø 1/2\" y descarga Ø 2\" sin debilitar el tabique de 9 cm.",
+      },
+    ],
+
+    nodes: [
+      { id: "p1-n-med", kind: "meter", x: 1.58, y: -0.15, code: "MED", name: "Medidor / caja de agua potable", diameter: "Ø 3/4\"", status: "existente", note: "Ubicación confirmada afuera al Norte. Instalar tapa metálica reforzada por proximidad al giro de cochera." },
+      { id: "p1-n-cr1", kind: "manhole", x: 1.15, y: -0.15, code: "CR-1", name: "Caja de registro exterior CR-1", diameter: "Circular", status: "existente", note: "Recibe el colector principal CR-P1 y deriva hacia CR-2." },
+      { id: "p1-n-cr2", kind: "manhole", x: 0.08, y: 0.15, code: "CR-2", name: "Caja de registro exterior CR-2", diameter: "Circular", status: "existente", note: "Última inspección antes de conectar a la red municipal de alcantarillado." },
+      { id: "p1-n-crp1", kind: "manhole-square", x: 1.45, y: 7.35, code: "CR-P1", name: "Caja de registro patio CR-P1", diameter: "Cuadrada", status: "existente", note: "Nodo maestro: recibe DH-O, DH-C (con Baño Social) y colector desde CR-P2. Mantener libre y registrable (revisar si amplías comedor)." },
+      { id: "p1-n-crp2", kind: "manhole-square", x: 1.50, y: 10.90, code: "CR-P2", name: "Caja de registro patio CR-P2", diameter: "Cuadrada", status: "existente", note: "Recibe TG-1 (cocina), lavadero SO, colector Patio Sur (DH-SE + lavadora + RP) y previsión DH-SO." },
+      { id: "p1-n-llg", kind: "valve", x: 1.58, y: 6.02, code: "LL-G", name: "Llave de paso general + válvula check", diameter: "Ø 3/4\"", heightM: "h: 0.35 m (caja)", status: "propuesto", note: "Corrige la falta de corte interior actual. Ubicada en patio Oeste accesible tras la cochera, en caja con tapa." },
+      { id: "p1-n-cis", kind: "cistern", x: 5.55, y: 11.45, code: "CIS", name: "Cisterna subterránea (~2.5 m³) + bomba", diameter: "2.5 m³ · 1/2–1 HP", status: "propuesto", note: "Sugerida en Patio Sur (a >3.9 m de CR-P2/CR-P1 para higiene). Garantiza presión constante en 2.ª y 3.ª planta, con flotador y bypass directo." },
+      { id: "p1-n-cal", kind: "heater", x: 2.28, y: 9.35, code: "CAL", name: "Calefón exterior ventilado", diameter: "AC Ø 1/2\"", heightM: "h: 1.45 m", status: "propuesto", note: "Instalado en pared exterior Oeste de la cocina (aireado hacia el patio). Alimenta agua caliente a Cocina P1 y ambos baños de P2." },
+      { id: "p1-n-tg1", kind: "grease-trap", x: 2.25, y: 10.90, code: "TG-1", name: "Trampa de grasa exterior", diameter: "60×40 cm", status: "propuesto", note: "Intercala el desagüe de cocina antes de CR-P2 para retener aceites y sólidos." },
+      { id: "p1-n-tl1", kind: "cleanout", x: 5.20, y: 6.45, code: "TL-1", name: "Tapón de limpieza base DH-C", diameter: "Ø 4\"", status: "propuesto", note: "Registro roscado en la base de la bajante BN-2 (adosada a columna C5) para sondeo y mantenimiento sin picar piso." },
+
+      // Ductos verticales (llegan desde P2/P3)
+      { id: "p1-n-dho", kind: "stack-down", x: 2.28, y: 7.68, code: "DH-O", name: "Ducto húmedo Oeste (llega de P2)", diameter: "BN 4\" · BG 2–3\" · AP/AC", status: "propuesto", note: "Cae en esquina exterior del retranqueo Comedor/Cocina (sin estorbar patio). Descarga directo a CR-P1." },
+      { id: "p1-n-dhc", kind: "stack-down", x: 5.20, y: 6.06, code: "DH-C", name: "Ducto húmedo Central (llega de P2)", diameter: "BN 4\" · BG 2–3\" · AP/AC", status: "propuesto", note: "Mocheta acústica adosada a C5 (fuera del hueco de escalera). Recibe Baño Principal P2 y se une al Baño Social en P1." },
+      { id: "p1-n-dhse", kind: "stack-down", x: 7.82, y: 10.58, code: "DH-SE", name: "Ducto húmedo SE (llega de P3)", diameter: "BG 2\" · AP 1/2\"", status: "propuesto", note: "Pegado a columna C9 por fuera del muro Sur; descarga cocineta P3 hacia colector Patio Sur." },
+      { id: "p1-n-dhso", kind: "stack-down", x: 0.96, y: 11.32, code: "DH-SO", name: "Ducto reserva SO (futuro ½ baño P3)", diameter: "BN 4\" prev.", status: "previsto", note: "Previsión vertical en patio SO a 0.68 m de CR-P2; dejar tapón roscado listo en piso." },
+
+      // Bajantes pluviales independientes
+      { id: "p1-n-bp1", kind: "stack-down", x: 0.92, y: 2.08, code: "BP-1", name: "Bajante pluvial BP-1 (llega de P2/P3)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Baja junto a M1 y descarga a la cuneta Oeste junto al pilar P-O0." },
+      { id: "p1-n-bp2", kind: "stack-down", x: 0.92, y: 6.22, code: "BP-2", name: "Bajante pluvial BP-2 (llega de P3)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Baja junto a M2 y cruza bajo pórtico Y2 hasta la cuneta Oeste (P-O2)." },
+      { id: "p1-n-bp3", kind: "stack-down", x: 0.92, y: 10.42, code: "BP-3", name: "Bajante pluvial BP-3 (llega de P3)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Baja junto a M3' y cruza bajo pórtico Y3 hasta la cuneta Oeste (P-O3)." },
+
+      // Aparatos y sumideros P1
+      { id: "p1-n-freg", kind: "trap", x: 3.15, y: 10.15, code: "SF", name: "Fregadero cocina P1", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55–0.60 m", status: "propuesto", note: "Nuevo fregadero en mesón Sur con sifón y salida directa hacia trampa de grasa TG-1." },
+      { id: "p1-n-wc-soc", kind: "wc-point", x: 6.32, y: 7.98, code: "WC", name: "Inodoro Baño Social", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Bajo la escalera en L. Empalma por 'Y' a 45° al ramal Ø 4\" que sale de DH-C." },
+      { id: "p1-n-lav-soc", kind: "trap", x: 6.61, y: 7.49, code: "SL", name: "Lavamanos Baño Social", diameter: "AP 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Ubicado bajo la rampa ascendente de la escalera con sifón hacia rejilla/ramal." },
+      { id: "p1-n-rej-soc", kind: "drain", x: 6.68, y: 8.12, code: "RP", name: "Rejilla piso Baño Social", diameter: "Ø 2\" sifón", status: "propuesto", note: "Rejilla antiolores para lavado/mantenimiento del baño social." },
+      { id: "p1-n-lavadero", kind: "laundry", x: 0.57, y: 11.40, code: "LAV", name: "Lavadero exterior SO", diameter: "AP 1/2\" · AG 2\"", heightM: "h: 0.90 m", status: "existente", note: "Conservado en esquina Suroeste del patio, conectado a CR-P2." },
+      { id: "p1-n-lavadora", kind: "washer", x: 7.55, y: 11.20, code: "LVD", name: "Lavadora exterior SE", diameter: "AP 1/2\" · AG 2\"", heightM: "h: 1.05 m", status: "propuesto", note: "Punto de agua fría + desagüe con sifón de pie conectado al colector de Patio Sur." },
+      { id: "p1-n-rp-sur", kind: "patio-drain", x: 3.90, y: 11.25, code: "RS", name: "Rejilla Patio Sur", diameter: "Ø 2\"–3\"", status: "existente", note: "Sumidero existente en el retiro Sur; enlaza con colector hacia CR-P2." },
+    ],
+
+    summaryRows: [
+      { id: "p1-n-med", name: "Medidor / Acometida", spec: "Ø 3/4\"", net: "Potable" },
+      { id: "p1-n-llg", name: "Llave general + check", spec: "Ø 3/4\"", net: "Potable" },
+      { id: "p1-n-cis", name: "Cisterna + bomba", spec: "2.5 m³", net: "Potable" },
+      { id: "p1-n-cal", name: "Calefón exterior", spec: "Ø 1/2\"", net: "Caliente" },
+      { id: "p1-n-tg1", name: "Trampa de grasa TG-1", spec: "60×40 cm", net: "Grises" },
+      { id: "p1-n-dho", name: "Ducto DH-O", spec: "BN 4\" · BG", net: "Ducto" },
+      { id: "p1-n-dhc", name: "Ducto DH-C (C5)", spec: "BN 4\" · BG", net: "Ducto" },
+      { id: "p1-n-dhse", name: "Ducto DH-SE (C9)", spec: "BG 2\" · AP", net: "Ducto" },
+      { id: "p1-n-dhso", name: "Reserva DH-SO", spec: "BN 4\" prev.", net: "Previsto" },
+      { id: "p1-n-crp1", name: "Caja patio CR-P1", spec: "Cuadrada", net: "Negras" },
+      { id: "p1-n-crp2", name: "Caja patio CR-P2", spec: "Cuadrada", net: "Negras" },
+      { id: "p1-n-bp1", name: "Bajante pluvial BP-1", spec: "Ø 3\"", net: "Lluvias" },
+      { id: "p1-n-bp2", name: "Bajante pluvial BP-2", spec: "Ø 3\"", net: "Lluvias" },
+      { id: "p1-n-bp3", name: "Bajante pluvial BP-3", spec: "Ø 3\"", net: "Lluvias" },
+    ],
+
+    notes: [
+      "Proteger troncal AP (Ø 3/4\") y colector AN (Ø 4\") bajo la nueva cochera con funda/encamado antes de fundir losa.",
+      "Si apruebas ampliar el Comedor hasta x = 0.855, reubicar CR-P1 hacia el patio libre (ej. x = 0.45, y = 7.35) antes de fundir el piso.",
+      "La cisterna (~2.5 m³) en Patio Sur queda separada >3.9 m de CR-P1/CR-P2 y asegura presión estable hasta la 3.ª planta.",
+      "Los 3 bajantes pluviales (BP-1, BP-2, BP-3) descargan directo a cuneta Oeste sin mezclarse con la red de aguas negras.",
+      "Usar codos de 45° / 'Y' sanitarias y tapón de limpieza TL-1 en base de DH-C para mantenimiento fácil sin picar pisos.",
+    ],
+  },
+
+  p2: {
+    subtitle: "Baño Compartido → DH-O · Baño Principal (en suite) → DH-C + extracción · Paso DH-SE/DH-SO · Sumidero Balcón NO → BP-1",
+    kpis: [
+      { val: "2 baños", lbl: "Completos en P2" },
+      { val: "2 ductos", lbl: "DH-O · DH-C" },
+      { val: "Ø 2\" vent.", lbl: "Desplazada a muro O" },
+    ],
+
+    pipes: [
+      // --- AGUA POTABLE FRÍA ---
+      {
+        id: "p2-ap-compartido",
+        network: "potable",
+        routing: "empotrado",
+        name: "Distribución AP — Baño Compartido",
+        diameter: "Ø 3/4\" → 1/2\"",
+        material: "PVC / PPR presión",
+        status: "propuesto",
+        points: [
+          [2.28, 7.68],
+          [1.02, 7.68],
+          [1.02, 6.00],
+          [1.37, 6.00],
+        ],
+        branches: [
+          [[2.28, 7.68], [2.43, 7.45]],
+          [[1.43, 7.68], [1.43, 7.20]],
+        ],
+        label: { text: "AP Ø 1/2\"", x: 1.18, y: 6.72, rotate: -90 },
+        note: "Sale de montante MP-1 en DH-O empotrada en las paredes húmedas de 15 cm (Oeste y Sur), con llave de paso independiente del baño.",
+      },
+      {
+        id: "p2-ap-principal",
+        network: "potable",
+        routing: "empotrado",
+        name: "Distribución AP — Baño Principal",
+        diameter: "Ø 3/4\" → 1/2\"",
+        material: "PVC / PPR presión",
+        status: "propuesto",
+        points: [
+          [5.20, 6.06],
+          [7.43, 6.06],
+          [7.43, 5.95],
+        ],
+        branches: [
+          [[5.57, 6.06], [5.57, 5.80]],
+          [[6.51, 6.06], [6.51, 5.92]],
+        ],
+        label: { text: "AP Ø 1/2\" (llave corte)", x: 6.60, y: 6.26 },
+        note: "Desde montante MP-2 en DH-C recorre en línea recta empotrada en la pared húmeda de 15 cm (Sur del baño principal) alimentando tina/ducha, inodoro y lavamanos.",
+      },
+
+      // --- AGUA CALIENTE ---
+      {
+        id: "p2-ac-compartido",
+        network: "hotwater",
+        routing: "empotrado",
+        name: "Agua caliente — Baño Compartido",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "CPVC / PPR térmico",
+        status: "propuesto",
+        points: [
+          [2.28, 7.68],
+          [1.12, 7.68],
+          [1.12, 6.00],
+          [1.37, 6.00],
+        ],
+        branches: [
+          [[1.43, 7.68], [1.43, 7.20]],
+        ],
+        label: { text: "AC Ø 1/2\"", x: 1.72, y: 7.56 },
+        note: "Desde MC-1 empotrada en tabique húmedo de 15 cm alimenta ducha y lavamanos del baño compartido.",
+      },
+      {
+        id: "p2-ac-principal",
+        network: "hotwater",
+        routing: "empotrado",
+        name: "Agua caliente — Baño Principal",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "CPVC / PPR térmico",
+        status: "propuesto",
+        points: [
+          [5.20, 6.06],
+          [5.57, 5.80],
+          [7.43, 5.95],
+        ],
+        label: { text: "AC Ø 1/2\"", x: 6.02, y: 5.72 },
+        note: "Desde MC-2 empotrada en pared húmeda de 15 cm alimenta tina/ducha y lavamanos del baño principal.",
+      },
+
+      // --- AGUAS GRISES ---
+      {
+        id: "p2-ag-compartido",
+        network: "greywater",
+        routing: "cielo-raso",
+        name: "Aguas grises — Lavamanos y Ducha → DH-O",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [1.37, 6.00],
+          [1.43, 7.20],
+          [2.28, 7.68],
+        ],
+        label: { text: "AG Ø 2\" · S=2%", x: 1.68, y: 6.55, rotate: -90 },
+        note: "Recoge lavamanos y ducha con sifón individual colgada en cielo raso bajo losa P2 hacia la bajante BG-1 (Ø 2\"–3\") en DH-O.",
+      },
+      {
+        id: "p2-ag-principal",
+        network: "greywater",
+        routing: "cielo-raso",
+        name: "Aguas grises — Lavamanos y Tina → DH-C",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [7.43, 5.95],
+          [5.57, 5.80],
+          [5.20, 6.06],
+        ],
+        label: { text: "AG Ø 2\" · S=2%", x: 6.95, y: 5.66 },
+        note: "Línea recta E→O colgada en cielo raso sobre P1 (bajo muro Sur del baño principal) hacia la bajante BG-2 en DH-C.",
+      },
+
+      // --- AGUAS NEGRAS Y VENTILACIONES ---
+      {
+        id: "p2-an-compartido",
+        network: "blackwater",
+        routing: "cielo-raso",
+        name: "Inodoro Baño Compartido → DH-O (BN-1)",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [2.43, 7.45],
+          [2.28, 7.68],
+        ],
+        note: "Descarga muy corta (< 0.30 m) en entrepiso/cielo raso directo a la bajante principal BN-1 en DH-O.",
+      },
+      {
+        id: "p2-an-principal",
+        network: "blackwater",
+        routing: "cielo-raso",
+        name: "Inodoro Baño Principal → DH-C (BN-2)",
+        diameter: "Ø 4\" (110 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [6.51, 5.92],
+          [5.20, 6.06],
+        ],
+        label: { text: "AN Ø 4\" · S=2%", x: 5.85, y: 6.18 },
+        note: "Tramo recto de 1.32 m por entrepiso/cielo raso (sin atravesar el hueco de escalera ni rozar muros) hacia la bajante BN-2 en DH-C.",
+      },
+      {
+        id: "p2-vent-desvio-o",
+        network: "blackwater",
+        routing: "cielo-raso",
+        name: "Desvío ventilación VENT-1 por cielo raso → muro Oeste",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC ventilación",
+        status: "propuesto",
+        points: [
+          [2.28, 7.68],
+          [0.96, 7.72],
+        ],
+        label: { text: "VENT-1 Ø 2\" (en cielo)", x: 1.62, y: 7.90 },
+        note: "Evita que el tubo de ventilación salga en medio de la sala de 3.ª planta: se desvía por cielo raso de P2 hasta la pared húmeda Oeste (x=0.96, y=7.72).",
+      },
+
+      // --- AGUAS LLUVIAS ---
+      {
+        id: "p2-all-balcon",
+        network: "stormwater",
+        routing: "cielo-raso",
+        name: "Sumidero Balcón NO → Bajante BP-1",
+        diameter: "Ø 2\"–3\"",
+        material: "PVC lluvia · S = 2%",
+        status: "propuesto",
+        points: [
+          [1.15, 1.75],
+          [0.92, 2.08],
+        ],
+        note: "Drena el agua lluvia del balcón frontal NO bajo losa/cielo raso directo hacia la bajante pluvial BP-1 (evita charcos sobre la cochera).",
+      },
+    ],
+
+    wetWalls: [
+      {
+        id: "p2-ww-bano-princ",
+        x: 5.12, y: 6.02, w: 2.82, h: 0.15,
+        label: "Pared húmeda 15 cm · Baño Principal",
+        shortLabel: "15 cm",
+        note: "Tabique liviano con doble perfil (15 cm) para ocultar AP/AC Ø 1/2\" de tina, inodoro y lavamanos y salidas Ø 2\" hacia DH-C.",
+      },
+      {
+        id: "p2-ww-bano-comp-o",
+        x: 0.90, y: 5.74, w: 0.15, h: 2.06,
+        label: "Pared húmeda 15 cm · Baño Comp. (Oeste)",
+        shortLabel: "15 cm",
+        note: "Tabique de 15 cm para alojar AP/AC del lavamanos, mezcladora de ducha (1.10 / 2.05 m) y la subida de ventilación V1 Ø 2\".",
+      },
+      {
+        id: "p2-ww-bano-comp-s",
+        x: 0.90, y: 7.65, w: 1.95, h: 0.15,
+        label: "Pared húmeda 15 cm · Baño Comp. (Sur)",
+        shortLabel: "15 cm",
+        note: "Tabique de 15 cm que conecta AP/AC, entrada al ducto DH-O y desvío de ventilación V1.",
+      },
+    ],
+
+    nodes: [
+      // Ductos principales
+      { id: "p2-n-dho", kind: "shaft", x: 2.28, y: 7.68, code: "DH-O", name: "Ducto húmedo Oeste (BN-1 · BG-1 · MP-1 · MC-1)", diameter: "4\" / 2-3\" / AP / AC", status: "propuesto", note: "Baja directo detrás del inodoro del baño compartido hasta CR-P1 en P1." },
+      { id: "p2-n-vent1", kind: "vent", x: 0.96, y: 7.72, code: "V1", name: "Ventilación VENT-1 (sube a P3)", diameter: "Ø 2\" PVC", status: "propuesto", note: "Sube pegada al muro Oeste hasta sobrepasar la cubierta de 3.ª planta." },
+      { id: "p2-n-dhc", kind: "shaft", x: 5.20, y: 6.06, code: "DH-C", name: "Ducto húmedo Central (BN-2 · BG-2 · MP-2 · MC-2 + V2/Ext.)", diameter: "4\" / 2-3\" / Extracción", status: "propuesto", note: "Esquina SO del baño principal (junto a C5). Incluye ventilación sanitaria Ø 2\" y ducto extractor de aire del baño sin ventana." },
+      { id: "p2-n-dhse", kind: "stack-down", x: 7.82, y: 10.58, code: "DH-SE", name: "Paso vertical DH-SE (viene de cocineta P3)", diameter: "BG 2\" · AP 1/2\"", status: "propuesto", note: "Mocheta compacta pegada a columna C9 en muro Este del Dormitorio 4 (sin afectar paso ni cama)." },
+      { id: "p2-n-dhso", kind: "stack-down", x: 0.96, y: 11.32, code: "DH-SO", name: "Paso reserva DH-SO (futuro ½ baño P3)", diameter: "BN 4\" prev.", status: "previsto", note: "Esquina SO del Dormitorio 3, totalmente libre respecto a la cama (inicia en x=1.18)." },
+
+      // Bajantes pluviales de paso
+      { id: "p2-n-bp1", kind: "stack-down", x: 0.92, y: 2.08, code: "BP-1", name: "Bajante pluvial BP-1 (recibe balcón NO)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Adosada a columna metálica M1; recibe agua de cubierta P3 y balcón NO." },
+      { id: "p2-n-bp2", kind: "stack-down", x: 0.92, y: 6.22, code: "BP-2", name: "Bajante pluvial BP-2 (paso vertical)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Adosada a columna metálica M2 hacia P1." },
+      { id: "p2-n-bp3", kind: "stack-down", x: 0.92, y: 10.42, code: "BP-3", name: "Bajante pluvial BP-3 (paso vertical)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Adosada a columna metálica M3' hacia P1." },
+
+      // Aparatos Baño Compartido
+      { id: "p2-n-lav-c", kind: "trap", x: 1.37, y: 6.00, code: "SL", name: "Lavamanos Baño Compartido", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Con sifón hacia línea principal de aguas grises." },
+      { id: "p2-n-ducha-c", kind: "drain", x: 1.43, y: 7.20, code: "SD", name: "Ducha Baño Compartido", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "llave 1.10 m · regadera 2.05 m", status: "propuesto", note: "Prever pendiente de piso ≥1.5% y sifón antiolores." },
+      { id: "p2-n-wc-c", kind: "wc-point", x: 2.43, y: 7.45, code: "WC", name: "Inodoro Baño Compartido", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Pegado a DH-O para descarga vertical inmediata sin codos innecesarios." },
+
+      // Aparatos Baño Principal
+      { id: "p2-n-tina-p", kind: "drain", x: 5.57, y: 5.80, code: "TD", name: "Tina / Ducha Baño Principal", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "llave 1.10 m · regadera 2.05 m", status: "propuesto", note: "Cerca de DH-C; usar tubería silenciosa o aislamiento acústico en mocheta." },
+      { id: "p2-n-wc-p", kind: "wc-point", x: 6.51, y: 5.92, code: "WC", name: "Inodoro Baño Principal", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Descarga en línea recta E→O hacia BN-2 en DH-C." },
+      { id: "p2-n-lav-p", kind: "trap", x: 7.43, y: 5.95, code: "SL", name: "Lavamanos Baño Principal", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Alineado en muro Sur del baño en suite." },
+
+      // Sumidero balcón
+      { id: "p2-n-balcon", kind: "storm-drain", x: 1.15, y: 1.75, code: "SB", name: "Sumidero Balcón NO", diameter: "Ø 2\"–3\"", status: "propuesto", note: "Desagüe pluvial independiente con rejilla de bronce/inox y pendiente de 1.5% hacia el Oeste." },
+    ],
+
+    summaryRows: [
+      { id: "p2-n-dho", name: "Ducto DH-O (Comp.)", spec: "4\" + BG + AP/AC", net: "Ducto" },
+      { id: "p2-n-dhc", name: "Ducto DH-C (Princ.)", spec: "4\" + Ext.", net: "Ducto" },
+      { id: "p2-n-vent1", name: "Ventilación V1 (Oeste)", spec: "Ø 2\"", net: "Negras" },
+      { id: "p2-n-wc-c", name: "Inodoro Compartido", spec: "Ø 4\"", net: "Negras" },
+      { id: "p2-n-ducha-c", name: "Ducha Compartido", spec: "Ø 2\"", net: "Grises" },
+      { id: "p2-n-lav-c", name: "Lavamanos Comp.", spec: "Ø 2\"", net: "Grises" },
+      { id: "p2-n-wc-p", name: "Inodoro Principal", spec: "Ø 4\"", net: "Negras" },
+      { id: "p2-n-tina-p", name: "Tina / Ducha Princ.", spec: "Ø 2\"", net: "Grises" },
+      { id: "p2-n-lav-p", name: "Lavamanos Princ.", spec: "Ø 2\"", net: "Grises" },
+      { id: "p2-n-balcon", name: "Sumidero Balcón NO", spec: "Ø 2\"–3\"", net: "Lluvias" },
+      { id: "p2-n-dhse", name: "Paso DH-SE (C9)", spec: "BG 2\" · AP", net: "Ducto" },
+      { id: "p2-n-dhso", name: "Paso reserva DH-SO", spec: "BN 4\" prev.", net: "Previsto" },
+    ],
+
+    notes: [
+      "Ambos baños incluyen llave de corte local independiente para aislar reparaciones sin dejar sin agua toda la casa.",
+      "El Baño Principal (en suite) no tiene ventana: el ducto DH-C incorpora extracción mecánica forzada (Ø 4\"–6\") hacia cubierta.",
+      "La ventilación VENT-1 de DH-O se desvía por el cielo raso de P2 hasta x=0.96 para no invadir la sala abierta de 3.ª planta.",
+      "En estructura metálica liviana, prever pases/camisas en vigas o piso falso (15–18 cm) para mantener pendiente de 2% en Ø 4\".",
+      "Aislar acústicamente las bajantes BN-1 y BN-2 con lana mineral/foamy para evitar ruido de descargas en P1.",
+    ],
+  },
+
+  p3: {
+    subtitle: "Cocineta SE → DH-SE · Canaleta Oeste cubierta → BP-1/BP-2/BP-3 · Ventilaciones V1/V2 + extracción · Previsión ½ baño → DH-SO",
+    kpis: [
+      { val: "1 cocineta", lbl: "Descarga DH-SE" },
+      { val: "3 bajantes", lbl: "Canaleta Oeste" },
+      { val: "½ baño", lbl: "Previsión SO" },
+    ],
+
+    pipes: [
+      // --- AGUA POTABLE FRÍA ---
+      {
+        id: "p3-ap-cocineta",
+        network: "potable",
+        routing: "empotrado",
+        name: "Agua fría — Cocineta SE (desde MP-3)",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "PVC / PPR presión",
+        status: "propuesto",
+        points: [
+          [7.82, 10.58],
+          [7.82, 11.05],
+          [7.35, 11.05],
+        ],
+        label: { text: "AP Ø 1/2\"", x: 7.56, y: 10.88 },
+        note: "Alimentación empotrada en respaldo de 15 cm desde el montante MP-3 (presionada por cisterna P1). Colocar llave angular bajo el lavaplatos.",
+      },
+      {
+        id: "p3-ap-futuro",
+        network: "potable",
+        routing: "empotrado",
+        name: "Previsión agua fría — Futuro ½ baño SO",
+        diameter: "Ø 1/2\" (20 mm)",
+        material: "PVC presión (tapón)",
+        status: "previsto",
+        points: [
+          [0.96, 11.32],
+          [1.45, 11.32],
+          [1.45, 11.05],
+          [2.35, 11.05],
+        ],
+        label: { text: "AP prev. Ø 1/2\"", x: 1.92, y: 11.22 },
+        note: "Derivación futura empotrada en tabique liviano desde DH-SO cuando se habilite el medio baño social en 3.ª planta.",
+      },
+
+      // --- AGUAS GRISES ---
+      {
+        id: "p3-ag-cocineta",
+        network: "greywater",
+        routing: "cielo-raso",
+        name: "Desagüe Cocineta SE → DH-SE (BG-3)",
+        diameter: "Ø 2\" (50 mm)",
+        material: "PVC sanitario · S = 2%",
+        status: "propuesto",
+        points: [
+          [6.35, 10.50],
+          [7.35, 11.05],
+          [7.82, 10.58],
+        ],
+        label: { text: "AG Ø 2\" · S=2%", x: 6.72, y: 10.52 },
+        note: "Lavaplatos con sifón y rejilla de piso de la cocineta colgados en entrepiso/cielo raso hacia la bajante BG-3 pegada a columna C9.",
+      },
+
+      // --- AGUAS NEGRAS (RESERVA FUTURA) ---
+      {
+        id: "p3-an-futuro",
+        network: "blackwater",
+        routing: "cielo-raso",
+        name: "Previsión desagües — Futuro ½ baño SO",
+        diameter: "Ø 4\" (WC) · Ø 2\" (lav.)",
+        material: "PVC sanitario (tapón)",
+        status: "previsto",
+        points: [
+          [2.35, 11.05],
+          [1.45, 11.05],
+          [0.96, 11.32],
+        ],
+        label: { text: "AN prev. Ø 4\"", x: 1.75, y: 10.88 },
+        note: "Dejar previstos los pases de losa en el eje DH-SO (x=0.96, y=11.32) con tapón hermético si aún no se construye el ½ baño.",
+      },
+
+      // --- AGUAS LLUVIAS (CANALETA OESTE CUBIERTA) ---
+      {
+        id: "p3-all-canaleta",
+        network: "stormwater",
+        routing: "exterior",
+        name: "Canaleta perimetral Oeste de cubierta → BP-1/2/3",
+        diameter: "Canal 15×12 cm · S = 1%",
+        material: "Aluzinc / PVC pluvial",
+        status: "propuesto",
+        points: [
+          [0.85, 1.35],
+          [0.85, 11.45],
+        ],
+        label: { text: "Canaleta Oeste · S=1% (cubierta)", x: 0.65, y: 4.15, rotate: -90 },
+        note: "Pendiente suave de cubierta metálica hacia el Oeste recogida por una canaleta exterior continua conectada a las 3 bajantes BP-1, BP-2 y BP-3.",
+      },
+    ],
+
+    wetWalls: [
+      {
+        id: "p3-ww-cocineta",
+        x: 5.30, y: 11.26, w: 2.55, h: 0.15,
+        label: "Respaldo 15 cm · Cocineta SE",
+        shortLabel: "15 cm",
+        note: "Murete/tabique sanitario de 15 cm tras el mesón para alojar AP Ø 1/2\" y descarga Ø 2\" del lavaplatos rumbo a DH-SE.",
+      },
+    ],
+
+    nodes: [
+      // Cocineta SE
+      { id: "p3-n-dhse", kind: "stack-down", x: 7.82, y: 10.58, code: "DH-SE", name: "Ducto húmedo SE (BG-3 · MP-3)", diameter: "BG 2\" · AP 1/2\"", status: "propuesto", note: "Arranca aquí y baja junto a columna C9 hasta el colector de Patio Sur en P1." },
+      { id: "p3-n-lavaplatos", kind: "trap", x: 7.35, y: 11.05, code: "LP", name: "Lavaplatos Cocineta SE", diameter: "AP 1/2\" · AG 2\"", heightM: "h: 0.55–0.60 m", status: "propuesto", note: "Equipar con canastilla y trampa sifónica accesible bajo el mesón." },
+      { id: "p3-n-rej-coc", kind: "drain", x: 6.35, y: 10.50, code: "RC", name: "Rejilla piso Cocineta", diameter: "Ø 2\" sifón", status: "propuesto", note: "Rejilla para lavado y prevención de derrames en terraza/cocineta." },
+
+      // Ventilaciones que terminan en cubierta
+      { id: "p3-n-vent1", kind: "vent", x: 0.96, y: 7.72, code: "V1", name: "Remate ventilación V1 (DH-O)", diameter: "Ø 2\" + sombrero", status: "propuesto", note: "Sube pegada al muro Oeste (sin estorbar la sala social) y sobresale ≥0.40 m sobre cubierta metálica." },
+      { id: "p3-n-vent2", kind: "vent", x: 5.20, y: 6.06, code: "V2", name: "Ventilación V2 + Extracción Baño Princ.", diameter: "Ø 2\" + Ø 4–6\" ext.", status: "propuesto", note: "Remata en cubierta con sombrero ventilado pegado al eje de columna C5." },
+
+      // Previsión futuro ½ baño
+      { id: "p3-n-dhso", kind: "stack-down", x: 0.96, y: 11.32, code: "DH-SO", name: "Ducto reserva SO (futuro ½ baño)", diameter: "BN 4\" · AP 1/2\" prev.", status: "previsto", note: "Ubicado en esquina SO dentro de la zona punteada. Incluye ventilación prevista V3 Ø 2\"." },
+      { id: "p3-n-fut-wc", kind: "wc-point", x: 1.45, y: 11.05, code: "WC*", name: "Inodoro previsto (futuro ½ baño)", diameter: "Ø 4\" prev.", heightM: "h: 0.20 m", status: "previsto", note: "Punto de descarga reservado para futura ampliación." },
+      { id: "p3-n-fut-lav", kind: "trap", x: 2.35, y: 11.05, code: "SL*", name: "Lavamanos previsto (futuro ½ baño)", diameter: "Ø 2\" prev.", heightM: "h: 0.55 m", status: "previsto", note: "Punto previsto junto al tabique Este del futuro medio baño." },
+
+      // Bajantes pluviales
+      { id: "p3-n-bp1", kind: "storm-drain", x: 0.92, y: 2.08, code: "BP-1", name: "Emboquille pluvial BP-1", diameter: "Ø 3\" PVC", status: "propuesto", note: "Recibe el tercio Norte de la canaleta Oeste." },
+      { id: "p3-n-bp2", kind: "storm-drain", x: 0.92, y: 6.22, code: "BP-2", name: "Emboquille pluvial BP-2", diameter: "Ø 3\" PVC", status: "propuesto", note: "Recibe el tercio central de la canaleta Oeste." },
+      { id: "p3-n-bp3", kind: "storm-drain", x: 0.92, y: 10.42, code: "BP-3", name: "Emboquille pluvial BP-3", diameter: "Ø 3\" PVC", status: "propuesto", note: "Recibe el tercio Sur de la canaleta Oeste." },
+    ],
+
+    summaryRows: [
+      { id: "p3-n-dhse", name: "Ducto DH-SE (inicio)", spec: "BG 2\" · AP", net: "Ducto" },
+      { id: "p3-n-lavaplatos", name: "Lavaplatos Cocineta", spec: "1/2\" · 2\"", net: "Grises" },
+      { id: "p3-n-rej-coc", name: "Rejilla Cocineta", spec: "Ø 2\"", net: "Grises" },
+      { id: "p3-n-vent1", name: "Remate V1 (muro O)", spec: "Ø 2\"", net: "Negras" },
+      { id: "p3-n-vent2", name: "V2 + Extracción P2", spec: "Ø 2\" + 4–6\"", net: "Negras" },
+      { id: "p3-n-dhso", name: "Reserva DH-SO", spec: "BN 4\" prev.", net: "Previsto" },
+      { id: "p3-n-fut-wc", name: "Inodoro previsto*", spec: "Ø 4\" prev.", net: "Previsto" },
+      { id: "p3-n-fut-lav", name: "Lavamanos previsto*", spec: "Ø 2\" prev.", net: "Previsto" },
+      { id: "p3-n-bp1", name: "Pluvial BP-1", spec: "Ø 3\"", net: "Lluvias" },
+      { id: "p3-n-bp2", name: "Pluvial BP-2", spec: "Ø 3\"", net: "Lluvias" },
+      { id: "p3-n-bp3", name: "Pluvial BP-3", spec: "Ø 3\"", net: "Lluvias" },
+    ],
+
+    notes: [
+      "Cubierta metálica con caída continua al Oeste hacia canaleta perimetral de 15×12 cm y 3 bajantes (BP-1, BP-2, BP-3).",
+      "Si el área de gimnasio requiere toma de agua/bebedero, se puede derivar fácilmente un punto Ø 1/2\" pegado al ducto DH-C (x=5.20).",
+      "La ventilación V1 y V2 + extracción del baño principal P2 deben sobresalir ≥0.40 m sobre cubierta con sombreros anti-lluvia.",
+      "Dejar encamado/mocheta y tapones en DH-SO permite construir el futuro ½ baño en 3.ª planta sin romper pisos de P2 ni P1.",
+      "Rejillas con malla desmontable en los 3 emboquilles pluviales para evitar taponamiento por hojas.",
+    ],
+  },
+};
+
+</script>
+<script>
+/**
  * Renderizador SVG modular para el Prototipo Propuesto (3 plantas).
  * Expone window.CasaPlan.COORDS (compatible con pan-zoom.js, measure-tool.js y coord-picker.js)
  * y window.CasaPlan.renderPrototipoFloor.
@@ -3007,8 +4956,58 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     }
   }
 
-  function drawColumns(root, columns, callbacks) {
+  function drawBeams(structGroup, beams, callbacks) {
+    for (const b of beams || []) {
+      const grp = el("g", { class: "symbol-item" }, structGroup);
+      const x1 = tx(b.x1);
+      const y1 = ty(b.y1);
+      const x2 = tx(b.x2);
+      const y2 = ty(b.y2);
+
+      // Hitbox transparente para clic cómodo
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "transparent", "stroke-width": 11, "stroke-linecap": "round",
+      }, grp);
+
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "#0284c7", "stroke-width": 3.2, "stroke-linecap": "round", opacity: 0.82,
+      }, grp);
+
+      if (b.shortLabel) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const isVert = Math.abs(y2 - y1) > Math.abs(x2 - x1);
+        const lbl = el("text", {
+          x: isVert ? mx - 7 : mx,
+          y: isVert ? my : my - 6,
+          fill: "#0369a1", "font-size": 7.9, "font-weight": 800,
+          "text-anchor": "middle", "pointer-events": "none",
+          transform: isVert ? `rotate(-90 ${mx - 7} ${my})` : "",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.95)", "stroke-width": 3, "stroke-linejoin": "round",
+        }, grp);
+        lbl.textContent = b.shortLabel;
+      }
+
+      wireInteractive(
+        grp,
+        {
+          id: b.id,
+          category: "Estructura · Viga aprobada",
+          badgeColor: "#0284c7",
+          name: b.label,
+          dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
+          note: b.note,
+        },
+        callbacks
+      );
+    }
+  }
+
+  function drawColumns(root, columns, beams, callbacks) {
     const g = el("g", { id: "layer-structure" }, root);
+    drawBeams(g, beams, callbacks);
     const size = 13;
     for (const c of columns || []) {
       const grp = el("g", { class: "symbol-item" }, g);
@@ -3215,6 +5214,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
 
   window.CasaPlan = window.CasaPlan || {};
   window.CasaPlan.COORDS = { SCALE, PAD_X, PAD_Y, tx, ty, toMeters };
+  window.CasaPlan.svgUtils = { el, addTitle, wireInteractive };
   window.CasaPlan.renderPrototipoFloor = function renderPrototipoFloor(svgEl, data, callbacks = {}) {
     const floorRoot = ensureShell(svgEl, data.lot);
     floorRoot.innerHTML = "";
@@ -3229,7 +5229,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     drawWalls(floorRoot, data.walls);
     drawOpenings(floorRoot, data.openings, callbacks);
     drawOfficialCadastreShadow(floorRoot, data.officialCadastre, callbacks);
-    drawColumns(floorRoot, data.columns, callbacks);
+    drawColumns(floorRoot, data.columns, data.beams, callbacks);
     drawExteriorObjects(floorRoot, data.exteriorObjects, callbacks);
     drawDimensions(floorRoot, data.dimensions);
     drawAnnotations(floorRoot, data.lot);
@@ -3513,6 +5513,874 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
 </script>
 <script>
 /**
+ * Renderizador SVG modular de la capa "Propuestas IA" (#layer-proposals).
+ * Dibuja zonas, vigas, pilares y marcadores propuestos sobre el plano sin alterar
+ * las capas base del prototipo. Permite alternar estilos de borrador aprobado
+ * (magenta/púrpura ↔ verde esmeralda) sin re-renderizar toda la planta.
+ *
+ * Expone:
+ *   - window.CasaPlan.renderPropuestasLayer
+ *   - window.CasaPlan.syncProposalDraftStyles
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const PALETTE = {
+    pending: { stroke: "#db2777", fill: "#fce7f3", text: "#9d174d", beamDash: "7 4", colDash: "" },
+    optional: { stroke: "#a21caf", fill: "#f3e8ff", text: "#701a75", beamDash: "4 4", colDash: "3 2" },
+    approved: { stroke: "#059669", fill: "#d1fae5", text: "#065f46", beamDash: "", colDash: "" },
+  };
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== "" && v !== null && v !== undefined) {
+        node.setAttribute(k, v);
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function addTitle(node, text) {
+    if (!text) return;
+    const t = el("title", {}, node);
+    t.textContent = text;
+  }
+
+  function wireInteractive(node, item, callbacks = {}) {
+    const { onHoverItem, onSelectItem } = callbacks;
+    node.classList.add("interactive-item");
+    node.setAttribute("data-item-id", item.id);
+    addTitle(node, item.name);
+    node.addEventListener("mouseenter", () => onHoverItem && onHoverItem(item));
+    node.addEventListener("mouseleave", () => onHoverItem && onHoverItem(null));
+    node.addEventListener("click", (e) => {
+      if (e.defaultPrevented) return;
+      e.stopPropagation();
+      if (onSelectItem) onSelectItem(item);
+    });
+  }
+
+  function getVisualState(status, isApproved) {
+    if (isApproved) return PALETTE.approved;
+    return status === "optional" ? PALETTE.optional : PALETTE.pending;
+  }
+
+  function ensureProposalDefs(svgEl) {
+    const defs = svgEl.querySelector("defs");
+    if (!defs) return;
+
+    if (!defs.querySelector("#proposal-zone-hatch")) {
+      const pat = el("pattern", {
+        id: "proposal-zone-hatch", width: 9, height: 9,
+        patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+      }, defs);
+      el("rect", { width: 9, height: 9, fill: "#db2777", "fill-opacity": 0.06 }, pat);
+      el("line", { x1: 0, y1: 0, x2: 0, y2: 9, stroke: "#db2777", "stroke-opacity": 0.22, "stroke-width": 1.3 }, pat);
+    }
+
+    if (!defs.querySelector("#proposal-zone-approved-hatch")) {
+      const pat = el("pattern", {
+        id: "proposal-zone-approved-hatch", width: 9, height: 9,
+        patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)",
+      }, defs);
+      el("rect", { width: 9, height: 9, fill: "#059669", "fill-opacity": 0.08 }, pat);
+      el("line", { x1: 0, y1: 0, x2: 0, y2: 9, stroke: "#059669", "stroke-opacity": 0.24, "stroke-width": 1.3 }, pat);
+    }
+  }
+
+  function applyNodeStyle(node, approvedSet) {
+    const id = node.getAttribute("data-item-id");
+    const kind = node.getAttribute("data-prop-kind");
+    const status = node.getAttribute("data-prop-status") || "pending";
+    const isApproved = approvedSet && approvedSet.has(id);
+    const pal = getVisualState(status, isApproved);
+
+    node.classList.toggle("is-approved-draft", !!isApproved);
+
+    if (kind === "zone") {
+      const rect = node.querySelector(".prop-zone-rect");
+      const wall = node.querySelector(".prop-zone-wall");
+      const lbl = node.querySelector(".prop-zone-lbl");
+      if (rect) {
+        rect.setAttribute("fill", isApproved ? "url(#proposal-zone-approved-hatch)" : "url(#proposal-zone-hatch)");
+        rect.setAttribute("stroke", pal.stroke);
+      }
+      if (wall) wall.setAttribute("stroke", pal.stroke);
+      if (lbl) lbl.setAttribute("fill", pal.text);
+    } else if (kind === "beam") {
+      const line = node.querySelector(".prop-beam-line");
+      const lbl = node.querySelector(".prop-beam-lbl");
+      if (line) {
+        line.setAttribute("stroke", pal.stroke);
+        if (pal.beamDash) line.setAttribute("stroke-dasharray", pal.beamDash);
+        else line.removeAttribute("stroke-dasharray");
+      }
+      if (lbl) lbl.setAttribute("fill", pal.text);
+    } else if (kind === "column") {
+      const halo = node.querySelector(".prop-col-halo");
+      const rect = node.querySelector(".prop-col-rect");
+      const lbl = node.querySelector(".prop-col-lbl");
+      if (halo) halo.setAttribute("stroke", pal.stroke);
+      if (rect) {
+        rect.setAttribute("fill", pal.fill);
+        rect.setAttribute("stroke", pal.stroke);
+        if (pal.colDash) rect.setAttribute("stroke-dasharray", pal.colDash);
+        else rect.removeAttribute("stroke-dasharray");
+      }
+      if (lbl) lbl.setAttribute("fill", pal.text);
+    } else if (kind === "marker") {
+      const dot = node.querySelector(".prop-marker-dot");
+      const pill = node.querySelector(".prop-marker-pill");
+      const lbl = node.querySelector(".prop-marker-lbl");
+      if (dot) dot.setAttribute("fill", pal.stroke);
+      if (pill) {
+        pill.setAttribute("fill", pal.fill);
+        pill.setAttribute("stroke", pal.stroke);
+      }
+      if (lbl) lbl.setAttribute("fill", pal.text);
+    }
+  }
+
+  function syncProposalDraftStyles(svgEl, approvedSet) {
+    if (!svgEl) return;
+    svgEl.querySelectorAll("#layer-proposals [data-prop-kind]").forEach((node) => {
+      applyNodeStyle(node, approvedSet);
+    });
+  }
+
+  function renderPropuestasLayer(floorRoot, floorProposals, callbacks = {}, approvedSet = new Set()) {
+    const { SCALE, tx, ty } = window.CasaPlan.COORDS;
+    if (!floorRoot) return;
+
+    const svgEl = floorRoot.ownerSVGElement;
+    if (svgEl) ensureProposalDefs(svgEl);
+
+    const oldLayer = floorRoot.querySelector("#layer-proposals");
+    if (oldLayer) oldLayer.remove();
+
+    const g = el("g", { id: "layer-proposals" });
+    const data = floorProposals || { zones: [], beams: [], columns: [], markers: [] };
+
+    // 1. Zonas (debajo de vigas y pilares)
+    for (const z of data.zones || []) {
+      const grp = el("g", {
+        class: "symbol-item prop-item",
+        "data-prop-kind": "zone",
+        "data-prop-status": z.status || "pending",
+      }, g);
+
+      const x = tx(z.x);
+      const y = ty(z.y);
+      const w = z.w * SCALE;
+      const h = z.h * SCALE;
+
+      el("rect", {
+        class: "prop-zone-rect",
+        x, y, width: w, height: h, rx: 4,
+        fill: "url(#proposal-zone-hatch)",
+        stroke: "#db2777",
+        "stroke-width": 1.6,
+        "stroke-dasharray": "6 4",
+      }, grp);
+
+      if (z.wallOutline && z.wallOutline.length >= 2) {
+        const pts = z.wallOutline.map((p) => `${tx(p[0])},${ty(p[1])}`).join(" ");
+        el("polyline", {
+          class: "prop-zone-wall",
+          points: pts,
+          fill: "none",
+          stroke: "#db2777",
+          "stroke-width": 5,
+          "stroke-linejoin": "round",
+          "stroke-linecap": "round",
+          opacity: 0.9,
+          "pointer-events": "none",
+        }, grp);
+      }
+
+      const lbl = el("text", {
+        class: "prop-zone-lbl",
+        x: x + w / 2,
+        y: y + 15,
+        fill: "#9d174d",
+        "font-size": 8.2,
+        "font-weight": 800,
+        "text-anchor": "middle",
+        "pointer-events": "none",
+        "paint-order": "stroke",
+        stroke: "rgba(255,255,255,0.92)",
+        "stroke-width": 2.8,
+      }, grp);
+      lbl.textContent = z.shortLabel || z.label;
+
+      applyNodeStyle(grp, approvedSet);
+      wireInteractive(
+        grp,
+        {
+          id: z.id,
+          category: z.status === "optional" ? "Propuesta IA · Opcional" : "Propuesta IA · Zona",
+          badgeColor: z.status === "optional" ? "#a21caf" : "#db2777",
+          name: z.label,
+          dimensions: `${z.w.toFixed(2)} m × ${z.h.toFixed(2)} m`,
+          note: z.note,
+        },
+        callbacks
+      );
+    }
+
+    // 2. Vigas (área de clic ancha + línea estructural + etiqueta media)
+    for (const b of data.beams || []) {
+      const grp = el("g", {
+        class: "symbol-item prop-item",
+        "data-prop-kind": "beam",
+        "data-prop-status": b.status || "pending",
+      }, g);
+
+      const x1 = tx(b.x1);
+      const y1 = ty(b.y1);
+      const x2 = tx(b.x2);
+      const y2 = ty(b.y2);
+
+      // Hitbox invisible para selección cómoda
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "transparent",
+        "stroke-width": 12,
+        "stroke-linecap": "round",
+      }, grp);
+
+      el("line", {
+        class: "prop-beam-line",
+        x1, y1, x2, y2,
+        stroke: "#db2777",
+        "stroke-width": 3.4,
+        "stroke-linecap": "round",
+        "stroke-dasharray": "7 4",
+        opacity: 0.9,
+      }, grp);
+
+      if (b.shortLabel) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const isVert = Math.abs(y2 - y1) > Math.abs(x2 - x1);
+        const lbl = el("text", {
+          class: "prop-beam-lbl",
+          x: isVert ? mx - 7 : mx,
+          y: isVert ? my : my - 6,
+          fill: "#9d174d",
+          "font-size": 7.7,
+          "font-weight": 800,
+          "text-anchor": "middle",
+          "pointer-events": "none",
+          transform: isVert ? `rotate(-90 ${mx - 7} ${my})` : "",
+          "paint-order": "stroke",
+          stroke: "rgba(255,255,255,0.95)",
+          "stroke-width": 3,
+          "stroke-linejoin": "round",
+        }, grp);
+        lbl.textContent = b.shortLabel;
+      }
+
+      applyNodeStyle(grp, approvedSet);
+      wireInteractive(
+        grp,
+        {
+          id: b.id,
+          category: b.status === "optional" ? "Propuesta IA · Viga opcional" : "Propuesta IA · Viga",
+          badgeColor: b.status === "optional" ? "#a21caf" : "#db2777",
+          name: b.label,
+          dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
+          note: b.note,
+        },
+        callbacks
+      );
+    }
+
+    // 3. Columnas / pilares propuestos
+    const colSize = 14;
+    for (const c of data.columns || []) {
+      const grp = el("g", {
+        class: "symbol-item prop-item",
+        "data-prop-kind": "column",
+        "data-prop-status": c.status || "pending",
+      }, g);
+
+      const cx = tx(c.x);
+      const cy = ty(c.y);
+
+      el("circle", {
+        class: "prop-col-halo",
+        cx, cy, r: 12,
+        fill: "none",
+        stroke: "#db2777",
+        "stroke-width": 1.3,
+        opacity: 0.45,
+      }, grp);
+
+      el("rect", {
+        class: "prop-col-rect",
+        x: cx - colSize / 2,
+        y: cy - colSize / 2,
+        width: colSize,
+        height: colSize,
+        rx: 2,
+        fill: "#fce7f3",
+        stroke: "#db2777",
+        "stroke-width": 2,
+      }, grp);
+
+      if (c.shortLabel) {
+        const suffix = c.status === "optional" ? " (opc.)" : "";
+        const lbl = el("text", {
+          class: "prop-col-lbl",
+          x: cx + 11,
+          y: cy + 3,
+          fill: "#9d174d",
+          "font-size": 8.2,
+          "font-weight": 800,
+          "paint-order": "stroke",
+          stroke: "rgba(255,255,255,0.95)",
+          "stroke-width": 3,
+          "pointer-events": "none",
+        }, grp);
+        lbl.textContent = `${c.shortLabel}${suffix}`;
+      }
+
+      applyNodeStyle(grp, approvedSet);
+      wireInteractive(
+        grp,
+        {
+          id: c.id,
+          category: c.status === "optional" ? "Propuesta IA · Pilar opcional" : "Propuesta IA · Pilar",
+          badgeColor: c.status === "optional" ? "#a21caf" : "#db2777",
+          name: c.label,
+          dimensions: `Eje: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
+          note: c.note,
+        },
+        callbacks
+      );
+    }
+
+    // 4. Marcadores / notas puntuales
+    for (const m of data.markers || []) {
+      const grp = el("g", {
+        class: "symbol-item prop-item",
+        "data-prop-kind": "marker",
+        "data-prop-status": m.status || "pending",
+      }, g);
+
+      const cx = tx(m.x);
+      const cy = ty(m.y);
+      const text = m.shortLabel || "Nota";
+      const pillW = Math.max(46, text.length * 5.6 + 12);
+
+      el("circle", {
+        class: "prop-marker-dot",
+        cx, cy, r: 4.5,
+        fill: "#db2777",
+        stroke: "#ffffff",
+        "stroke-width": 1.4,
+      }, grp);
+
+      el("rect", {
+        class: "prop-marker-pill",
+        x: cx + 7, y: cy - 8.5,
+        width: pillW, height: 16, rx: 4,
+        fill: "#fce7f3",
+        stroke: "#db2777",
+        "stroke-width": 1.3,
+      }, grp);
+
+      const lbl = el("text", {
+        class: "prop-marker-lbl",
+        x: cx + 7 + pillW / 2,
+        y: cy + 2.5,
+        fill: "#9d174d",
+        "font-size": 7.5,
+        "font-weight": 800,
+        "text-anchor": "middle",
+        "pointer-events": "none",
+      }, grp);
+      lbl.textContent = text;
+
+      applyNodeStyle(grp, approvedSet);
+      wireInteractive(
+        grp,
+        {
+          id: m.id,
+          category: m.status === "optional" ? "Propuesta IA · Nota opcional" : "Propuesta IA · Nota",
+          badgeColor: m.status === "optional" ? "#a21caf" : "#db2777",
+          name: m.label,
+          dimensions: `Coordenada: X ${m.x.toFixed(2)} m · Y ${m.y.toFixed(2)} m`,
+          note: m.note,
+        },
+        callbacks
+      );
+    }
+
+    // Insertar justo después de #layer-structure (y antes de #layer-exterior / #layer-dims)
+    const structLayer = floorRoot.querySelector("#layer-structure");
+    if (structLayer && structLayer.nextSibling) {
+      floorRoot.insertBefore(g, structLayer.nextSibling);
+    } else {
+      floorRoot.appendChild(g);
+    }
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.renderPropuestasLayer = renderPropuestasLayer;
+  window.CasaPlan.syncProposalDraftStyles = syncProposalDraftStyles;
+})();
+
+</script>
+<script>
+/**
+ * Renderizador SVG modular para el Plano Hidrosanitario del Prototipo (3 plantas).
+ * Reutiliza window.CasaPlan.COORDS y window.CasaPlan.svgUtils de prototipo-renderer.js.
+ * Expone window.CasaPlan.renderPrototipoSanitaryLayer.
+ */
+(function () {
+  const NETWORK_STYLES = {
+    potable: {
+      layerId: "layer-san-potable",
+      label: "Agua potable (fría)",
+      color: "#0284c7",
+      strokeWidth: 2.6,
+    },
+    hotwater: {
+      layerId: "layer-san-hotwater",
+      label: "Agua caliente (CPVC/PPR)",
+      color: "#ef4444",
+      strokeWidth: 2.3,
+    },
+    greywater: {
+      layerId: "layer-san-greywater",
+      label: "Aguas grises / jabonosas",
+      color: "#0d9488",
+      strokeWidth: 3.0,
+    },
+    blackwater: {
+      layerId: "layer-san-blackwater",
+      label: "Aguas negras / ventilación",
+      color: "#b45309",
+      strokeWidth: 3.8,
+    },
+    stormwater: {
+      layerId: "layer-san-stormwater",
+      label: "Aguas lluvias (indep.)",
+      color: "#6366f1",
+      strokeWidth: 2.8,
+    },
+  };
+
+  function statusTag(status) {
+    if (status === "existente") return "Existente reutilizado";
+    if (status === "previsto") return "Reserva futura";
+    return "Propuesto";
+  }
+
+  function toPolylinePoints(points, tx, ty) {
+    return points.map((p) => `${tx(p[0])},${ty(p[1])}`).join(" ");
+  }
+
+  function drawFlowArrow(parent, p1, p2, color, tx, ty, el) {
+    const x1 = tx(p1[0]);
+    const y1 = ty(p1[1]);
+    const x2 = tx(p2[0]);
+    const y2 = ty(p2[1]);
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    if (len < 22) return;
+
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+    el("polygon", {
+      points: "4.8,0 -3.2,-3.0 -1.8,0 -3.2,3.0",
+      fill: color,
+      stroke: "#ffffff",
+      "stroke-width": 0.7,
+      transform: `translate(${mx}, ${my}) rotate(${angle})`,
+      "pointer-events": "none",
+    }, parent);
+  }
+
+  function getRoutingLabel(routing) {
+    if (!routing) return "";
+    const meta = window.CasaPlan && window.CasaPlan.PROTOTIPO_SANITARIO_DATA && window.CasaPlan.PROTOTIPO_SANITARIO_DATA.meta;
+    const labels = (meta && meta.routingLabels) || {};
+    return labels[routing] || routing;
+  }
+
+  function drawWetWall(parent, ww, coords, utils, callbacks) {
+    const { tx, ty, SCALE } = coords;
+    const { el, wireInteractive } = utils;
+    const grp = el("g", { class: "symbol-item san-wetwall" }, parent);
+    const x = tx(ww.x);
+    const y = ty(ww.y);
+    const w = ww.w * SCALE;
+    const h = ww.h * SCALE;
+
+    el("rect", {
+      x, y, width: w, height: h, rx: 1.5,
+      fill: "rgba(14,165,233,0.18)",
+      stroke: "#0284c7",
+      "stroke-width": 1.3,
+      "stroke-dasharray": "4 2.5",
+    }, grp);
+
+    if (ww.shortLabel) {
+      const isVert = h > w;
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const t = el("text", {
+        x: cx,
+        y: cy + 2.5,
+        fill: "#0369a1",
+        "font-size": 7.0,
+        "font-weight": 800,
+        "text-anchor": "middle",
+        "paint-order": "stroke",
+        stroke: "rgba(255,255,255,0.92)",
+        "stroke-width": 2.4,
+        transform: isVert ? `rotate(-90 ${cx} ${cy})` : "",
+        "pointer-events": "none",
+      }, grp);
+      t.textContent = ww.shortLabel;
+    }
+
+    wireInteractive(grp, {
+      id: ww.id,
+      category: "Pared húmeda / mocheta · 15 cm",
+      badgeColor: "#0284c7",
+      name: ww.label,
+      dimensions: `${ww.w.toFixed(2)} m × ${ww.h.toFixed(2)} m (espesor recom. 15 cm)`,
+      note: ww.note,
+    }, callbacks);
+  }
+
+  function drawPipe(parent, pipe, netStyle, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+    const grp = el("g", { class: "symbol-item san-pipe" }, parent);
+    const dash = pipe.status === "previsto" ? "6 4" : "";
+
+    const pts = toPolylinePoints(pipe.points, tx, ty);
+    el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: "transparent",
+      "stroke-width": 12,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }, grp);
+
+    el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: "rgba(255,255,255,0.88)",
+      "stroke-width": netStyle.strokeWidth + 2.4,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+      "pointer-events": "none",
+    }, grp);
+
+    el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: netStyle.color,
+      "stroke-width": netStyle.strokeWidth,
+      "stroke-dasharray": dash,
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round",
+    }, grp);
+
+    for (const branch of pipe.branches || []) {
+      const bPts = toPolylinePoints(branch, tx, ty);
+      el("polyline", {
+        points: bPts,
+        fill: "none",
+        stroke: "rgba(255,255,255,0.82)",
+        "stroke-width": Math.max(netStyle.strokeWidth - 0.3, 2) + 1.8,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "pointer-events": "none",
+      }, grp);
+      el("polyline", {
+        points: bPts,
+        fill: "none",
+        stroke: netStyle.color,
+        "stroke-width": Math.max(netStyle.strokeWidth - 0.5, 1.9),
+        "stroke-dasharray": dash,
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+      }, grp);
+    }
+
+    for (let i = 0; i < pipe.points.length - 1; i++) {
+      drawFlowArrow(grp, pipe.points[i], pipe.points[i + 1], netStyle.color, tx, ty, el);
+    }
+
+    if (pipe.label) {
+      const lx = tx(pipe.label.x);
+      const ly = ty(pipe.label.y);
+      const t = el("text", {
+        x: lx,
+        y: ly,
+        fill: netStyle.color,
+        "font-size": 7.9,
+        "font-weight": 800,
+        "text-anchor": "middle",
+        "paint-order": "stroke",
+        stroke: "rgba(255,255,255,0.96)",
+        "stroke-width": 3,
+        "stroke-linejoin": "round",
+        transform: pipe.label.rotate ? `rotate(${pipe.label.rotate} ${lx} ${ly})` : "",
+        "pointer-events": "none",
+      }, grp);
+      t.textContent = pipe.label.text;
+    }
+
+    const routingTxt = getRoutingLabel(pipe.routing);
+    wireInteractive(grp, {
+      id: pipe.id,
+      category: `${netStyle.label} · ${statusTag(pipe.status)}`,
+      badgeColor: netStyle.color,
+      name: pipe.name,
+      dimensions: `${pipe.diameter} · ${pipe.material}${routingTxt ? ` · ${routingTxt}` : ""}`,
+      note: pipe.note,
+    }, callbacks);
+  }
+
+  function addHaloLabel(parent, el, x, y, text, color, anchor = "middle", size = 7.6) {
+    const lbl = el("text", {
+      x, y,
+      fill: color,
+      "font-size": size,
+      "font-weight": 800,
+      "text-anchor": anchor,
+      "paint-order": "stroke",
+      stroke: "rgba(255,255,255,0.96)",
+      "stroke-width": 2.8,
+      "stroke-linejoin": "round",
+      "pointer-events": "none",
+    }, parent);
+    lbl.textContent = text;
+  }
+
+  function drawNode(parent, node, coords, utils, callbacks) {
+    const { tx, ty } = coords;
+    const { el, wireInteractive } = utils;
+    const cx = tx(node.x);
+    const cy = ty(node.y);
+    const grp = el("g", { class: "symbol-item san-node" }, parent);
+    const isPrev = node.status === "previsto";
+    const dash = isPrev ? "3 2" : "";
+
+    let badgeColor = "#0284c7";
+    let category = `Punto sanitario · ${statusTag(node.status)}`;
+
+    switch (node.kind) {
+      case "meter": {
+        badgeColor = "#0284c7";
+        category = `Medidor agua · ${statusTag(node.status)}`;
+        el("rect", {
+          x: cx - 9, y: cy - 7, width: 18, height: 14, rx: 3,
+          fill: "#0284c7", stroke: "#ffffff", "stroke-width": 1.6,
+        }, grp);
+        el("text", { x: cx, y: cy + 3, fill: "#ffffff", "font-size": 7.5, "font-weight": 800, "text-anchor": "middle" }, grp).textContent = "M";
+        addHaloLabel(grp, el, cx + 13, cy + 3, "MED", "#0369a1", "start", 8);
+        break;
+      }
+      case "manhole": {
+        badgeColor = "#b45309";
+        category = `Registro exterior · ${statusTag(node.status)}`;
+        el("circle", { cx, cy, r: 8.5, fill: "#ffffff", stroke: "#b45309", "stroke-width": 2.2 }, grp);
+        el("circle", { cx, cy, r: 4, fill: "#fef3c7", stroke: "#b45309", "stroke-width": 1 }, grp);
+        addHaloLabel(grp, el, cx, cy + 17, node.code, "#92400e", "middle", 7.8);
+        break;
+      }
+      case "manhole-square": {
+        badgeColor = "#b45309";
+        category = `Registro patio · ${statusTag(node.status)}`;
+        el("rect", { x: cx - 8.5, y: cy - 8.5, width: 17, height: 17, rx: 2, fill: "#ffffff", stroke: "#b45309", "stroke-width": 2.2 }, grp);
+        el("rect", { x: cx - 4, y: cy - 4, width: 8, height: 8, rx: 1, fill: "#fef3c7", stroke: "#b45309", "stroke-width": 1 }, grp);
+        addHaloLabel(grp, el, cx, cy + 17, node.code, "#92400e", "middle", 7.6);
+        break;
+      }
+      case "grease-trap": {
+        badgeColor = "#0d9488";
+        category = `Trampa de grasa · ${statusTag(node.status)}`;
+        el("rect", { x: cx - 10, y: cy - 7, width: 20, height: 14, rx: 2, fill: "#ccfbf1", stroke: "#0f766e", "stroke-width": 1.8 }, grp);
+        el("line", { x1: cx, y1: cy - 7, x2: cx, y2: cy + 7, stroke: "#0f766e", "stroke-width": 1.1, "stroke-dasharray": "2 1.5" }, grp);
+        el("text", { x: cx, y: cy + 2.7, fill: "#0f766e", "font-size": 6.6, "font-weight": 800, "text-anchor": "middle" }, grp).textContent = "TG";
+        addHaloLabel(grp, el, cx, cy - 11, node.code, "#0f766e", "middle", 7.2);
+        break;
+      }
+      case "cistern": {
+        badgeColor = "#0284c7";
+        category = `Cisterna / bomba · ${statusTag(node.status)}`;
+        el("rect", { x: cx - 19, y: cy - 11, width: 38, height: 22, rx: 4, fill: "#e0f2fe", stroke: "#0369a1", "stroke-width": 2 }, grp);
+        el("path", {
+          d: `M ${cx - 13} ${cy + 5} Q ${cx - 6} ${cy + 2} ${cx} ${cy + 5} T ${cx + 13} ${cy + 5}`,
+          fill: "none", stroke: "#0284c7", "stroke-width": 1.2,
+        }, grp);
+        el("text", { x: cx, y: cy - 1.5, fill: "#0369a1", "font-size": 7.5, "font-weight": 850, "text-anchor": "middle" }, grp).textContent = "CIS";
+        addHaloLabel(grp, el, cx, cy + 20, "2.5 m³ + bomba", "#0369a1", "middle", 7.2);
+        break;
+      }
+      case "heater": {
+        badgeColor = "#ef4444";
+        category = `Calefón exterior · ${statusTag(node.status)}`;
+        el("rect", { x: cx - 10, y: cy - 8, width: 20, height: 16, rx: 3, fill: "#fee2e2", stroke: "#dc2626", "stroke-width": 1.8 }, grp);
+        el("text", { x: cx, y: cy + 3, fill: "#b91c1c", "font-size": 6.8, "font-weight": 850, "text-anchor": "middle" }, grp).textContent = "CAL";
+        break;
+      }
+      case "valve": {
+        badgeColor = "#0284c7";
+        category = `Válvula / llave · ${statusTag(node.status)}`;
+        el("polygon", {
+          points: `${cx - 8},${cy - 5} ${cx},${cy} ${cx - 8},${cy + 5} ${cx + 8},${cy - 5} ${cx + 8},${cy + 5} ${cx},${cy}`,
+          fill: "#0284c7", stroke: "#ffffff", "stroke-width": 1,
+        }, grp);
+        el("circle", { cx, cy, r: 2.3, fill: "#ffffff", stroke: "#0369a1", "stroke-width": 1 }, grp);
+        addHaloLabel(grp, el, cx - 12, cy + 3, node.code, "#0369a1", "end", 7.5);
+        break;
+      }
+      case "cleanout": {
+        badgeColor = "#b45309";
+        category = `Tapón limpieza · ${statusTag(node.status)}`;
+        el("rect", { x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 2, fill: "#fef3c7", stroke: "#92400e", "stroke-width": 1.6 }, grp);
+        el("text", { x: cx, y: cy + 2.5, fill: "#92400e", "font-size": 6.2, "font-weight": 850, "text-anchor": "middle" }, grp).textContent = "TL";
+        break;
+      }
+      case "shaft":
+      case "stack-down":
+      case "stack-up": {
+        const isPluvial = (node.code || "").startsWith("BP");
+        badgeColor = isPluvial ? "#6366f1" : isPrev ? "#64748b" : "#991b1b";
+        category = isPluvial
+          ? `Bajante pluvial · ${statusTag(node.status)}`
+          : `Ducto / bajante · ${statusTag(node.status)}`;
+        const fill = isPluvial ? "#e0e7ff" : isPrev ? "#f8fafc" : "#fee2e2";
+        el("rect", {
+          x: cx - 10, y: cy - 10, width: 20, height: 20, rx: 3,
+          fill, stroke: badgeColor, "stroke-width": 2, "stroke-dasharray": dash,
+        }, grp);
+        const arrow = node.kind === "stack-up" ? "↑" : node.kind === "stack-down" ? "↓" : "↕";
+        el("text", { x: cx, y: cy + 3.2, fill: badgeColor, "font-size": 10.5, "font-weight": 900, "text-anchor": "middle" }, grp).textContent = arrow;
+        addHaloLabel(grp, el, cx, cy - 13, node.code, badgeColor, "middle", 7.6);
+        break;
+      }
+      case "vent": {
+        badgeColor = "#4f46e5";
+        category = `Ventilación sanitaria · ${statusTag(node.status)}`;
+        el("circle", { cx, cy, r: 7.5, fill: "#eef2ff", stroke: "#4f46e5", "stroke-width": 1.8 }, grp);
+        el("circle", { cx, cy, r: 4.5, fill: "none", stroke: "#4f46e5", "stroke-width": 1, "stroke-dasharray": "2 1.5" }, grp);
+        el("text", { x: cx, y: cy + 2.8, fill: "#4338ca", "font-size": 6.8, "font-weight": 900, "text-anchor": "middle" }, grp).textContent = node.code;
+        break;
+      }
+      case "wc-point": {
+        badgeColor = isPrev ? "#92400e" : "#b45309";
+        category = `Descarga inodoro · ${statusTag(node.status)}`;
+        el("circle", { cx, cy, r: 6.5, fill: "#fef3c7", stroke: "#b45309", "stroke-width": 2, "stroke-dasharray": dash }, grp);
+        el("circle", { cx, cy, r: 2.5, fill: "#b45309" }, grp);
+        if (node.code) addHaloLabel(grp, el, cx, cy + 14, node.code, "#92400e", "middle", 6.8);
+        break;
+      }
+      case "storm-drain": {
+        badgeColor = "#6366f1";
+        category = `Sumidero pluvial · ${statusTag(node.status)}`;
+        el("rect", { x: cx - 7, y: cy - 7, width: 14, height: 14, rx: 2, fill: "#e0e7ff", stroke: "#4f46e5", "stroke-width": 1.8 }, grp);
+        el("line", { x1: cx - 4.5, y1: cy, x2: cx + 4.5, y2: cy, stroke: "#4f46e5", "stroke-width": 1.1 }, grp);
+        el("line", { x1: cx, y1: cy - 4.5, x2: cx, y2: cy + 4.5, stroke: "#4f46e5", "stroke-width": 1.1 }, grp);
+        addHaloLabel(grp, el, cx, cy - 10, node.code, "#4338ca", "middle", 7.2);
+        break;
+      }
+      case "patio-drain":
+      case "drain": {
+        badgeColor = "#0d9488";
+        category = `Rejilla / desagüe · ${statusTag(node.status)}`;
+        el("circle", { cx, cy, r: 6.0, fill: "#ccfbf1", stroke: "#0d9488", "stroke-width": 1.7 }, grp);
+        el("line", { x1: cx - 3.8, y1: cy, x2: cx + 3.8, y2: cy, stroke: "#0d9488", "stroke-width": 1.1 }, grp);
+        el("line", { x1: cx, y1: cy - 3.8, x2: cx, y2: cy + 3.8, stroke: "#0d9488", "stroke-width": 1.1 }, grp);
+        if (node.kind === "patio-drain") addHaloLabel(grp, el, cx + 10, cy + 3, "RP", "#0f766e", "start", 7.2);
+        break;
+      }
+      case "laundry":
+      case "washer":
+      case "trap":
+      default: {
+        badgeColor = isPrev ? "#0f766e" : "#0d9488";
+        category = `Sifón / aparato · ${statusTag(node.status)}`;
+        el("circle", { cx, cy, r: 5.8, fill: "#ccfbf1", stroke: "#0d9488", "stroke-width": 1.7, "stroke-dasharray": dash }, grp);
+        el("text", { x: cx, y: cy + 2.5, fill: "#0f766e", "font-size": 6.4, "font-weight": 850, "text-anchor": "middle" }, grp).textContent =
+          node.kind === "washer" ? "LV" : "S";
+        break;
+      }
+    }
+
+    wireInteractive(grp, {
+      id: node.id,
+      category,
+      badgeColor,
+      name: node.name,
+      dimensions: `${node.code} · ${node.diameter}${node.heightM ? ` · ${node.heightM}` : ""}`,
+      note: node.note,
+    }, callbacks);
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.renderPrototipoSanitaryLayer = function renderPrototipoSanitaryLayer(floorRoot, floorSanData, callbacks = {}) {
+    if (!floorRoot || !floorSanData) return null;
+    const coords = window.CasaPlan.COORDS;
+    const utils = window.CasaPlan.svgUtils;
+    if (!coords || !utils) return null;
+
+    const existing = floorRoot.querySelector("#layer-sanitary-plan");
+    if (existing) existing.remove();
+
+    const rootLayer = utils.el("g", { id: "layer-sanitary-plan", style: "display:none" });
+    const annotationsLayer = floorRoot.querySelector("#layer-annotations");
+    if (annotationsLayer) {
+      floorRoot.insertBefore(rootLayer, annotationsLayer);
+    } else {
+      floorRoot.appendChild(rootLayer);
+    }
+
+    const wetWallsGroup = utils.el("g", { id: "layer-san-wetwalls" }, rootLayer);
+    for (const ww of floorSanData.wetWalls || []) {
+      drawWetWall(wetWallsGroup, ww, coords, utils, callbacks);
+    }
+
+    const netGroups = {};
+    for (const [netKey, style] of Object.entries(NETWORK_STYLES)) {
+      netGroups[netKey] = utils.el("g", { id: style.layerId }, rootLayer);
+    }
+    const nodesGroup = utils.el("g", { id: "layer-san-nodes" }, rootLayer);
+
+    for (const pipe of floorSanData.pipes || []) {
+      const style = NETWORK_STYLES[pipe.network];
+      const targetGroup = netGroups[pipe.network];
+      if (!style || !targetGroup) continue;
+      drawPipe(targetGroup, pipe, style, coords, utils, callbacks);
+    }
+
+    for (const node of floorSanData.nodes || []) {
+      drawNode(nodesGroup, node, coords, utils, callbacks);
+    }
+
+    return rootLayer;
+  };
+})();
+
+</script>
+<script>
+/**
  * Módulo de zoom y paneo (SVG viewBox) usando getScreenCTM() para precisión 1:1
  * independiente de preserveAspectRatio o letterboxing.
  * Soporta rueda del mouse, arrastrar con umbral de movimiento, botones y atajos (+ / - / 0).
@@ -3724,7 +6592,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
   }
 
   window.CasaPlan = window.CasaPlan || {};
-  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl }) {
+  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl, onActivate }) {
     const { COORDS } = window.CasaPlan;
     const layer = svgEl.querySelector("#layer-measure");
     if (!layer || !panZoom || !COORDS) return null;
@@ -3818,6 +6686,9 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
 
     function setActive(next) {
       state.active = next;
+      if (state.active && typeof onActivate === "function") {
+        onActivate();
+      }
       state.p1 = null;
       state.p2 = null;
       state.hover = null;
@@ -3938,7 +6809,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
   window.CasaPlan = window.CasaPlan || {};
   window.CasaPlan.initCoordPicker = function initCoordPicker(
     svgEl,
-    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate }
+    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate, isBlocked }
   ) {
     const { COORDS } = window.CasaPlan;
     if (!svgEl || !panZoom || !COORDS) return null;
@@ -4139,6 +7010,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       (e) => {
         const shouldPin = state.active || e.shiftKey;
         if (!shouldPin || e.defaultPrevented) return;
+        if (typeof isBlocked === "function" && isBlocked()) return;
         e.preventDefault();
         e.stopPropagation();
         addPin(getMeterPoint(e));
@@ -4180,6 +7052,714 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
 </script>
 <script>
 /**
+ * Módulo modular de dibujo rápido de muros, vigas y demoliciones con imán automático.
+ * Permite al usuario trazar líneas clic-clic directamente sobre el plano (imantándose a
+ * columnas existentes/propuestas, esquinas de muros/lote y cuadrícula de 0.05 m),
+ * etiquetarlas y copiar un reporte exacto con coordenadas y ejes al portapapeles.
+ *
+ * Independiente del renderizador; usa window.CasaPlan.COORDS y panZoom.screenToSvg.
+ * Expone: window.CasaPlan.initWallSketcher
+ */
+(function () {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const COL_SNAP_M = 0.22;
+  const CORNER_SNAP_M = 0.16;
+  const GRID_STEP_M = 0.05;
+  const MIN_LEN_M = 0.05;
+
+  const KINDS = {
+    wall: { id: "wall", label: "Muro nuevo", short: "Muro", color: "#0d9488", strokeWidth: 5.5, dash: "" },
+    move: { id: "move", label: "Mover / alinear muro", short: "Mover", color: "#ea580c", strokeWidth: 5.5, dash: "10 4" },
+    demolish: { id: "demolish", label: "Demoler muro", short: "Demoler", color: "#dc2626", strokeWidth: 5, dash: "6 4" },
+    beam: { id: "beam", label: "Viga / eje", short: "Viga", color: "#0284c7", strokeWidth: 4, dash: "8 4" },
+  };
+  const KIND_ORDER = ["wall", "move", "demolish", "beam"];
+
+  function el(tag, attrs = {}, parent = null) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== "" && v !== null && v !== undefined) {
+        node.setAttribute(k, v);
+      }
+    }
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function roundGrid(val, step = GRID_STEP_M) {
+    return Math.round(val / step) * step;
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {
+      // Ignorar si el navegador bloquea execCommand
+    }
+    document.body.removeChild(ta);
+  }
+
+  function pushUniqueTarget(list, candidate, tol = 0.03) {
+    const exists = list.some(
+      (item) => Math.hypot(item.x - candidate.x, item.y - candidate.y) <= tol && item.type === candidate.type
+    );
+    if (!exists) list.push(candidate);
+  }
+
+  /**
+   * Construye la lista de puntos imantables de la planta activa:
+   * columnas (base + propuestas visibles), extremos de eje de muro y vértices del lote.
+   */
+  function buildSnapTargets(floorInfo) {
+    const columns = [];
+    const corners = [];
+    if (!floorInfo || !floorInfo.data) return { columns, corners };
+
+    const data = floorInfo.data;
+    for (const c of data.columns || []) {
+      if (typeof c.x !== "number" || typeof c.y !== "number") continue;
+      pushUniqueTarget(columns, {
+        x: c.x,
+        y: c.y,
+        label: c.shortLabel || c.id || "Col",
+        type: "column",
+      });
+    }
+
+    const propCols = floorInfo.proposals && floorInfo.proposals.columns;
+    for (const c of propCols || []) {
+      if (typeof c.x !== "number" || typeof c.y !== "number") continue;
+      pushUniqueTarget(columns, {
+        x: c.x,
+        y: c.y,
+        label: c.shortLabel || c.id || "Col",
+        type: "column",
+      });
+    }
+
+    for (const w of data.walls || []) {
+      if (typeof w.x !== "number" || typeof w.y !== "number" || typeof w.w !== "number" || typeof w.h !== "number") {
+        continue;
+      }
+      if (w.w >= w.h) {
+        const cy = w.y + w.h / 2;
+        pushUniqueTarget(corners, { x: w.x, y: cy, label: null, type: "corner" });
+        pushUniqueTarget(corners, { x: w.x + w.w, y: cy, label: null, type: "corner" });
+      } else {
+        const cx = w.x + w.w / 2;
+        pushUniqueTarget(corners, { x: cx, y: w.y, label: null, type: "corner" });
+        pushUniqueTarget(corners, { x: cx, y: w.y + w.h, label: null, type: "corner" });
+      }
+    }
+
+    const lotPts = data.lot && data.lot.points;
+    for (const p of lotPts || []) {
+      if (typeof p.x !== "number" || typeof p.y !== "number") continue;
+      pushUniqueTarget(corners, { x: p.x, y: p.y, label: null, type: "corner" });
+    }
+
+    return { columns, corners };
+  }
+
+  function findNearest(list, pt, maxDist) {
+    let best = null;
+    let bestDist = maxDist;
+    for (const item of list) {
+      const d = Math.hypot(item.x - pt.x, item.y - pt.y);
+      if (d <= bestDist) {
+        bestDist = d;
+        best = item;
+      }
+    }
+    return best;
+  }
+
+  /**
+   * Resuelve la coordenada final aplicando prioridad de imán:
+   * 1) Columna <= 0.22 m  2) Esquina <= 0.16 m  3) Orto 90° (opcional)  4) Cuadrícula 0.05 m.
+   */
+  function resolvePoint(rawPt, startPt, ortho, targets) {
+    const colList = (targets && targets.columns) || [];
+    const cornerList = (targets && targets.corners) || [];
+
+    const nearCol = findNearest(colList, rawPt, COL_SNAP_M);
+    if (nearCol) {
+      return {
+        x: nearCol.x,
+        y: nearCol.y,
+        snapLabel: nearCol.label,
+        snapType: "column",
+      };
+    }
+
+    const nearCorner = findNearest(cornerList, rawPt, CORNER_SNAP_M);
+    if (nearCorner) {
+      return {
+        x: nearCorner.x,
+        y: nearCorner.y,
+        snapLabel: null,
+        snapType: "corner",
+      };
+    }
+
+    if (ortho && startPt) {
+      const dx = Math.abs(rawPt.x - startPt.x);
+      const dy = Math.abs(rawPt.y - startPt.y);
+      if (dx >= dy) {
+        return {
+          x: roundGrid(rawPt.x),
+          y: startPt.y,
+          snapLabel: null,
+          snapType: "grid",
+        };
+      }
+      return {
+        x: startPt.x,
+        y: roundGrid(rawPt.y),
+        snapLabel: null,
+        snapType: "grid",
+      };
+    }
+
+    return {
+      x: roundGrid(rawPt.x),
+      y: roundGrid(rawPt.y),
+      snapLabel: null,
+      snapType: "grid",
+    };
+  }
+
+  function getOrientationLabel(p1, p2) {
+    const dx = Math.abs(p2.x - p1.x);
+    const dy = Math.abs(p2.y - p1.y);
+    if (dx < 0.03) return "vertical N–S";
+    if (dy < 0.03) return "horizontal E–O";
+    return "diagonal";
+  }
+
+  function formatEndpoint(pt) {
+    const coord = `(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`;
+    return pt.snapLabel ? `${coord} [${pt.snapLabel}]` : coord;
+  }
+
+  function formatSketchLine(s) {
+    const kind = KINDS[s.kind] || KINDS.wall;
+    const len = Math.hypot(s.p2.x - s.p1.x, s.p2.y - s.p1.y).toFixed(2);
+    const orient = getOrientationLabel(s.p1, s.p2);
+    const noteChunk = s.note ? ` — ${s.note}` : "";
+    return `- [${s.code} · ${kind.label}] ${formatEndpoint(s.p1)} → ${formatEndpoint(s.p2)} · ${len} m (${orient})${noteChunk}`;
+  }
+
+  function formatSketchesForCopy(sketches, getFloorLabel) {
+    if (!sketches || sketches.length === 0) return "";
+    const lines = ["Trazos dibujados en el plano:"];
+    const groups = new Map();
+    for (const s of sketches) {
+      const fid = s.floorId || "p1";
+      if (!groups.has(fid)) groups.set(fid, []);
+      groups.get(fid).push(s);
+    }
+
+    for (const [fid, items] of groups.entries()) {
+      const lbl = typeof getFloorLabel === "function" ? getFloorLabel(fid) : fid;
+      lines.push(`\n${lbl}:`);
+      for (const s of items) {
+        lines.push(formatSketchLine(s));
+      }
+    }
+    return lines.join("\n");
+  }
+
+  function formatChipSpan(s) {
+    const a = s.p1.snapLabel || `${s.p1.x.toFixed(2)},${s.p1.y.toFixed(2)}`;
+    const b = s.p2.snapLabel || `${s.p2.x.toFixed(2)},${s.p2.y.toFixed(2)}`;
+    return `${a}→${b}`;
+  }
+
+  window.CasaPlan = window.CasaPlan || {};
+  window.CasaPlan.initWallSketcher = function initWallSketcher(
+    svgEl,
+    { panZoom, toggleBtn, trayEl, statusEl, getFloorInfo, getFloorLabel, onActivate }
+  ) {
+    const { COORDS } = window.CasaPlan;
+    if (!svgEl || !panZoom || !COORDS) return null;
+
+    let layer = svgEl.querySelector("#layer-sketches");
+    if (!layer) {
+      layer = el("g", { id: "layer-sketches", "pointer-events": "none" }, svgEl);
+    }
+
+    const initialFloor = typeof getFloorInfo === "function" ? getFloorInfo() : { id: "p1" };
+    const state = {
+      active: false,
+      floorId: (initialFloor && initialFloor.id) || "p1",
+      kind: "wall",
+      ortho: true,
+      note: "",
+      start: null,
+      hover: null,
+      sketches: [],
+      nextIndex: 1,
+      toastTimer: null,
+    };
+
+    function currentTargets() {
+      const info = typeof getFloorInfo === "function" ? getFloorInfo() : null;
+      return buildSnapTargets(info);
+    }
+
+    function getRawMeterPoint(e) {
+      const svgPt = panZoom.screenToSvg(e.clientX, e.clientY);
+      return COORDS.toMeters(svgPt.x, svgPt.y);
+    }
+
+    function updateStatus(customMsg) {
+      if (!statusEl) return;
+      if (customMsg) {
+        statusEl.textContent = customMsg;
+        return;
+      }
+      if (!state.active) {
+        statusEl.textContent = "Teclas 1/2/3: planta · M: dibujar muro · Rueda: zoom · C: copiar X,Y";
+        return;
+      }
+      const kind = KINDS[state.kind] || KINDS.wall;
+      if (!state.start) {
+        statusEl.textContent = `Dibujar ${kind.label}: clic en punto inicial (imán automático a columnas) · Esc para salir`;
+      } else {
+        const snapTxt = state.start.snapLabel ? ` [${state.start.snapLabel}]` : "";
+        statusEl.textContent = `Inicio${snapTxt}: clic en punto final · Ctrl+Z deshace · Esc cancela trazo`;
+      }
+    }
+
+    function drawPill(parent, cx, cy, text, bgColor) {
+      const pillW = Math.max(48, text.length * 6.2 + 12);
+      el("rect", {
+        x: cx - pillW / 2,
+        y: cy - 9.5,
+        width: pillW,
+        height: 17,
+        rx: 4,
+        fill: bgColor,
+        stroke: "#ffffff",
+        "stroke-width": 1,
+      }, parent);
+      const t = el("text", {
+        x: cx,
+        y: cy + 2.5,
+        fill: "#ffffff",
+        "font-size": 8.8,
+        "font-weight": 700,
+        "text-anchor": "middle",
+      }, parent);
+      t.textContent = text;
+    }
+
+    function renderSavedSketch(s, parent) {
+      const kind = KINDS[s.kind] || KINDS.wall;
+      const x1 = COORDS.tx(s.p1.x);
+      const y1 = COORDS.ty(s.p1.y);
+      const x2 = COORDS.tx(s.p2.x);
+      const y2 = COORDS.ty(s.p2.y);
+
+      // Halo blanco para legibilidad sobre cualquier capa del plano
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: "rgba(255,255,255,0.92)",
+        "stroke-width": kind.strokeWidth + 2.6,
+        "stroke-linecap": "round",
+      }, parent);
+
+      el("line", {
+        x1, y1, x2, y2,
+        stroke: kind.color,
+        "stroke-width": kind.strokeWidth,
+        "stroke-linecap": "round",
+        "stroke-dasharray": kind.dash || "",
+      }, parent);
+
+      el("circle", { cx: x1, cy: y1, r: 4.5, fill: kind.color, stroke: "#ffffff", "stroke-width": 1.5 }, parent);
+      el("circle", { cx: x2, cy: y2, r: 4.5, fill: kind.color, stroke: "#ffffff", "stroke-width": 1.5 }, parent);
+
+      const len = Math.hypot(s.p2.x - s.p1.x, s.p2.y - s.p1.y).toFixed(2);
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const isVert = Math.abs(y2 - y1) > Math.abs(x2 - x1);
+      drawPill(parent, isVert ? mx : mx, isVert ? my : my - 13, `${s.code} · ${len} m`, kind.color);
+    }
+
+    function renderPreview(parent) {
+      if (!state.active) return;
+      const kind = KINDS[state.kind] || KINDS.wall;
+
+      if (state.start) {
+        const x1 = COORDS.tx(state.start.x);
+        const y1 = COORDS.ty(state.start.y);
+        el("circle", { cx: x1, cy: y1, r: 5.5, fill: kind.color, stroke: "#ffffff", "stroke-width": 1.8 }, parent);
+
+        if (state.hover) {
+          const x2 = COORDS.tx(state.hover.x);
+          const y2 = COORDS.ty(state.hover.y);
+
+          // Guías ortogonales sutiles
+          el("line", { x1, y1, x2, y2: y1, stroke: kind.color, "stroke-opacity": 0.25, "stroke-width": 1, "stroke-dasharray": "3 3" }, parent);
+          el("line", { x1: x2, y1, x2, y2, stroke: kind.color, "stroke-opacity": 0.25, "stroke-width": 1, "stroke-dasharray": "3 3" }, parent);
+
+          el("line", {
+            x1, y1, x2, y2,
+            stroke: kind.color,
+            "stroke-width": kind.strokeWidth,
+            "stroke-linecap": "round",
+            "stroke-dasharray": "8 4",
+            opacity: 0.78,
+          }, parent);
+
+          const len = Math.hypot(state.hover.x - state.start.x, state.hover.y - state.start.y).toFixed(2);
+          const a = state.start.snapLabel;
+          const b = state.hover.snapLabel;
+          const lbl = a && b ? `${a} → ${b} · ${len} m` : `${len} m`;
+          drawPill(parent, (x1 + x2) / 2, (y1 + y2) / 2 - 14, lbl, kind.color);
+        }
+      }
+
+      if (state.hover) {
+        const hx = COORDS.tx(state.hover.x);
+        const hy = COORDS.ty(state.hover.y);
+        if (state.hover.snapType === "column" && state.hover.snapLabel) {
+          el("circle", {
+            cx: hx, cy: hy, r: 11,
+            fill: "none",
+            stroke: kind.color,
+            "stroke-width": 2,
+            "stroke-dasharray": "3 2",
+          }, parent);
+          drawPill(parent, hx, hy - 20, `Imán: ${state.hover.snapLabel}`, "#0f172a");
+        } else if (state.hover.snapType === "corner") {
+          el("rect", {
+            x: hx - 5, y: hy - 5, width: 10, height: 10,
+            fill: "none", stroke: kind.color, "stroke-width": 1.8,
+          }, parent);
+        } else {
+          el("circle", {
+            cx: hx, cy: hy, r: 3.2,
+            fill: "#ffffff", stroke: kind.color, "stroke-width": 1.6,
+          }, parent);
+        }
+      }
+    }
+
+    function renderSvg() {
+      layer.innerHTML = "";
+      for (const s of state.sketches) {
+        if (s.floorId !== state.floorId) continue;
+        renderSavedSketch(s, layer);
+      }
+      renderPreview(layer);
+    }
+
+    function renderTray() {
+      if (!trayEl) return;
+      const shouldShow = state.active || state.sketches.length > 0;
+      if (!shouldShow) {
+        trayEl.classList.add("is-hidden");
+        trayEl.innerHTML = "";
+        return;
+      }
+
+      const activeNote = document.activeElement && document.activeElement.id === "sketch-note-input";
+      const total = state.sketches.length;
+      const currentFloorSketches = state.sketches.filter((s) => s.floorId === state.floorId);
+      const otherCount = total - currentFloorSketches.length;
+
+      const kindBtns = KIND_ORDER.map((kid) => {
+        const k = KINDS[kid];
+        const cls = state.kind === kid ? "sketch-kind-btn is-active" : "sketch-kind-btn";
+        return `<button type="button" class="${cls}" data-kind="${k.id}" style="--kind-color:${k.color}" aria-pressed="${state.kind === kid}">${k.label}</button>`;
+      }).join("");
+
+      const chipsHtml = currentFloorSketches
+        .map((s) => {
+          const k = KINDS[s.kind] || KINDS.wall;
+          const len = Math.hypot(s.p2.x - s.p1.x, s.p2.y - s.p1.y).toFixed(2);
+          return `
+            <span class="sketch-chip" data-sketch-id="${s.id}" style="--kind-color:${k.color}" title="Clic para copiar ${s.code}">
+              <span class="sketch-dot"></span>
+              <strong>${s.code}</strong> · ${k.short} · ${escapeHtml(formatChipSpan(s))} · ${len} m
+              <button type="button" class="sketch-del" data-del-id="${s.id}" aria-label="Eliminar ${s.code}">×</button>
+            </span>`;
+        })
+        .join("");
+
+      const otherHint = otherCount > 0
+        ? `<span class="sketch-other-count">+${otherCount} en otra(s) planta(s)</span>`
+        : "";
+
+      trayEl.classList.remove("is-hidden");
+      trayEl.innerHTML = `
+        <div class="sketch-controls">
+          <div class="sketch-kind-group" role="group" aria-label="Tipo de trazo">${kindBtns}</div>
+          <label class="sketch-ortho" title="Bloquear trazos a 0° / 90° cuando no hay imán de columna">
+            <input type="checkbox" id="sketch-ortho-chk"${state.ortho ? " checked" : ""} /> Orto 90°
+          </label>
+          <input type="text" id="sketch-note-input" class="sketch-note-input" placeholder="Nota opcional (ej: muro cocina)..." value="${escapeHtml(state.note)}" />
+          <div class="sketch-actions">
+            <button type="button" id="btn-sketch-undo" class="sketch-action-btn"${currentFloorSketches.length === 0 ? " disabled" : ""}>Deshacer</button>
+            <button type="button" id="btn-sketch-copy" class="sketch-action-btn is-primary"${total === 0 ? " disabled" : ""}>Copiar trazos (${total})</button>
+            <button type="button" id="btn-sketch-clear" class="sketch-action-btn"${total === 0 ? " disabled" : ""}>Limpiar</button>
+          </div>
+        </div>
+        ${currentFloorSketches.length > 0 || otherCount > 0 ? `<div class="sketch-chips">${chipsHtml}${otherHint}</div>` : ""}
+      `;
+
+      trayEl.querySelectorAll(".sketch-kind-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.kind = btn.dataset.kind;
+          renderTray();
+          renderSvg();
+          updateStatus();
+        });
+      });
+
+      const orthoChk = trayEl.querySelector("#sketch-ortho-chk");
+      if (orthoChk) {
+        orthoChk.addEventListener("change", () => {
+          state.ortho = orthoChk.checked;
+        });
+      }
+
+      const noteInput = trayEl.querySelector("#sketch-note-input");
+      if (noteInput) {
+        noteInput.addEventListener("input", () => {
+          state.note = noteInput.value;
+        });
+        if (activeNote) noteInput.focus();
+      }
+
+      const undoBtn = trayEl.querySelector("#btn-sketch-undo");
+      if (undoBtn) undoBtn.addEventListener("click", undoLast);
+
+      const copyBtn = trayEl.querySelector("#btn-sketch-copy");
+      if (copyBtn) copyBtn.addEventListener("click", () => copyAll(copyBtn));
+
+      const clearBtn = trayEl.querySelector("#btn-sketch-clear");
+      if (clearBtn) clearBtn.addEventListener("click", clearAll);
+
+      trayEl.querySelectorAll(".sketch-chip").forEach((chip) => {
+        chip.addEventListener("click", (ev) => {
+          if (ev.target.closest(".sketch-del")) return;
+          const id = Number(chip.dataset.sketchId);
+          const s = state.sketches.find((item) => item.id === id);
+          if (!s) return;
+          const text = formatSketchesForCopy([s], getFloorLabel);
+          copyText(text).then(() => {
+            updateStatus(`Copiado ${s.code} al portapapeles.`);
+          });
+        });
+      });
+
+      trayEl.querySelectorAll(".sketch-del").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const id = Number(btn.dataset.delId);
+          state.sketches = state.sketches.filter((item) => item.id !== id);
+          renderSvg();
+          renderTray();
+        });
+      });
+    }
+
+    function flashCopyButton(btn, total) {
+      if (!btn) return;
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      btn.textContent = "¡Copiado!";
+      state.toastTimer = setTimeout(() => {
+        const currentBtn = trayEl && trayEl.querySelector("#btn-sketch-copy");
+        if (currentBtn) currentBtn.textContent = `Copiar trazos (${state.sketches.length})`;
+      }, 1500);
+      updateStatus(`Copiado(s) ${total} trazo(s) con coordenadas exactas al portapapeles.`);
+    }
+
+    function copyAll(btn) {
+      if (state.sketches.length === 0) return;
+      const text = formatSketchesForCopy(state.sketches, getFloorLabel);
+      copyText(text).then(() => flashCopyButton(btn, state.sketches.length));
+    }
+
+    function undoLast() {
+      for (let i = state.sketches.length - 1; i >= 0; i--) {
+        if (state.sketches[i].floorId === state.floorId) {
+          const removed = state.sketches.splice(i, 1)[0];
+          renderSvg();
+          renderTray();
+          updateStatus(`Eliminado ${removed.code}.`);
+          return;
+        }
+      }
+    }
+
+    function clearAll() {
+      state.sketches = [];
+      state.nextIndex = 1;
+      state.start = null;
+      renderSvg();
+      renderTray();
+      updateStatus();
+    }
+
+    function setActive(next) {
+      state.active = !!next;
+      if (state.active && typeof onActivate === "function") {
+        onActivate();
+      }
+      if (!state.active) {
+        state.start = null;
+        state.hover = null;
+      }
+      svgEl.classList.toggle("is-sketching", state.active);
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("is-active", state.active);
+        toggleBtn.setAttribute("aria-pressed", String(state.active));
+      }
+      renderSvg();
+      renderTray();
+      updateStatus();
+    }
+
+    function setFloor(floorId) {
+      state.floorId = floorId;
+      state.start = null;
+      state.hover = null;
+      renderSvg();
+      renderTray();
+      if (state.active) updateStatus();
+    }
+
+    function handleEscape() {
+      if (!state.active) return false;
+      if (state.start) {
+        state.start = null;
+        renderSvg();
+        updateStatus("Trazo cancelado. Clic para iniciar otro o Esc de nuevo para salir.");
+        return true;
+      }
+      setActive(false);
+      return true;
+    }
+
+    svgEl.addEventListener("pointermove", (e) => {
+      if (!state.active) return;
+      const raw = getRawMeterPoint(e);
+      state.hover = resolvePoint(raw, state.start, state.ortho, currentTargets());
+      renderSvg();
+    });
+
+    svgEl.addEventListener("pointerleave", () => {
+      if (!state.active) return;
+      state.hover = null;
+      renderSvg();
+    });
+
+    svgEl.addEventListener(
+      "click",
+      (e) => {
+        if (!state.active || e.defaultPrevented) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        const raw = getRawMeterPoint(e);
+        const pt = resolvePoint(raw, state.start, state.ortho, currentTargets());
+
+        if (!state.start) {
+          state.start = pt;
+          state.hover = pt;
+          renderSvg();
+          updateStatus();
+          return;
+        }
+
+        const len = Math.hypot(pt.x - state.start.x, pt.y - state.start.y);
+        if (len < MIN_LEN_M) {
+          updateStatus("Trazo demasiado corto (< 0.05 m). Haz clic en otro punto.");
+          return;
+        }
+
+        const sketch = {
+          id: Date.now() + Math.floor(Math.random() * 10000),
+          code: `T${state.nextIndex++}`,
+          floorId: state.floorId,
+          kind: state.kind,
+          p1: { ...state.start },
+          p2: { ...pt },
+          note: state.note.trim(),
+        };
+        state.sketches.push(sketch);
+        state.start = null;
+        state.note = "";
+        renderSvg();
+        renderTray();
+        updateStatus(`Guardado ${sketch.code} (${len.toFixed(2)} m). Pulsa "Copiar trazos" cuando termines.`);
+      },
+      true
+    );
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => setActive(!state.active));
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (!state.active) return;
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if ((e.key === "z" || e.key === "Z") && (e.ctrlKey || e.metaKey) && !e.shiftKey) {
+        e.preventDefault();
+        undoLast();
+      }
+    });
+
+    return {
+      isActive: () => state.active,
+      toggle: () => setActive(!state.active),
+      activate: () => setActive(true),
+      deactivate: () => setActive(false),
+      handleEscape,
+      setFloor,
+      clearAll,
+      _debug: {
+        resolvePoint,
+        formatSketchesForCopy,
+        buildSnapTargets,
+      },
+    };
+  };
+})();
+
+</script>
+<script>
+/**
  * Orquestador UI del Prototipo Propuesto (3 plantas).
  * Conmuta entre 1.ª, 2.ª y 3.ª planta, controla capas, tabla resumen, inspector,
  * zoom/paneo, regla de medición y pines de coordenadas.
@@ -4190,12 +7770,18 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     PROTOTIPO_P2_DATA,
     PROTOTIPO_P3_DATA,
     PROTOTIPO_TRANSICION_DATA,
+    PROTOTIPO_PROPUESTAS_DATA,
+    PROTOTIPO_SANITARIO_DATA,
     renderPrototipoFloor,
     renderTransicionLayer,
     applyTransicionBlend,
+    renderPropuestasLayer,
+    syncProposalDraftStyles,
+    renderPrototipoSanitaryLayer,
     initPanZoom,
     initMeasureTool,
     initCoordPicker,
+    initWallSketcher,
   } = window.CasaPlan;
 
   const FLOORS = {
@@ -4210,7 +7796,8 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       { color: "#0f766e", text: "Muro nuevo / modificado (0.09 m)" },
       { color: "#dc2626", text: "Columna existente conservada (C2–C9)" },
       { color: "#fef3c7", border: "#d97706", text: "Columna C1 a reubicar (viga de transferencia)" },
-      { color: "#0284c7", text: "Nueva columna / apoyo propuesto (C1')" },
+      { color: "#0284c7", text: "Nueva columna aprobada (C1', C1b, C3b, P-O0–P-O3)" },
+      { color: "#bae6fd", border: "#0284c7", text: "Viga / pórtico estructural aprobado" },
       { color: "#b45309", text: "Portón en L (abre hacia afuera)" },
       { color: "rgba(124,58,237,0.16)", border: "#7c3aed", text: "Sombra catastro oficial (8.50 × 12.00 m)" },
     ],
@@ -4237,15 +7824,30 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       { color: "#dcfce7", border: "#15803d", text: "Instalación existente conservada" },
       { color: "#fef3c7", border: "#d97706", text: "Instalación / columna a reubicar" },
     ],
+    sanitary: [
+      { color: "#0284c7", text: "Agua potable fría (Ø 3/4\"–1/2\" · presión)" },
+      { color: "#ef4444", text: "Agua caliente (CPVC/PPR Ø 1/2\")" },
+      { color: "#0d9488", text: "Aguas grises / jabonosas (Ø 2\"–3\" · S=2%)" },
+      { color: "#b45309", text: "Aguas negras / vent. (Ø 4\" · vent. Ø 2\")" },
+      { color: "#6366f1", text: "Aguas lluvias indep. (BP-1..3 Ø 3\")" },
+      { color: "#fee2e2", border: "#991b1b", text: "Ducto húmedo vertical (DH-O, C, SE, SO)" },
+      { color: "rgba(14,165,233,0.18)", border: "#0284c7", text: "Muro húmedo / mocheta 15 cm (empotrados)" },
+      { color: "#f8fafc", border: "#64748b", text: "Trazo punteado: previsión futura (½ baño P3)" },
+    ],
   };
 
   const state = {
     floorId: "p1",
+    planMode: "arch", // "arch" | "sanitary"
     transMode: "proposed", // "existing" | "compare" | "proposed"
     transBlend: 50,
     pinnedItem: null,
     hoveredItem: null,
+    approvedDraft: new Set(),
+    proposalsVisible: true,
   };
+
+  const toolState = { measure: null, picker: null, sketcher: null };
 
   function calcRoomArea(r) {
     return r.areaOverride != null ? r.areaOverride : r.w * r.h;
@@ -4272,11 +7874,11 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
   function syncSelectionHighlight() {
     const activeId = state.pinnedItem ? state.pinnedItem.id : null;
     document.querySelectorAll(".interactive-item.is-selected").forEach((n) => n.classList.remove("is-selected"));
-    document.querySelectorAll("#summary-body tr.is-selected").forEach((n) => n.classList.remove("is-selected"));
+    document.querySelectorAll("#summary-body tr.is-selected, #proposals-body tr.is-selected").forEach((n) => n.classList.remove("is-selected"));
     if (!activeId) return;
     const svgNode = document.querySelector(`[data-item-id="${activeId}"]`);
     if (svgNode) svgNode.classList.add("is-selected");
-    const rowNode = document.querySelector(`#summary-body tr[data-row-id="${activeId}"]`);
+    const rowNode = document.querySelector(`#summary-body tr[data-row-id="${activeId}"], #proposals-body tr[data-row-id="${activeId}"]`);
     if (rowNode) rowNode.classList.add("is-selected");
   }
 
@@ -4286,6 +7888,14 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     const floor = FLOORS[state.floorId];
 
     if (!item) {
+      if (state.planMode === "sanitary") {
+        box.style.borderLeftColor = "#0284c7";
+        box.innerHTML = `
+        <strong>Inspector hidrosanitario — ${floor.shortLabel}</strong>
+        <div class="info-note">Pasa el cursor o haz clic sobre cualquier tubería, ducto vertical (DH), bajante pluvial (BP), cisterna, calefón o caja de registro. Atajos: <strong>1 / 2 / 3</strong> cambian de planta · <strong>S</strong> vuelve a Arquitectónico.</div>
+      `;
+        return;
+      }
       const isTrans = state.floorId === "p1" && state.transMode !== "proposed";
       box.style.borderLeftColor = isTrans ? "#b45309" : "#0f766e";
       box.innerHTML = isTrans
@@ -4295,7 +7905,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       `
         : `
         <strong>Inspector — ${floor.shortLabel}</strong>
-        <div class="info-note">Pasa el cursor o haz clic sobre cualquier ambiente, columna, escalera o portón para ver detalles. Atajos: <strong>1 / 2 / 3</strong> cambian de planta · <strong>T</strong> transición P1 · <strong>C</strong> copia X,Y.</div>
+        <div class="info-note">Pasa el cursor o haz clic sobre cualquier ambiente, columna, escalera o portón para ver detalles. Atajos: <strong>1 / 2 / 3</strong> cambian de planta · <strong>S</strong> plano sanitario · <strong>T</strong> transición P1 · <strong>C</strong> copia X,Y.</div>
       `;
       return;
     }
@@ -4327,22 +7937,319 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     }
   }
 
+  function getProposalEntries(floorId) {
+    const fp = PROTOTIPO_PROPUESTAS_DATA && PROTOTIPO_PROPUESTAS_DATA[floorId];
+    if (!fp) return [];
+    const out = [];
+    for (const z of fp.zones || []) {
+      out.push({
+        id: z.id,
+        floorId,
+        name: z.label,
+        status: z.status || "pending",
+        item: {
+          id: z.id,
+          category: z.status === "optional" ? "Propuesta IA · Opcional" : "Propuesta IA · Zona",
+          badgeColor: z.status === "optional" ? "#a21caf" : "#db2777",
+          name: z.label,
+          dimensions: `${z.w.toFixed(2)} m × ${z.h.toFixed(2)} m`,
+          note: z.note,
+        },
+      });
+    }
+    for (const b of fp.beams || []) {
+      out.push({
+        id: b.id,
+        floorId,
+        name: b.label,
+        status: b.status || "pending",
+        item: {
+          id: b.id,
+          category: b.status === "optional" ? "Propuesta IA · Viga opcional" : "Propuesta IA · Viga",
+          badgeColor: b.status === "optional" ? "#a21caf" : "#db2777",
+          name: b.label,
+          dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
+          note: b.note,
+        },
+      });
+    }
+    for (const c of fp.columns || []) {
+      out.push({
+        id: c.id,
+        floorId,
+        name: c.label,
+        status: c.status || "pending",
+        item: {
+          id: c.id,
+          category: c.status === "optional" ? "Propuesta IA · Pilar opcional" : "Propuesta IA · Pilar",
+          badgeColor: c.status === "optional" ? "#a21caf" : "#db2777",
+          name: c.label,
+          dimensions: `Eje: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
+          note: c.note,
+        },
+      });
+    }
+    for (const m of fp.markers || []) {
+      out.push({
+        id: m.id,
+        floorId,
+        name: m.label,
+        status: m.status || "pending",
+        item: {
+          id: m.id,
+          category: m.status === "optional" ? "Propuesta IA · Nota opcional" : "Propuesta IA · Nota",
+          badgeColor: m.status === "optional" ? "#a21caf" : "#db2777",
+          name: m.label,
+          dimensions: `Coordenada: X ${m.x.toFixed(2)} m · Y ${m.y.toFixed(2)} m`,
+          note: m.note,
+        },
+      });
+    }
+    return out;
+  }
+
+  function appendProposalLegendItems(legendEl) {
+    if (!legendEl || !state.proposalsVisible) return;
+    const extras = [
+      { color: "#fce7f3", border: "#db2777", text: "Propuesta IA (pendiente de aprobación)" },
+      { color: "#f3e8ff", border: "#a21caf", text: "Alternativa opcional IA" },
+    ];
+    if (state.approvedDraft.size > 0) {
+      extras.push({ color: "#d1fae5", border: "#059669", text: "Pre-aprobada (borrador)" });
+    }
+    legendEl.insertAdjacentHTML(
+      "beforeend",
+      extras
+        .map((item) => `<li><span class="swatch" style="background:${item.color};border-color:${item.border}"></span>${item.text}</li>`)
+        .join("")
+    );
+  }
+
+  function refreshLegend() {
+    const isSanitary = state.planMode === "sanitary";
+    const isTrans = !isSanitary && state.floorId === "p1" && state.transMode !== "proposed";
+    const key = isSanitary ? "sanitary" : isTrans ? "transicion" : state.floorId;
+    const legendEl = document.getElementById("legend-list");
+    if (!legendEl) return;
+    legendEl.innerHTML = (LEGENDS[key] || [])
+      .map((item) => {
+        const borderRule = item.border ? `;border-color:${item.border}` : "";
+        return `<li><span class="swatch" style="background:${item.color}${borderRule}"></span>${item.text}</li>`;
+      })
+      .join("");
+    if (!isSanitary) {
+      appendProposalLegendItems(legendEl);
+    }
+  }
+
+  function updateCopyApprovedButton() {
+    const btn = document.getElementById("btn-copy-approved");
+    if (!btn) return;
+    const count = state.approvedDraft.size;
+    btn.textContent = `Copiar aprobadas (${count})`;
+    btn.disabled = count === 0;
+  }
+
+  function renderProposalsSidebar(floorId) {
+    const heading = document.getElementById("proposals-heading");
+    const tbody = document.getElementById("proposals-body");
+    const floor = FLOORS[floorId];
+    if (heading && floor) {
+      heading.textContent = `Propuestas IA — ${floor.shortLabel}`;
+    }
+    if (!tbody) return;
+
+    const entries = getProposalEntries(floorId);
+    if (!entries.length) {
+      tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted);text-align:center">Sin propuestas en esta planta</td></tr>';
+      updateCopyApprovedButton();
+      return;
+    }
+
+    tbody.innerHTML = entries
+      .map((entry) => {
+        const isApproved = state.approvedDraft.has(entry.id);
+        const tag = isApproved
+          ? '<span class="prop-tag is-approved-draft">Aprobada*</span>'
+          : entry.status === "optional"
+          ? '<span class="prop-tag is-optional">Opcional</span>'
+          : '<span class="prop-tag is-pending">Propuesta</span>';
+        const rowCls = isApproved ? ' class="is-approved-draft"' : "";
+        return `<tr data-row-id="${entry.id}"${rowCls}><td><input type="checkbox" data-prop-check="${entry.id}"${isApproved ? " checked" : ""} aria-label="Pre-aprobar ${entry.name}" /></td><td>${entry.name}</td><td>${tag}</td></tr>`;
+      })
+      .join("");
+
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      const entry = entries.find((e) => e.id === tr.dataset.rowId);
+      if (!entry) return;
+      tr.addEventListener("mouseenter", () => {
+        state.hoveredItem = entry.item;
+        renderInspector();
+      });
+      tr.addEventListener("mouseleave", () => {
+        state.hoveredItem = null;
+        renderInspector();
+      });
+      tr.addEventListener("click", () => {
+        state.pinnedItem = state.pinnedItem && state.pinnedItem.id === entry.item.id ? null : entry.item;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    });
+
+    tbody.querySelectorAll("input[data-prop-check]").forEach((chk) => {
+      chk.addEventListener("click", (e) => e.stopPropagation());
+      chk.addEventListener("change", () => {
+        const id = chk.getAttribute("data-prop-check");
+        const hadAny = state.approvedDraft.size > 0;
+        if (chk.checked) state.approvedDraft.add(id);
+        else state.approvedDraft.delete(id);
+        const hasAny = state.approvedDraft.size > 0;
+
+        const tr = chk.closest("tr");
+        const entry = entries.find((e) => e.id === id);
+        if (tr && entry) {
+          tr.classList.toggle("is-approved-draft", chk.checked);
+          const statusCell = tr.lastElementChild;
+          if (statusCell) {
+            statusCell.innerHTML = chk.checked
+              ? '<span class="prop-tag is-approved-draft">Aprobada*</span>'
+              : entry.status === "optional"
+              ? '<span class="prop-tag is-optional">Opcional</span>'
+              : '<span class="prop-tag is-pending">Propuesta</span>';
+          }
+        }
+
+        if (syncProposalDraftStyles) {
+          syncProposalDraftStyles(document.getElementById("plan-svg"), state.approvedDraft);
+        }
+        updateCopyApprovedButton();
+        if (hadAny !== hasAny) refreshLegend();
+      });
+    });
+
+    updateCopyApprovedButton();
+  }
+
+  function copyApprovedProposals() {
+    if (state.approvedDraft.size === 0) return;
+    const batch = (PROTOTIPO_PROPUESTAS_DATA && PROTOTIPO_PROPUESTAS_DATA.meta && PROTOTIPO_PROPUESTAS_DATA.meta.batchTitle) || "Propuestas IA";
+    const lines = [`Propuestas aprobadas para pasar al diseño base (${batch}):`];
+    for (const fid of ["p1", "p2", "p3"]) {
+      const picked = getProposalEntries(fid).filter((e) => state.approvedDraft.has(e.id));
+      if (!picked.length) continue;
+      lines.push(`\n${FLOORS[fid].shortLabel}:`);
+      for (const e of picked) {
+        lines.push(`- [${e.id}] ${e.name}`);
+      }
+    }
+    const text = lines.join("\n");
+    const statusEl = document.getElementById("hud-status");
+    const notify = () => {
+      const btn = document.getElementById("btn-copy-approved");
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = "¡Copiado!";
+        setTimeout(() => {
+          btn.textContent = prev;
+          updateCopyApprovedButton();
+        }, 1600);
+      }
+      if (statusEl) {
+        statusEl.textContent = `Copiadas ${state.approvedDraft.size} propuesta(s) aprobada(s) al portapapeles.`;
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(notify).catch(() => fallbackCopy(text, notify));
+    } else {
+      fallbackCopy(text, notify);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch (_) {
+      /* noop */
+    }
+    ta.remove();
+    if (onDone) onDone();
+  }
+
   function applyLayerToggles() {
+    const isSanitary = state.planMode === "sanitary";
     const mapping = [
       ["toggle-dims", "#layer-dims"],
       ["toggle-structure", "#layer-structure"],
       ["toggle-furniture", "#layer-furniture"],
       ["toggle-grid", "#layer-grid"],
       ["toggle-cadastre", "#layer-cadastre"],
+      ["toggle-proposals", "#layer-proposals"],
       ["toggle-ref-p1", "#layer-ref-p1"],
     ];
     for (const [inputId, selector] of mapping) {
+      const input = document.getElementById(inputId);
+      const layer = document.querySelector(selector);
+      if (!layer) continue;
+      if (isSanitary) {
+        if (selector === "#layer-structure" || selector === "#layer-cadastre" || selector === "#layer-proposals" || selector === "#layer-ref-p1") {
+          layer.style.display = "none";
+          continue;
+        }
+        if (selector === "#layer-furniture") {
+          layer.style.display = "";
+          continue;
+        }
+      }
+      if (input) {
+        layer.style.display = input.checked ? "" : "none";
+      }
+    }
+
+    const sanRoot = document.getElementById("layer-sanitary-plan");
+    if (sanRoot) {
+      sanRoot.style.display = isSanitary ? "" : "none";
+    }
+    const transLayer = document.getElementById("layer-transicion");
+    if (transLayer && isSanitary) {
+      transLayer.style.display = "none";
+    }
+
+    const sanSubMap = [
+      ["toggle-san-potable", "#layer-san-potable"],
+      ["toggle-san-hotwater", "#layer-san-hotwater"],
+      ["toggle-san-greywater", "#layer-san-greywater"],
+      ["toggle-san-blackwater", "#layer-san-blackwater"],
+      ["toggle-san-stormwater", "#layer-san-stormwater"],
+      ["toggle-san-nodes", "#layer-san-nodes"],
+      ["toggle-san-wetwalls", "#layer-san-wetwalls"],
+    ];
+    for (const [inputId, selector] of sanSubMap) {
       const input = document.getElementById(inputId);
       const layer = document.querySelector(selector);
       if (input && layer) {
         layer.style.display = input.checked ? "" : "none";
       }
     }
+
+    const dimSanInput = document.getElementById("toggle-san-dim-arch");
+    document.body.classList.toggle("sanitary-dim-arch", isSanitary && (!dimSanInput || dimSanInput.checked));
+
+    const propToggle = document.getElementById("toggle-proposals");
+    const propPanel = document.getElementById("panel-proposals");
+    const nextVis = propToggle ? propToggle.checked : true;
+    state.proposalsVisible = nextVis;
+    if (propPanel) propPanel.classList.toggle("is-hidden", isSanitary || !nextVis);
+    const heightsPanel = document.getElementById("panel-san-heights");
+    if (heightsPanel) heightsPanel.classList.toggle("is-hidden", !isSanitary);
+    refreshLegend();
   }
 
   function populateSidebar(data) {
@@ -4402,13 +8309,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     document.getElementById("summary-foot").innerHTML =
       `<tr><td>Total interior útil</td><td>${interiorCount} amb.</td><td>${currentInterior.toFixed(2)}</td></tr>`;
 
-    const legendEl = document.getElementById("legend-list");
-    legendEl.innerHTML = (LEGENDS[data.id] || [])
-      .map((item) => {
-        const borderRule = item.border ? `;border-color:${item.border}` : "";
-        return `<li><span class="swatch" style="background:${item.color}${borderRule}"></span>${item.text}</li>`;
-      })
-      .join("");
+    refreshLegend();
 
     document.getElementById("notes-heading").textContent = `Notas técnicas — ${data.shortLabel}`;
     document.getElementById("notes-list").innerHTML = (data.notes || []).map((n) => `<li>${n}</li>`).join("");
@@ -4522,19 +8423,188 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     document.getElementById("summary-foot").innerHTML =
       `<tr><td>Ahorro opcional</td><td>cocina/C7</td><td>${optM.toFixed(2)} m</td></tr>`;
 
-    const legendEl = document.getElementById("legend-list");
-    legendEl.innerHTML = LEGENDS.transicion
-      .map((item) => {
-        const borderRule = item.border ? `;border-color:${item.border}` : "";
-        return `<li><span class="swatch" style="background:${item.color}${borderRule}"></span>${item.text}</li>`;
-      })
-      .join("");
+    refreshLegend();
 
     document.getElementById("notes-heading").textContent = "Cómo conservar sin dañar";
     document.getElementById("notes-list").innerHTML = (td.notes || []).map((n) => `<li>${n}</li>`).join("");
   }
 
+  function buildSanitaryItem(entry) {
+    const routingLabels = (PROTOTIPO_SANITARIO_DATA && PROTOTIPO_SANITARIO_DATA.meta && PROTOTIPO_SANITARIO_DATA.meta.routingLabels) || {};
+    if (entry.points) {
+      const netColorMap = {
+        potable: "#0284c7",
+        hotwater: "#ef4444",
+        greywater: "#0d9488",
+        blackwater: "#b45309",
+        stormwater: "#6366f1",
+      };
+      const rTxt = entry.routing ? routingLabels[entry.routing] || entry.routing : "";
+      return {
+        id: entry.id,
+        category: `Red sanitaria · ${entry.status === "existente" ? "Existente" : entry.status === "previsto" ? "Previsión" : "Propuesto"}`,
+        badgeColor: netColorMap[entry.network] || "#0284c7",
+        name: entry.name,
+        dimensions: `${entry.diameter} · ${entry.material}${rTxt ? ` · ${rTxt}` : ""}`,
+        note: entry.note,
+      };
+    }
+    const isPluvial = (entry.code || "").startsWith("BP") || entry.kind === "storm-drain";
+    const kindColorMap = {
+      meter: "#0284c7",
+      valve: "#0284c7",
+      cistern: "#0284c7",
+      heater: "#ef4444",
+      "grease-trap": "#0d9488",
+      manhole: "#b45309",
+      "manhole-square": "#b45309",
+      cleanout: "#b45309",
+      "wc-point": "#b45309",
+      vent: "#4f46e5",
+      "storm-drain": "#6366f1",
+      trap: "#0d9488",
+      drain: "#0d9488",
+      laundry: "#0d9488",
+      washer: "#0d9488",
+      "patio-drain": "#0d9488",
+    };
+    return {
+      id: entry.id,
+      category: `Sanitario · ${entry.status === "existente" ? "Existente" : entry.status === "previsto" ? "Reserva futura" : "Propuesto"}`,
+      badgeColor: isPluvial ? "#6366f1" : kindColorMap[entry.kind] || "#991b1b",
+      name: entry.name,
+      dimensions: `${entry.code} · ${entry.diameter}${entry.heightM ? ` · ${entry.heightM}` : ""}`,
+      note: entry.note,
+    };
+  }
+
+  function populateSanitarySidebar(floorId) {
+    const sanFloor = PROTOTIPO_SANITARIO_DATA && PROTOTIPO_SANITARIO_DATA[floorId];
+    const floor = FLOORS[floorId];
+    if (!sanFloor || !floor) return;
+
+    const kpiStrip = document.getElementById("kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = (sanFloor.kpis || [])
+        .map(
+          (k) => `
+          <div class="kpi-card">
+            <span class="kpi-val">${k.val}</span>
+            <span class="kpi-lbl">${k.lbl}</span>
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("summary-heading").textContent = `Red hidrosanitaria — ${floor.shortLabel}`;
+    document.getElementById("summary-head").innerHTML = "<tr><th>Elemento</th><th>Diám./Esp.</th><th>Red</th></tr>";
+
+    const lookup = new Map();
+    for (const n of sanFloor.nodes || []) lookup.set(n.id, n);
+    for (const p of sanFloor.pipes || []) lookup.set(p.id, p);
+
+    const tbody = document.getElementById("summary-body");
+    tbody.innerHTML = (sanFloor.summaryRows || [])
+      .map((row) => {
+        const netCls = (row.net || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return `<tr data-row-id="${row.id}"><td>${row.name}</td><td>${row.spec}</td><td><span class="san-net-tag is-${netCls}">${row.net}</span></td></tr>`;
+      })
+      .join("");
+
+    tbody.querySelectorAll("tr").forEach((tr) => {
+      const raw = lookup.get(tr.dataset.rowId);
+      if (!raw) return;
+      const item = buildSanitaryItem(raw);
+      tr.addEventListener("mouseenter", () => {
+        state.hoveredItem = item;
+        renderInspector();
+      });
+      tr.addEventListener("mouseleave", () => {
+        state.hoveredItem = null;
+        renderInspector();
+      });
+      tr.addEventListener("click", () => {
+        state.pinnedItem = state.pinnedItem && state.pinnedItem.id === item.id ? null : item;
+        syncSelectionHighlight();
+        renderInspector();
+      });
+    });
+
+    document.getElementById("summary-foot").innerHTML =
+      `<tr><td>Total listados</td><td>${(sanFloor.summaryRows || []).length} elem.</td><td>${floor.shortLabel}</td></tr>`;
+
+    refreshLegend();
+
+    const heightsBody = document.getElementById("san-heights-body");
+    const heights = (PROTOTIPO_SANITARIO_DATA && PROTOTIPO_SANITARIO_DATA.meta && PROTOTIPO_SANITARIO_DATA.meta.fixtureHeights) || [];
+    if (heightsBody) {
+      heightsBody.innerHTML = heights
+        .map((h) => `<tr><td>${h.item}</td><td><strong>${h.height}</strong></td></tr>`)
+        .join("");
+    }
+
+    document.getElementById("notes-heading").textContent = `Notas sanitarias — ${floor.shortLabel}`;
+    document.getElementById("notes-list").innerHTML = (sanFloor.notes || []).map((n) => `<li>${n}</li>`).join("");
+  }
+
+  function syncTopbarText() {
+    const floor = FLOORS[state.floorId];
+    const titleEl = document.getElementById("topbar-title");
+    const subEl = document.getElementById("topbar-subtitle");
+    if (!titleEl || !subEl || !floor) return;
+
+    if (state.planMode === "sanitary") {
+      const sanFloor = PROTOTIPO_SANITARIO_DATA && PROTOTIPO_SANITARIO_DATA[state.floorId];
+      titleEl.innerHTML = 'Plano Hidrosanitario — 3 Plantas <span class="badge-sub badge-sanitary">AP · AC · AG · AN · Pluvial</span>';
+      subEl.textContent = (sanFloor && sanFloor.subtitle) || floor.subtitle;
+    } else {
+      titleEl.innerHTML = 'Prototipo Propuesto — 3 Plantas <span class="badge-sub badge-proto">Sobre terreno real</span>';
+      subEl.textContent = `${floor.subtitle} · Sistema: ${floor.meta.sistemaEstructural}`;
+    }
+  }
+
+  function setPlanMode(mode) {
+    const nextMode = mode === "sanitary" ? "sanitary" : "arch";
+    if (state.planMode === nextMode) return;
+    state.planMode = nextMode;
+    state.pinnedItem = null;
+    state.hoveredItem = null;
+
+    const isSanitary = nextMode === "sanitary";
+    document.body.classList.toggle("view-sanitary", isSanitary);
+
+    document.querySelectorAll(".view-btn[data-plan-mode]").forEach((btn) => {
+      const active = btn.dataset.planMode === nextMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    document.querySelectorAll("[data-plan-only]").forEach((el) => {
+      const target = el.getAttribute("data-plan-only");
+      if (el.id === "wrap-ref-p1") {
+        el.classList.toggle("is-hidden", isSanitary || state.floorId === "p1");
+      } else {
+        el.classList.toggle("is-hidden", target !== nextMode);
+      }
+    });
+
+    syncTopbarText();
+    syncTransitionUI();
+    applyLayerToggles();
+
+    if (isSanitary) {
+      populateSanitarySidebar(state.floorId);
+    } else if (state.floorId === "p1" && state.transMode !== "proposed") {
+      populateTransicionSidebar();
+    } else {
+      populateSidebar(FLOORS[state.floorId]);
+    }
+    syncSelectionHighlight();
+    renderInspector();
+  }
+
   function syncTransitionUI() {
+    const isSanitary = state.planMode === "sanitary";
     const isP1 = state.floorId === "p1";
     const bar = document.getElementById("transition-bar");
     const card = document.getElementById("canvas-card");
@@ -4542,8 +8612,8 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     const pct = document.getElementById("trans-pct");
     const sliderWrap = document.getElementById("trans-slider-wrap");
 
-    if (bar) bar.classList.toggle("is-hidden", !isP1);
-    if (card) card.classList.toggle("has-transition-bar", isP1);
+    if (bar) bar.classList.toggle("is-hidden", isSanitary || !isP1);
+    if (card) card.classList.toggle("has-transition-bar", !isSanitary && isP1);
 
     document.querySelectorAll(".trans-btn[data-trans-mode]").forEach((btn) => {
       const active = btn.dataset.transMode === state.transMode;
@@ -4556,7 +8626,7 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     if (sliderWrap) sliderWrap.style.opacity = state.transMode === "compare" ? "1" : "0.45";
 
     const svgEl = document.getElementById("plan-svg");
-    applyTransicionBlend(svgEl, isP1 ? state.transMode : "proposed", state.transBlend);
+    applyTransicionBlend(svgEl, !isSanitary && isP1 ? state.transMode : "proposed", isSanitary ? 100 : state.transBlend);
   }
 
   function setTransitionMode(mode) {
@@ -4604,6 +8674,23 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       renderTransicionLayer(svgEl.querySelector("#layer-floor-root"), PROTOTIPO_TRANSICION_DATA, callbacks);
     }
 
+    if (renderPropuestasLayer && PROTOTIPO_PROPUESTAS_DATA) {
+      renderPropuestasLayer(
+        svgEl.querySelector("#layer-floor-root"),
+        PROTOTIPO_PROPUESTAS_DATA[floorId],
+        callbacks,
+        state.approvedDraft
+      );
+    }
+
+    if (renderPrototipoSanitaryLayer && PROTOTIPO_SANITARIO_DATA && PROTOTIPO_SANITARIO_DATA[floorId]) {
+      renderPrototipoSanitaryLayer(
+        svgEl.querySelector("#layer-floor-root"),
+        PROTOTIPO_SANITARIO_DATA[floorId],
+        callbacks
+      );
+    }
+
     // Actualizar botones y encabezado
     document.querySelectorAll(".view-btn[data-floor]").forEach((btn) => {
       const active = btn.dataset.floor === floorId;
@@ -4611,15 +8698,19 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    document.getElementById("topbar-subtitle").textContent = `${data.subtitle} · Sistema: ${data.meta.sistemaEstructural}`;
+    syncTopbarText();
     const refToggleWrap = document.getElementById("wrap-ref-p1");
     if (refToggleWrap) {
-      refToggleWrap.classList.toggle("is-hidden", floorId === "p1");
+      refToggleWrap.classList.toggle("is-hidden", state.planMode === "sanitary" || floorId === "p1");
     }
 
+    renderProposalsSidebar(floorId);
+    if (toolState.sketcher) toolState.sketcher.setFloor(floorId);
     applyLayerToggles();
     syncTransitionUI();
-    if (floorId === "p1" && state.transMode !== "proposed") {
+    if (state.planMode === "sanitary") {
+      populateSanitarySidebar(floorId);
+    } else if (floorId === "p1" && state.transMode !== "proposed") {
       populateTransicionSidebar();
     } else {
       populateSidebar(data);
@@ -4635,7 +8726,6 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     switchFloor("p1");
 
     // Inicializar herramientas interactivas una sola vez
-    const toolState = { measure: null, picker: null };
     const panZoom = initPanZoom(svgEl, {
       zoomInBtn: document.getElementById("zoom-in"),
       zoomOutBtn: document.getElementById("zoom-out"),
@@ -4643,7 +8733,8 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       labelEl: document.getElementById("zoom-level"),
       isPanBlocked: () =>
         (toolState.measure && toolState.measure.isActive()) ||
-        (toolState.picker && toolState.picker.isActive()),
+        (toolState.picker && toolState.picker.isActive()) ||
+        (toolState.sketcher && toolState.sketcher.isActive()),
     });
 
     toolState.measure = initMeasureTool(svgEl, {
@@ -4651,6 +8742,10 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       toggleBtn: document.getElementById("tool-measure"),
       coordsEl: document.getElementById("hud-coords"),
       statusEl: document.getElementById("hud-status"),
+      onActivate: () => {
+        if (toolState.picker && toolState.picker.isActive()) toolState.picker.deactivate();
+        if (toolState.sketcher && toolState.sketcher.isActive()) toolState.sketcher.deactivate();
+      },
     });
 
     toolState.picker = initCoordPicker(svgEl, {
@@ -4659,10 +8754,35 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       pinnedHudEl: document.getElementById("hud-pinned-coord"),
       trayEl: document.getElementById("pin-tray"),
       statusEl: document.getElementById("hud-status"),
+      isBlocked: () => !!(toolState.sketcher && toolState.sketcher.isActive()),
       onActivate: () => {
-        if (toolState.measure && toolState.measure.isActive()) toolState.measure.setActive(false);
+        if (toolState.measure && toolState.measure.isActive()) toolState.measure.deactivate();
+        if (toolState.sketcher && toolState.sketcher.isActive()) toolState.sketcher.deactivate();
       },
     });
+
+    if (initWallSketcher) {
+      toolState.sketcher = initWallSketcher(svgEl, {
+        panZoom,
+        toggleBtn: document.getElementById("tool-sketch"),
+        trayEl: document.getElementById("sketch-tray"),
+        statusEl: document.getElementById("hud-status"),
+        getFloorInfo: () => ({
+          id: state.floorId,
+          label: FLOORS[state.floorId].shortLabel,
+          data: FLOORS[state.floorId],
+          proposals:
+            state.proposalsVisible && PROTOTIPO_PROPUESTAS_DATA
+              ? PROTOTIPO_PROPUESTAS_DATA[state.floorId]
+              : null,
+        }),
+        getFloorLabel: (fid) => (FLOORS[fid] && FLOORS[fid].shortLabel) || fid,
+        onActivate: () => {
+          if (toolState.measure && toolState.measure.isActive()) toolState.measure.deactivate();
+          if (toolState.picker && toolState.picker.isActive()) toolState.picker.deactivate();
+        },
+      });
+    }
 
     // Clic en vacío suelta selección
     svgEl.addEventListener("click", () => {
@@ -4676,6 +8796,11 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
     // Botones de cambio de planta
     document.querySelectorAll(".view-btn[data-floor]").forEach((btn) => {
       btn.addEventListener("click", () => switchFloor(btn.dataset.floor));
+    });
+
+    // Botones de cambio de tipo de plano (Arquitectónico / Plano Sanitario)
+    document.querySelectorAll(".view-btn[data-plan-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => setPlanMode(btn.dataset.planMode));
     });
 
     // Controles de transición (1.ª planta)
@@ -4698,11 +8823,31 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       });
     }
 
-    // Checkboxes de capas
-    ["toggle-dims", "toggle-structure", "toggle-furniture", "toggle-grid", "toggle-cadastre", "toggle-ref-p1"].forEach((id) => {
+    // Checkboxes de capas (arquitectónicas y sanitarias)
+    [
+      "toggle-dims",
+      "toggle-structure",
+      "toggle-furniture",
+      "toggle-grid",
+      "toggle-cadastre",
+      "toggle-proposals",
+      "toggle-ref-p1",
+      "toggle-san-potable",
+      "toggle-san-hotwater",
+      "toggle-san-greywater",
+      "toggle-san-blackwater",
+      "toggle-san-stormwater",
+      "toggle-san-nodes",
+      "toggle-san-wetwalls",
+      "toggle-san-dim-arch",
+    ].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("change", applyLayerToggles);
     });
+
+    // Botón copiar propuestas pre-aprobadas
+    const copyApprovedBtn = document.getElementById("btn-copy-approved");
+    if (copyApprovedBtn) copyApprovedBtn.addEventListener("click", copyApprovedProposals);
 
     // Imprimir
     const printBtn = document.getElementById("btn-print");
@@ -4715,13 +8860,35 @@ window.CasaPlan.PROTOTIPO_TRANSICION_DATA = {
       if (e.key === "1") switchFloor("p1");
       else if (e.key === "2") switchFloor("p2");
       else if (e.key === "3") switchFloor("p3");
-      else if ((e.key === "t" || e.key === "T") && state.floorId === "p1") {
+      else if ((e.key === "s" || e.key === "S") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        setPlanMode(state.planMode === "sanitary" ? "arch" : "sanitary");
+      } else if (e.key === "p" || e.key === "P") {
+        if (state.planMode !== "arch") return;
+        const pt = document.getElementById("toggle-proposals");
+        if (pt) {
+          pt.checked = !pt.checked;
+          applyLayerToggles();
+        }
+      } else if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (toolState.sketcher) toolState.sketcher.toggle();
+      } else if ((e.key === "t" || e.key === "T") && state.floorId === "p1" && state.planMode === "arch") {
         setTransitionMode(state.transMode === "compare" ? "proposed" : "compare");
-      } else if (e.key === "Escape" && state.pinnedItem) {
-        state.pinnedItem = null;
-        state.hoveredItem = null;
-        syncSelectionHighlight();
-        renderInspector();
+      } else if (e.key === "Escape") {
+        if (toolState.sketcher && toolState.sketcher.handleEscape()) return;
+        if (toolState.measure && toolState.measure.isActive()) {
+          toolState.measure.deactivate();
+          return;
+        }
+        if (toolState.picker && toolState.picker.isActive()) {
+          toolState.picker.deactivate();
+          return;
+        }
+        if (state.pinnedItem) {
+          state.pinnedItem = null;
+          state.hoveredItem = null;
+          syncSelectionHighlight();
+          renderInspector();
+        }
       }
     });
   }
