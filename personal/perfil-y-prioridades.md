@@ -10,9 +10,11 @@
   - **MeTeacher:** en espera.
   - **TraceZones:** en desarrollo con 2 amigos (yo llevo ingeniería de software).
   - **Zion (v0.1):** centralizar contexto de proyectos (y tablero de tareas/tableros).
+  - **The Vault:** terminado (app offline Zero-Knowledge de contraseñas, suscripciones y 2FA).
 - **Herramientas base:**
   - **Zion (v0.1):** centralizar contexto de proyectos, tablero (Kanban, lista, agenda, Gantt).
   - **Cerebro:** este repositorio (contexto, decisiones, aprendizaje y realidad).
+  - **Mi cerebro (Google Docs):** resumen móvil mínimo y captura rápida.
   - **Gestor de contraseñas:** para todo secreto, token o llave privada.
   - **Antigravity:** para editar y conversar con contexto.
 

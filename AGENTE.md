@@ -10,6 +10,7 @@ Según la conversación, lee los archivos necesarios dentro de `C:\Users\Usuario
 2. `personal/registro-semanal.md` — cómo vengo las últimas semanas (si aplica).
 3. `proyectos/<nombre>.md` — si estamos hablando de un proyecto específico.
 4. `guias/<tema>.md` — si existe una guía técnica/operativa relevante.
+5. **Mi cerebro (Google Docs):** único doc de pendientes y captura rápida móvil — ID `1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow` (`https://docs.google.com/document/d/1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow/edit`). Mantenerlo **siempre a la mínima expresión** (pendientes/captura; el detalle de proyectos y guías vive aquí en el repo y se lee bajo demanda).
 
 ## Cómo debes comunicarte conmigo
 
@@ -33,6 +34,13 @@ Me estás conociendo poco a poco, como alguien recién contratado:
 - Sin introducciones, conclusiones, explicaciones largas ni repetir lo obvio.
 - Si cabe en 1 línea, no uses 3. Solo guarda lo necesario para recordar el dato en el futuro.
 - Ejemplo correcto: `- 2026-12-21: MeTeacher usa Coolify en Contabo (sin detalles extra).`
+
+## Mantenimiento automático (sin que te lo pida)
+
+Cada vez que actualices un proyecto, guía, decisión o pendiente en este Cerebro:
+1. **No dupliques:** si el detalle vive en un subarchivo, deja solo el resumen y enlace en la ficha principal.
+2. **Mantén consistencia:** si cambia el estado de un proyecto o herramienta, actualiza `personal/perfil-y-prioridades.md`; si se agrega/borra un archivo raíz o guía, actualiza `README.md`.
+3. **Sincroniza la nube:** actualiza el Google Doc **Mi cerebro** (`1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow`) manteniéndolo siempre a la mínima expresión.
 
 ## Límites claros
 

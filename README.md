@@ -8,6 +8,7 @@ Mi cuaderno personal y base de contexto en Markdown (compatible con Obsidian, VS
 
 - **Zion (app propia v0.1):** *qué hacer y cuándo* (Kanban, lista, agenda, Gantt).
 - **Cerebro (esta carpeta):** *qué es, cómo funciona, dónde vive, qué decidí y cuál es mi realidad actual*.
+- **Mi cerebro (Google Docs):** resumen móvil a la mínima expresión y captura rápida diaria.
 - **Gestor de contraseñas:** *secretos* (contraseñas, tokens, llaves privadas). **Nunca** se guardan aquí.
 
 ## Mapa del repositorio
@@ -26,10 +27,12 @@ Cerebro/
 │   ├── meteacher.md
 │   ├── eduworld.md
 │   ├── tracezones.md
+│   ├── the-vault.md
 │   ├── casa.md                  # Ficha del proyecto de casa (3 plantas)
 │   └── casa/                    # prototipo/, estado-actual/, anteproyecto/
 ├── guias/
-│   └── _plantilla-guia.md       # Molde para guías operativas/técnicas (ej. VPS Contabo)
+│   ├── _plantilla-guia.md       # Molde para guías operativas/técnicas
+│   └── vps-contabo.md           # VPS Contabo (Coolify, MeTeacher, Supabase)
 └── notas/
     └── inbox.md                 # Captura rápida al vuelo
 ```
