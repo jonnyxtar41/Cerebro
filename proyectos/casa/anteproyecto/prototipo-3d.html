@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visor 3D — Proyecto Casa (3 Plantas + Estado Actual)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="prototipo-3d.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-block">
+      <div class="title-row">
+        <h1>Proyecto Casa — Visor 3D <span class="badge-sub badge-3d">Maqueta interactiva</span></h1>
+        <nav class="suite-nav" aria-label="Visores del anteproyecto">
+          <a class="suite-link" href="estado-actual.html">Estado Actual 2D</a>
+          <a class="suite-link" href="prototipo-propuesto.html">Prototipo 2D</a>
+          <a class="suite-link is-current" href="prototipo-3d.html" aria-current="page">Vista 3D</a>
+        </nav>
+        <div class="view-switcher" role="group" aria-label="Modelo 3D">
+          <button type="button" class="view-btn is-active" data-project-mode="proposed" aria-pressed="true">Propuesto (3 Pl.)</button>
+          <button type="button" class="view-btn" data-project-mode="existing" aria-pressed="false">Estado Actual (1 Pl.)</button>
+        </div>
+      </div>
+      <p>Terreno real 8.03 × 12.00 m · P1 hormigón/metal + P2/P3 estructura metálica · Escalera en L doble abanico a 30°</p>
+    </div>
+
+    <div class="controls" aria-label="Acciones rápidas">
+      <label class="toggle" title="Mostrar u ocultar la franja extra oficial (+0.47 m al Este)"><input type="checkbox" id="toggle-top-cadastre" /><span class="dot" style="background:#7c3aed"></span>Extra terreno (+0.47 m)</label>
+      <button type="button" id="btn-capture-png" class="btn-capture" title="Guardar captura de la vista actual en PNG">Capturar PNG</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="canvas-card canvas-card-3d" id="canvas-card">
+      <div class="cam-bar" role="group" aria-label="Cámaras rápidas">
+        <button type="button" class="cam-btn is-active" data-cam="nw" aria-pressed="true">Esquina NO</button>
+        <button type="button" class="cam-btn" data-cam="north" aria-pressed="false">Fachada N</button>
+        <button type="button" class="cam-btn" data-cam="west" aria-pressed="false">Fachada O</button>
+        <button type="button" class="cam-btn" data-cam="se" aria-pressed="false">Esquina SE</button>
+        <button type="button" class="cam-btn" data-cam="top" aria-pressed="false">Cenital</button>
+        <button type="button" class="cam-btn" data-cam="stairs" aria-pressed="false">Foco Escalera</button>
+      </div>
+
+      <div id="viewport-3d" class="viewport-3d" role="img" aria-label="Modelo 3D interactivo de la casa de 3 plantas"></div>
+
+      <div class="hud-bar" aria-live="polite">
+        <span id="hud-status" class="hud-status">Arrastrar: orbitar · Clic derecho/Shift: mover · Rueda: zoom · Teclas 1/2/3: plantas · X: Rayos X · R: reiniciar vista</span>
+      </div>
+    </section>
+
+    <aside class="sidebar sidebar-3d">
+      <div id="inspector" class="info-box"></div>
+
+      <section class="panel-section" data-proposed-only="true">
+        <h2>Diseño de Fachada</h2>
+        <div class="facade-switcher" role="group" aria-label="Estilo de fachada">
+          <button type="button" class="facade-btn is-active" data-facade-style="prop1" aria-pressed="true">Marco Cálido</button>
+          <button type="button" class="facade-btn" data-facade-style="prop2" aria-pressed="false">Blanco + Negro</button>
+          <button type="button" class="facade-btn" data-facade-style="technical" aria-pressed="false">Técnico</button>
+        </div>
+        <label class="check-pill evening-pill"><input type="checkbox" id="toggle-evening-mode" />Luz atardecer (LED exterior)</label>
+      </section>
+
+      <section class="panel-section" data-proposed-only="true">
+        <h2>Plantas visibles</h2>
+        <div class="check-grid">
+          <label class="check-pill"><input type="checkbox" id="toggle-floor-p1" checked />1.ª Planta</label>
+          <label class="check-pill"><input type="checkbox" id="toggle-floor-p2" checked />2.ª Planta</label>
+          <label class="check-pill"><input type="checkbox" id="toggle-floor-p3" checked />3.ª Planta</label>
+          <label class="check-pill"><input type="checkbox" id="toggle-floor-roof" checked />Cubierta</label>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Capas</h2>
+        <div class="check-grid">
+          <label class="check-pill"><input type="checkbox" id="toggle-layer-structure" checked />Estructura</label>
+          <label class="check-pill"><input type="checkbox" id="toggle-layer-furniture" checked />Mobiliario</label>
+          <label class="check-pill"><input type="checkbox" id="toggle-layer-cadastre" />Extra terreno (+0.47 m)</label>
+          <label class="check-pill"><input type="checkbox" id="toggle-layer-lot" checked />Terreno/Calles</label>
+        </div>
+      </section>
+
+      <section class="panel-section" data-proposed-only="true">
+        <h2>Cubierta P3 (Este → Oeste)</h2>
+        <div class="roof-switcher" role="group" aria-label="Estilo de cubierta">
+          <button type="button" class="roof-btn is-active" data-roof-style="parapeto" aria-pressed="true">Con parapeto</button>
+          <button type="button" class="roof-btn" data-roof-style="vista" aria-pressed="false">Cubierta vista</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Corte y Rayos X</h2>
+        <div class="slider-control">
+          <div class="slider-head">
+            <label for="slider-wall-opacity">Opacidad de muros</label>
+            <span id="val-wall-opacity">100%</span>
+          </div>
+          <input type="range" id="slider-wall-opacity" min="15" max="100" step="5" value="100" />
+        </div>
+        <div class="slider-control">
+          <div class="slider-head">
+            <label for="slider-section-h">Corte horizontal (altura)</label>
+            <span id="val-section-h">Sin corte</span>
+          </div>
+          <input type="range" id="slider-section-h" min="0.5" max="11.0" step="0.25" value="11.0" />
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Leyenda rápida</h2>
+        <ul class="legend">
+          <li><span class="swatch" style="background:#64748b"></span>Columnas hormigón existentes (C2–C9)</li>
+          <li><span class="swatch" style="background:#0f766e"></span>Columnas nuevas / acero (P1–P2)</li>
+          <li><span class="swatch" style="background:#0284c7"></span>Pórticos y vigas metálicas principales</li>
+          <li><span class="swatch" style="background:#c2956b"></span>Escalera en L doble abanico (18C)</li>
+          <li><span class="swatch" style="background:#7c3aed;opacity:.45"></span>Brecha oficial Este (+0.47 m catastro)</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="data/prototipo-p1-data.js"></script>
+  <script src="data/prototipo-p2-data.js"></script>
+  <script src="data/prototipo-p3-data.js"></script>
+  <script src="data/estado-actual-data.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/3d/config-3d.js"></script>
+  <script src="js/3d/geometry-lot.js"></script>
+  <script src="js/3d/geometry-slabs.js"></script>
+  <script src="js/3d/geometry-walls.js"></script>
+  <script src="js/3d/geometry-stairs.js"></script>
+  <script src="js/3d/geometry-structure.js"></script>
+  <script src="js/3d/geometry-furniture.js"></script>
+  <script src="js/3d/geometry-facade.js"></script>
+  <script src="js/3d/camera-controls.js"></script>
+  <script src="js/3d/scene-builder.js"></script>
+  <script src="js/3d/viewer-3d-app.js"></script>
+</body>
+</html>

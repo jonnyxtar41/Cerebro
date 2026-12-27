@@ -17,6 +17,7 @@ $scriptFiles = @(
   "data\prototipo-sanitario-data.js",
   "js\prototipo-renderer.js",
   "js\transicion-renderer.js",
+  "js\propuestas-state.js",
   "js\propuestas-renderer.js",
   "js\prototipo-sanitario-renderer.js",
   "js\pan-zoom.js",
@@ -43,6 +44,11 @@ if ($html -notmatch $scriptsPattern) { throw "No se encontró el bloque de scrip
 $styleBlock = "<style>`n$css`n</style>"
 $html = [regex]::Replace($html, $cssPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $styleBlock })
 $html = [regex]::Replace($html, $scriptsPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $scripts })
+
+# Reescribir enlaces de navegación hacia versiones standalone
+$html = $html.Replace('href="estado-actual.html"', 'href="estado-actual-standalone.html"')
+$html = $html.Replace('href="prototipo-propuesto.html"', 'href="prototipo-propuesto-standalone.html"')
+$html = $html.Replace('href="prototipo-3d.html"', 'href="prototipo-3d-standalone.html"')
 
 $outPath = Join-Path $BaseDir "prototipo-propuesto-standalone.html"
 [System.IO.File]::WriteAllText($outPath, $html, [System.Text.UTF8Encoding]::new($false))

@@ -100,6 +100,37 @@ body {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
+.suite-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.suite-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.suite-link:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.suite-link.is-current {
+  background: #0f172a;
+  color: #ffffff;
+}
+
 .is-hidden {
   display: none !important;
 }
@@ -759,6 +790,11 @@ body.view-electric.electric-dim-arch #layer-sanitary {
     <div class="title-block">
       <div class="title-row">
         <h1 id="topbar-title">Estado Actual — 1.ª Planta <span class="badge-sub">Mi Lote · Etapa 1</span></h1>
+        <nav class="suite-nav" aria-label="Visores del anteproyecto">
+          <a class="suite-link is-current" href="estado-actual-standalone.html" aria-current="page">Estado Actual 2D</a>
+          <a class="suite-link" href="prototipo-propuesto-standalone.html">Prototipo 2D</a>
+          <a class="suite-link" href="prototipo-3d-standalone.html">Vista 3D</a>
+        </nav>
         <div class="view-switcher" role="group" aria-label="Cambiar tipo de plano">
           <button type="button" id="btn-view-arch" class="view-btn is-active" aria-pressed="true">Arquitectónico</button>
           <button type="button" id="btn-view-sanitary" class="view-btn" aria-pressed="false">Plano Sanitario</button>
@@ -3916,7 +3952,7 @@ window.CasaPlan.PLANO_ELECTRICO_DATA = {
   }
 
   window.CasaPlan = window.CasaPlan || {};
-  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl }) {
+  window.CasaPlan.initMeasureTool = function initMeasureTool(svgEl, { panZoom, toggleBtn, coordsEl, statusEl, onActivate }) {
     const { COORDS } = window.CasaPlan;
     const layer = svgEl.querySelector("#layer-measure");
     if (!layer || !panZoom || !COORDS) return null;
@@ -4010,6 +4046,9 @@ window.CasaPlan.PLANO_ELECTRICO_DATA = {
 
     function setActive(next) {
       state.active = next;
+      if (state.active && typeof onActivate === "function") {
+        onActivate();
+      }
       state.p1 = null;
       state.p2 = null;
       state.hover = null;
@@ -4130,7 +4169,7 @@ window.CasaPlan.PLANO_ELECTRICO_DATA = {
   window.CasaPlan = window.CasaPlan || {};
   window.CasaPlan.initCoordPicker = function initCoordPicker(
     svgEl,
-    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate }
+    { panZoom, toggleBtn, pinnedHudEl, trayEl, statusEl, onActivate, isBlocked }
   ) {
     const { COORDS } = window.CasaPlan;
     if (!svgEl || !panZoom || !COORDS) return null;
@@ -4331,6 +4370,7 @@ window.CasaPlan.PLANO_ELECTRICO_DATA = {
       (e) => {
         const shouldPin = state.active || e.shiftKey;
         if (!shouldPin || e.defaultPrevented) return;
+        if (typeof isBlocked === "function" && isBlocked()) return;
         e.preventDefault();
         e.stopPropagation();
         addPin(getMeterPoint(e));

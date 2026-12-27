@@ -108,13 +108,15 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         points: [
           [5.55, 11.45],
           [5.55, 10.62],
-          [2.28, 10.62],
+          [1.94, 10.62],
+          [1.94, 9.35],
+          [2.28, 9.35],
           [2.28, 7.68],
         ],
         branches: [
-          [[2.28, 10.15], [3.15, 10.15]],
+          [[1.94, 10.15], [3.15, 10.15]],
         ],
-        label: { text: "Presión Ø 3/4\" → MP-1", x: 2.10, y: 8.65, rotate: -90 },
+        label: { text: "Presión Ø 3/4\" → MP-1", x: 1.78, y: 8.65, rotate: -90 },
         note: "Sube presión desde bomba de cisterna hacia cocina (fregadero), calefón exterior (CAL) y montante MP-1 en ducto DH-O (x=2.28, y=7.68). En pared solo suben derivaciones verticales.",
       },
       {
@@ -183,9 +185,9 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "CPVC / PPR térmico",
         status: "propuesto",
         points: [
-          [2.28, 9.35],
-          [2.65, 9.35],
-          [2.65, 10.15],
+          [1.94, 9.35],
+          [2.45, 9.35],
+          [2.45, 10.15],
           [3.15, 10.15],
         ],
         label: { text: "AC Ø 1/2\"", x: 2.86, y: 9.75 },
@@ -200,12 +202,11 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "CPVC / PPR térmico",
         status: "propuesto",
         points: [
-          [2.28, 9.35],
-          [2.16, 9.35],
-          [2.16, 7.68],
+          [1.94, 9.35],
+          [1.94, 7.68],
           [2.28, 7.68],
         ],
-        label: { text: "AC → MC-1", x: 1.98, y: 8.40, rotate: -90 },
+        label: { text: "AC → MC-1", x: 1.78, y: 8.40, rotate: -90 },
         note: "Sube agua caliente por el ducto/mocheta DH-O hacia el Baño Compartido de 2.ª planta.",
       },
       {
@@ -217,8 +218,8 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "CPVC / PPR térmico",
         status: "propuesto",
         points: [
-          [2.28, 9.35],
-          [2.28, 10.35],
+          [1.94, 9.35],
+          [1.94, 10.35],
           [5.30, 10.35],
           [5.30, 6.06],
           [5.20, 6.06],
@@ -343,7 +344,7 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
           [1.45, 7.68],
           [1.45, 7.35],
         ],
-        note: "Cae en la esquina exterior del retranqueo Comedor/Cocina (en mocheta liviana forrada, nunca picando bloque de 9 cm) y entra directo en CR-P1.",
+        note: "Cae en la esquina NO interior de la Cocina (mocheta liviana forrada, bajo inodoro P2, nunca picando bloque de 9 cm) y entra directo en CR-P1.",
       },
       {
         id: "p1-an-dh-so-crp2",
@@ -465,14 +466,14 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
     wetWalls: [
       {
         id: "p1-ww-cocina",
-        x: 2.45, y: 10.31, w: 2.58, h: 0.15,
+        x: 2.10, y: 10.31, w: 2.93, h: 0.15,
         label: "Muro húmedo 15 cm · Cocina",
         shortLabel: "15 cm",
         note: "Respaldo sanitario de 15 cm tras el mesón Sur para alojar AP/AC Ø 1/2\" y codo Ø 2\" del fregadero sin rozar horizontalmente el bloque de 9 cm.",
       },
       {
         id: "p1-ww-bano-soc",
-        x: 5.95, y: 7.29, w: 0.91, h: 0.15,
+        x: 5.95, y: 7.30, w: 0.95, h: 0.15,
         label: "Mocheta 15 cm · Baño Social",
         shortLabel: "15 cm",
         note: "Engrosamiento local de 15 cm tras el lavamanos bajo escalera para ocultar AP Ø 1/2\" y descarga Ø 2\" sin debilitar el tabique de 9 cm.",
@@ -487,12 +488,12 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
       { id: "p1-n-crp2", kind: "manhole-square", x: 1.50, y: 10.90, code: "CR-P2", name: "Caja de registro patio CR-P2", diameter: "Cuadrada", status: "existente", note: "Recibe TG-1 (cocina), lavadero SO, colector Patio Sur (DH-SE + lavadora + RP) y previsión DH-SO." },
       { id: "p1-n-llg", kind: "valve", x: 1.58, y: 6.02, code: "LL-G", name: "Llave de paso general + válvula check", diameter: "Ø 3/4\"", heightM: "h: 0.35 m (caja)", status: "propuesto", note: "Corrige la falta de corte interior actual. Ubicada en patio Oeste accesible tras la cochera, en caja con tapa." },
       { id: "p1-n-cis", kind: "cistern", x: 5.55, y: 11.45, code: "CIS", name: "Cisterna subterránea (~2.5 m³) + bomba", diameter: "2.5 m³ · 1/2–1 HP", status: "propuesto", note: "Sugerida en Patio Sur (a >3.9 m de CR-P2/CR-P1 para higiene). Garantiza presión constante en 2.ª y 3.ª planta, con flotador y bypass directo." },
-      { id: "p1-n-cal", kind: "heater", x: 2.28, y: 9.35, code: "CAL", name: "Calefón exterior ventilado", diameter: "AC Ø 1/2\"", heightM: "h: 1.45 m", status: "propuesto", note: "Instalado en pared exterior Oeste de la cocina (aireado hacia el patio). Alimenta agua caliente a Cocina P1 y ambos baños de P2." },
+      { id: "p1-n-cal", kind: "heater", x: 1.94, y: 9.35, code: "CAL", name: "Calefón exterior ventilado", diameter: "AC Ø 1/2\"", heightM: "h: 1.45 m", status: "propuesto", note: "Instalado en pared exterior Oeste de la cocina (aireado hacia el patio). Alimenta agua caliente a Cocina P1 y ambos baños de P2." },
       { id: "p1-n-tg1", kind: "grease-trap", x: 2.25, y: 10.90, code: "TG-1", name: "Trampa de grasa exterior", diameter: "60×40 cm", status: "propuesto", note: "Intercala el desagüe de cocina antes de CR-P2 para retener aceites y sólidos." },
       { id: "p1-n-tl1", kind: "cleanout", x: 5.20, y: 6.45, code: "TL-1", name: "Tapón de limpieza base DH-C", diameter: "Ø 4\"", status: "propuesto", note: "Registro roscado en la base de la bajante BN-2 (adosada a columna C5) para sondeo y mantenimiento sin picar piso." },
 
       // Ductos verticales (llegan desde P2/P3)
-      { id: "p1-n-dho", kind: "stack-down", x: 2.28, y: 7.68, code: "DH-O", name: "Ducto húmedo Oeste (llega de P2)", diameter: "BN 4\" · BG 2–3\" · AP/AC", status: "propuesto", note: "Cae en esquina exterior del retranqueo Comedor/Cocina (sin estorbar patio). Descarga directo a CR-P1." },
+      { id: "p1-n-dho", kind: "stack-down", x: 2.28, y: 7.68, code: "DH-O", name: "Ducto húmedo Oeste (llega de P2)", diameter: "BN 4\" · BG 2–3\" · AP/AC", status: "propuesto", note: "Cae en esquina NO interior de la Cocina (mocheta liviana forrada, bajo inodoro P2). Descarga directo a CR-P1." },
       { id: "p1-n-dhc", kind: "stack-down", x: 5.20, y: 6.06, code: "DH-C", name: "Ducto húmedo Central (llega de P2)", diameter: "BN 4\" · BG 2–3\" · AP/AC", status: "propuesto", note: "Mocheta acústica adosada a C5 (fuera del hueco de escalera). Recibe Baño Principal P2 y se une al Baño Social en P1." },
       { id: "p1-n-dhse", kind: "stack-down", x: 7.82, y: 10.58, code: "DH-SE", name: "Ducto húmedo SE (llega de P3)", diameter: "BG 2\" · AP 1/2\"", status: "propuesto", note: "Pegado a columna C9 por fuera del muro Sur; descarga cocineta P3 hacia colector Patio Sur." },
       { id: "p1-n-dhso", kind: "stack-down", x: 0.96, y: 11.32, code: "DH-SO", name: "Ducto reserva SO (futuro ½ baño P3)", diameter: "BN 4\" prev.", status: "previsto", note: "Previsión vertical en patio SO a 0.68 m de CR-P2; dejar tapón roscado listo en piso." },
@@ -557,17 +558,16 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "PVC / PPR presión",
         status: "propuesto",
         points: [
-          [2.28, 7.68],
-          [1.02, 7.68],
-          [1.02, 6.00],
-          [1.37, 6.00],
+          [1.38, 7.68],
+          [3.20, 7.68],
+          [3.20, 7.54],
         ],
         branches: [
-          [[2.28, 7.68], [2.43, 7.45]],
-          [[1.43, 7.68], [1.43, 7.20]],
+          [[1.38, 7.68], [1.38, 7.08]],
+          [[2.28, 7.68], [2.28, 7.47]],
         ],
-        label: { text: "AP Ø 1/2\"", x: 1.18, y: 6.72, rotate: -90 },
-        note: "Sale de montante MP-1 en DH-O empotrada en las paredes húmedas de 15 cm (Oeste y Sur), con llave de paso independiente del baño.",
+        label: { text: "AP Ø 1/2\"", x: 2.82, y: 7.86 },
+        note: "Sale de montante MP-1 en DH-O empotrada en línea recta por la pared húmeda única de 15 cm (Sur), alimentando ducha Oeste, inodoro centro y lavamanos Este, con llave de paso independiente del baño.",
       },
       {
         id: "p2-ap-principal",
@@ -579,15 +579,15 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         status: "propuesto",
         points: [
           [5.20, 6.06],
-          [7.43, 6.06],
-          [7.43, 5.95],
+          [7.49, 6.06],
+          [7.49, 5.80],
         ],
         branches: [
-          [[5.57, 6.06], [5.57, 5.80]],
-          [[6.51, 6.06], [6.51, 5.92]],
+          [[5.57, 6.06], [5.57, 5.83]],
+          [[6.48, 6.06], [6.48, 5.90]],
         ],
         label: { text: "AP Ø 1/2\" (llave corte)", x: 6.60, y: 6.26 },
-        note: "Desde montante MP-2 en DH-C recorre en línea recta empotrada en la pared húmeda de 15 cm (Sur del baño principal) alimentando tina/ducha, inodoro y lavamanos.",
+        note: "Desde montante MP-2 en DH-C recorre en línea recta empotrada en la pared húmeda de 15 cm (Sur del baño principal) alimentando inodoro Oeste, lavamanos centro y tina/ducha Este.",
       },
 
       // --- AGUA CALIENTE ---
@@ -600,16 +600,16 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "CPVC / PPR térmico",
         status: "propuesto",
         points: [
-          [2.28, 7.68],
-          [1.12, 7.68],
-          [1.12, 6.00],
-          [1.37, 6.00],
+          [1.38, 7.08],
+          [1.38, 7.58],
+          [3.20, 7.58],
+          [3.20, 7.54],
         ],
         branches: [
-          [[1.43, 7.68], [1.43, 7.20]],
+          [[2.28, 7.68], [2.28, 7.58]],
         ],
-        label: { text: "AC Ø 1/2\"", x: 1.72, y: 7.56 },
-        note: "Desde MC-1 empotrada en tabique húmedo de 15 cm alimenta ducha y lavamanos del baño compartido.",
+        label: { text: "AC Ø 1/2\"", x: 1.80, y: 7.48 },
+        note: "Desde MC-1 empotrada en la pared húmeda única Sur de 15 cm alimenta en línea recta la ducha Oeste y el lavamanos Este.",
       },
       {
         id: "p2-ac-principal",
@@ -621,11 +621,15 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         status: "propuesto",
         points: [
           [5.20, 6.06],
-          [5.57, 5.80],
-          [7.43, 5.95],
+          [5.20, 5.98],
+          [7.49, 5.98],
+          [7.49, 5.80],
         ],
-        label: { text: "AC Ø 1/2\"", x: 6.02, y: 5.72 },
-        note: "Desde MC-2 empotrada en pared húmeda de 15 cm alimenta tina/ducha y lavamanos del baño principal.",
+        branches: [
+          [[6.48, 5.98], [6.48, 5.90]],
+        ],
+        label: { text: "AC Ø 1/2\"", x: 6.98, y: 5.72 },
+        note: "Desde MC-2 empotrada en pared húmeda Sur de 15 cm alimenta en línea recta lavamanos centro y tina/ducha Este.",
       },
 
       // --- AGUAS GRISES ---
@@ -638,12 +642,15 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "PVC sanitario · S = 2%",
         status: "propuesto",
         points: [
-          [1.37, 6.00],
-          [1.43, 7.20],
+          [1.38, 7.08],
+          [1.38, 7.42],
           [2.28, 7.68],
         ],
-        label: { text: "AG Ø 2\" · S=2%", x: 1.68, y: 6.55, rotate: -90 },
-        note: "Recoge lavamanos y ducha con sifón individual colgada en cielo raso bajo losa P2 hacia la bajante BG-1 (Ø 2\"–3\") en DH-O.",
+        branches: [
+          [[3.20, 7.54], [2.28, 7.68]],
+        ],
+        label: { text: "AG Ø 2\" · S=2%", x: 1.82, y: 7.12 },
+        note: "Recoge la ducha Oeste y el lavamanos Este con sifón individual colgada en cielo raso bajo losa P2 convergiendo hacia la bajante BG-1 (Ø 2\"–3\") en DH-O.",
       },
       {
         id: "p2-ag-principal",
@@ -654,12 +661,12 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "PVC sanitario · S = 2%",
         status: "propuesto",
         points: [
-          [7.43, 5.95],
-          [5.57, 5.80],
+          [7.49, 5.80],
+          [6.48, 5.90],
           [5.20, 6.06],
         ],
-        label: { text: "AG Ø 2\" · S=2%", x: 6.95, y: 5.66 },
-        note: "Línea recta E→O colgada en cielo raso sobre P1 (bajo muro Sur del baño principal) hacia la bajante BG-2 en DH-C.",
+        label: { text: "AG Ø 2\" · S=2%", x: 6.95, y: 5.56 },
+        note: "Línea recta E→O colgada en cielo raso sobre P1 (bajo muro Sur del baño principal) recogiendo tina/ducha Este y lavamanos centro hacia la bajante BG-2 en DH-C.",
       },
 
       // --- AGUAS NEGRAS Y VENTILACIONES ---
@@ -672,10 +679,10 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "PVC sanitario · S = 2%",
         status: "propuesto",
         points: [
-          [2.43, 7.45],
+          [2.28, 7.47],
           [2.28, 7.68],
         ],
-        note: "Descarga muy corta (< 0.30 m) en entrepiso/cielo raso directo a la bajante principal BN-1 en DH-O.",
+        note: "Descarga recta y muy corta (0.21 m) en entrepiso/cielo raso directo a la bajante principal BN-1 en DH-O.",
       },
       {
         id: "p2-an-principal",
@@ -686,11 +693,11 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         material: "PVC sanitario · S = 2%",
         status: "propuesto",
         points: [
-          [6.51, 5.92],
+          [5.57, 5.83],
           [5.20, 6.06],
         ],
-        label: { text: "AN Ø 4\" · S=2%", x: 5.85, y: 6.18 },
-        note: "Tramo recto de 1.32 m por entrepiso/cielo raso (sin atravesar el hueco de escalera ni rozar muros) hacia la bajante BN-2 en DH-C.",
+        label: { text: "AN Ø 4\" · S=2%", x: 5.66, y: 6.18 },
+        note: "Tramo ultracorto (0.43 m) por entrepiso/cielo raso desde el inodoro Oeste directo a la bajante BN-2 en DH-C (sin atravesar el hueco de escalera).",
       },
       {
         id: "p2-vent-desvio-o",
@@ -734,18 +741,11 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
         note: "Tabique liviano con doble perfil (15 cm) para ocultar AP/AC Ø 1/2\" de tina, inodoro y lavamanos y salidas Ø 2\" hacia DH-C.",
       },
       {
-        id: "p2-ww-bano-comp-o",
-        x: 0.90, y: 5.74, w: 0.15, h: 2.06,
-        label: "Pared húmeda 15 cm · Baño Comp. (Oeste)",
-        shortLabel: "15 cm",
-        note: "Tabique de 15 cm para alojar AP/AC del lavamanos, mezcladora de ducha (1.10 / 2.05 m) y la subida de ventilación V1 Ø 2\".",
-      },
-      {
         id: "p2-ww-bano-comp-s",
-        x: 0.90, y: 7.65, w: 1.95, h: 0.15,
+        x: 0.90, y: 7.65, w: 2.79, h: 0.15,
         label: "Pared húmeda 15 cm · Baño Comp. (Sur)",
         shortLabel: "15 cm",
-        note: "Tabique de 15 cm que conecta AP/AC, entrada al ducto DH-O y desvío de ventilación V1.",
+        note: "Pared húmeda única de 15 cm a todo lo largo del baño (2.79 m) que concentra AP/AC de ducha, inodoro y lavamanos, entrada al ducto DH-O y desvío de ventilación V1.",
       },
     ],
 
@@ -763,14 +763,14 @@ window.CasaPlan.PROTOTIPO_SANITARIO_DATA = {
       { id: "p2-n-bp3", kind: "stack-down", x: 0.92, y: 10.42, code: "BP-3", name: "Bajante pluvial BP-3 (paso vertical)", diameter: "Ø 3\" PVC", status: "propuesto", note: "Adosada a columna metálica M3' hacia P1." },
 
       // Aparatos Baño Compartido
-      { id: "p2-n-lav-c", kind: "trap", x: 1.37, y: 6.00, code: "SL", name: "Lavamanos Baño Compartido", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Con sifón hacia línea principal de aguas grises." },
-      { id: "p2-n-ducha-c", kind: "drain", x: 1.43, y: 7.20, code: "SD", name: "Ducha Baño Compartido", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "llave 1.10 m · regadera 2.05 m", status: "propuesto", note: "Prever pendiente de piso ≥1.5% y sifón antiolores." },
-      { id: "p2-n-wc-c", kind: "wc-point", x: 2.43, y: 7.45, code: "WC", name: "Inodoro Baño Compartido", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Pegado a DH-O para descarga vertical inmediata sin codos innecesarios." },
+      { id: "p2-n-lav-c", kind: "trap", x: 3.20, y: 7.54, code: "SL", name: "Lavamanos Baño Compartido", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Lavamanos con mueble al Este con sifón hacia bajante BG-1 en DH-O." },
+      { id: "p2-n-ducha-c", kind: "drain", x: 1.38, y: 7.08, code: "SD", name: "Ducha Baño Compartido", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "llave 1.10 m · regadera 2.05 m", status: "propuesto", note: "Ducha amplia al Oeste con mezcladora en pared húmeda Sur; prever pendiente de piso ≥1.5% y sifón antiolores." },
+      { id: "p2-n-wc-c", kind: "wc-point", x: 2.28, y: 7.47, code: "WC", name: "Inodoro Baño Compartido", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Centrado en x = 2.28 justo frente a DH-O para descarga vertical inmediata sin codos innecesarios." },
 
       // Aparatos Baño Principal
-      { id: "p2-n-tina-p", kind: "drain", x: 5.57, y: 5.80, code: "TD", name: "Tina / Ducha Baño Principal", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "llave 1.10 m · regadera 2.05 m", status: "propuesto", note: "Cerca de DH-C; usar tubería silenciosa o aislamiento acústico en mocheta." },
-      { id: "p2-n-wc-p", kind: "wc-point", x: 6.51, y: 5.92, code: "WC", name: "Inodoro Baño Principal", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Descarga en línea recta E→O hacia BN-2 en DH-C." },
-      { id: "p2-n-lav-p", kind: "trap", x: 7.43, y: 5.95, code: "SL", name: "Lavamanos Baño Principal", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Alineado en muro Sur del baño en suite." },
+      { id: "p2-n-tina-p", kind: "drain", x: 7.49, y: 5.80, code: "TD", name: "Tina / Ducha Baño Principal", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "llave 1.10 m · regadera 2.05 m", status: "propuesto", note: "Tina/ducha reubicada en el nicho Este (0.95 × 1.88 m) con mezcladora y desagüe en pared húmeda Sur hacia DH-C." },
+      { id: "p2-n-wc-p", kind: "wc-point", x: 5.57, y: 5.83, code: "WC", name: "Inodoro Baño Principal", diameter: "AP 1/2\" · AN 4\"", heightM: "h: 0.20 m", status: "propuesto", note: "Inodoro al Oeste junto a DH-C para descarga ultracorta (0.43 m) directo a BN-2." },
+      { id: "p2-n-lav-p", kind: "trap", x: 6.48, y: 5.90, code: "SL", name: "Lavamanos Baño Principal", diameter: "AP/AC 1/2\" · AG 2\"", heightM: "h: 0.55 m", status: "propuesto", note: "Lavamanos con mueble al centro en muro Sur del baño en suite." },
 
       // Sumidero balcón
       { id: "p2-n-balcon", kind: "storm-drain", x: 1.15, y: 1.75, code: "SB", name: "Sumidero Balcón NO", diameter: "Ø 2\"–3\"", status: "propuesto", note: "Desagüe pluvial independiente con rejilla de bronce/inox y pendiente de 1.5% hacia el Oeste." },

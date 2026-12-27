@@ -12,6 +12,11 @@
     <div class="title-block">
       <div class="title-row">
         <h1 id="topbar-title">Prototipo Propuesto — 3 Plantas <span class="badge-sub badge-proto">Sobre terreno real</span></h1>
+        <nav class="suite-nav" aria-label="Visores del anteproyecto">
+          <a class="suite-link" href="estado-actual.html">Estado Actual 2D</a>
+          <a class="suite-link is-current" href="prototipo-propuesto.html" aria-current="page">Prototipo 2D</a>
+          <a class="suite-link" href="prototipo-3d.html">Vista 3D</a>
+        </nav>
         <div class="view-switcher" role="group" aria-label="Seleccionar planta">
           <button type="button" class="view-btn is-active" data-floor="p1" aria-pressed="true">1.ª Planta</button>
           <button type="button" class="view-btn" data-floor="p2" aria-pressed="false">2.ª Planta</button>
@@ -33,6 +38,7 @@
       <label class="toggle" data-plan-only="arch"><input type="checkbox" id="toggle-cadastre" checked /><span class="dot" style="background:#7c3aed"></span>Sombra catastro</label>
       <label class="toggle toggle-proposal" data-plan-only="arch"><input type="checkbox" id="toggle-proposals" checked /><span class="dot" style="background:#db2777"></span>Propuestas IA</label>
       <label class="toggle is-hidden" id="wrap-ref-p1" data-plan-only="arch"><input type="checkbox" id="toggle-ref-p1" checked /><span class="dot" style="background:#0284c7"></span>Huella 1.ª pl.</label>
+      <label class="toggle is-hidden" id="wrap-ref-p2" data-plan-only="arch"><input type="checkbox" id="toggle-ref-p2" checked /><span class="dot" style="background:#ea580c"></span>Huella 2.ª pl.</label>
 
       <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-potable" checked /><span class="dot" style="background:#0284c7"></span>Agua potable</label>
       <label class="toggle is-hidden" data-plan-only="sanitary"><input type="checkbox" id="toggle-san-hotwater" checked /><span class="dot" style="background:#ef4444"></span>Agua caliente</label>
@@ -90,23 +96,38 @@
       </div>
     </section>
 
-    <aside class="sidebar">
-      <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
+    <aside class="sidebar sidebar-split">
+      <div class="sidebar-fixed">
+        <div id="kpi-strip" class="kpi-strip" aria-label="Resumen de superficies"></div>
 
-      <div id="inspector" class="info-box"></div>
+        <div id="inspector" class="info-box"></div>
+      </div>
 
+      <div class="sidebar-scroll">
       <section class="panel-section panel-proposals" id="panel-proposals" aria-label="Borradores de propuestas IA">
         <div class="proposals-head">
           <h2 id="proposals-heading">Propuestas IA — 1.ª Planta</h2>
-          <button type="button" id="btn-copy-approved" class="btn-copy-approved" disabled title="Copia los elementos marcados para aprobarlos en el diseño base">Copiar aprobadas (0)</button>
+          <button type="button" id="btn-copy-approved" class="btn-copy-approved" disabled title="Copia las propuestas aprobadas y descartadas para aplicarlas al proyecto">Copiar decisiones (0)</button>
         </div>
+        <div id="proposals-scale" class="proposals-scale" aria-label="Escala de recomendación"></div>
         <table class="summary-table proposals-table">
           <thead>
-            <tr><th style="width:24px" title="Pre-aprobar (borrador)">Ok</th><th>Elemento</th><th>Estado</th></tr>
+            <tr><th style="width:24px" title="Pre-aprobar (borrador)">Ok</th><th>Elemento</th><th style="width:62px" title="Nivel de recomendación (0–100%)">Recom.</th><th style="width:24px" title="Rechazar y descartar">✕</th></tr>
           </thead>
           <tbody id="proposals-body"></tbody>
         </table>
-        <p class="proposals-hint">Marca lo que quieras aprobar y pulsa <strong>Copiar aprobadas</strong> para pasarlo al diseño base. Atajo: tecla <strong>P</strong>.</p>
+        <div id="proposals-rejected-tray" class="proposals-rejected-tray is-hidden" aria-label="Propuestas descartadas"></div>
+        <p class="proposals-hint">Marca <strong>Ok</strong> para aprobar o <strong>✕</strong> para descartar. Pulsa el botón superior para copiar tus decisiones. Atajo: tecla <strong>P</strong>.</p>
+      </section>
+
+      <section class="panel-section panel-tech-specs" id="panel-tech-specs" aria-label="Especificaciones de alturas y escalera para obra">
+        <h2 id="tech-specs-heading">Alturas y Escalera — Obra</h2>
+        <table class="summary-table">
+          <thead>
+            <tr><th>Parámetro</th><th>Especificación</th></tr>
+          </thead>
+          <tbody id="tech-specs-body"></tbody>
+        </table>
       </section>
 
       <section class="panel-section panel-san-heights is-hidden" id="panel-san-heights" aria-label="Alturas de salidas empotradas">
@@ -139,6 +160,7 @@
         <h2 id="notes-heading">Notas técnicas</h2>
         <ul id="notes-list" class="notes"></ul>
       </section>
+      </div>
     </aside>
   </main>
 
@@ -150,6 +172,7 @@
   <script src="data/prototipo-sanitario-data.js"></script>
   <script src="js/prototipo-renderer.js"></script>
   <script src="js/transicion-renderer.js"></script>
+  <script src="js/propuestas-state.js"></script>
   <script src="js/propuestas-renderer.js"></script>
   <script src="js/prototipo-sanitario-renderer.js"></script>
   <script src="js/pan-zoom.js"></script>

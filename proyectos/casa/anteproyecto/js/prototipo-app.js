@@ -14,6 +14,9 @@
     renderPrototipoFloor,
     renderTransicionLayer,
     applyTransicionBlend,
+    createProposalsStore,
+    PROPOSAL_RECOMMENDATION_SCALE,
+    getRecommendationTier,
     renderPropuestasLayer,
     syncProposalDraftStyles,
     renderPrototipoSanitaryLayer,
@@ -29,6 +32,33 @@
     p3: PROTOTIPO_P3_DATA,
   };
 
+  const REF_FLOOR_CONTROLS = [
+    {
+      floorId: "p1",
+      wrapId: "wrap-ref-p1",
+      inputId: "toggle-ref-p1",
+      layerSelector: "#layer-ref-p1",
+      legendItem: {
+        color: "rgba(14,165,233,0.14)",
+        border: "#0284c7",
+        dashed: true,
+        text: "Huella 1.ª pl. (azul punteado: contorno, muros y ambientes P1)",
+      },
+    },
+    {
+      floorId: "p2",
+      wrapId: "wrap-ref-p2",
+      inputId: "toggle-ref-p2",
+      layerSelector: "#layer-ref-p2",
+      legendItem: {
+        color: "rgba(249,115,22,0.14)",
+        border: "#ea580c",
+        dashed: true,
+        text: "Huella 2.ª pl. (naranja trazo-punto: contorno, muros y baños P2)",
+      },
+    },
+  ];
+
   const LEGENDS = {
     p1: [
       { color: "#1e293b", text: "Muro existente (bloque 0.09 m)" },
@@ -41,10 +71,9 @@
       { color: "rgba(124,58,237,0.16)", border: "#7c3aed", text: "Sombra catastro oficial (8.50 × 12.00 m)" },
     ],
     p2: [
-      { color: "#0f766e", text: "Muros nuevos (estructura liviana 0.09 m)" },
+      { color: "#0f766e", text: "Muros nuevos (bloque normal 0.09 m)" },
       { color: "#dc2626", text: "Eje columnas P1 (C2, C3, C5, C6, C8, C9)" },
       { color: "#0284c7", text: "Columnas metálicas borde voladizo (M1–M3)" },
-      { color: "#0ea5e9", border: "#0284c7", text: "Línea punteada azul: proyección 1.ª planta" },
       { color: "#eaf2e0", border: "#b8cca2", text: "Balcón NO exterior con baranda" },
       { color: "rgba(124,58,237,0.16)", border: "#7c3aed", text: "Sombra catastro oficial (8.50 × 12.00 m)" },
     ],
@@ -75,6 +104,22 @@
     ],
   };
 
+  const proposalsStore = createProposalsStore
+    ? createProposalsStore(PROTOTIPO_PROPUESTAS_DATA)
+    : {
+        isApproved: () => false,
+        isRejected: () => false,
+        getApprovedSet: () => new Set(),
+        getRejectedSet: () => new Set(),
+        getCounts: () => ({ approved: 0, rejected: 0, total: 0 }),
+        toggleApprove: () => false,
+        reject: () => {},
+        restore: () => {},
+        restoreAll: () => {},
+        filterFloorProposals: (fid) => (PROTOTIPO_PROPUESTAS_DATA && PROTOTIPO_PROPUESTAS_DATA[fid]) || { zones: [], beams: [], columns: [], markers: [] },
+        buildDecisionReport: () => "",
+      };
+
   const state = {
     floorId: "p1",
     planMode: "arch", // "arch" | "sanitary"
@@ -82,9 +127,58 @@
     transBlend: 50,
     pinnedItem: null,
     hoveredItem: null,
-    approvedDraft: new Set(),
+    lastInspectorId: null,
     proposalsVisible: true,
+    showRejectedDrawer: false,
   };
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  const VALID_TONES = new Set(["danger", "warn", "ok", "info", "neutral"]);
+
+  function renderInspectorSpecs(specs) {
+    if (!Array.isArray(specs) || specs.length === 0) return "";
+    const rows = specs
+      .map((s) => {
+        if (!s || typeof s !== "object") return "";
+        const toneCls = s.tone && VALID_TONES.has(s.tone) && s.tone !== "neutral" ? ` is-tone-${s.tone}` : "";
+        return `<div class="info-spec-row${toneCls}"><dt>${escapeHtml(s.label)}</dt><dd>${escapeHtml(s.value)}</dd></div>`;
+      })
+      .join("");
+    return rows ? `<dl class="info-specs-list">${rows}</dl>` : "";
+  }
+
+  function renderTechnicalNotes(listEl, notes) {
+    if (!listEl) return;
+    const arr = Array.isArray(notes) ? notes : [];
+    const isGrouped = arr.length > 0 && typeof arr[0] === "object" && arr[0] !== null && Array.isArray(arr[0].items);
+    if (!isGrouped) {
+      listEl.classList.remove("is-grouped");
+      listEl.innerHTML = arr.map((n) => `<li>${escapeHtml(n)}</li>`).join("");
+      return;
+    }
+    listEl.classList.add("is-grouped");
+    listEl.innerHTML = arr
+      .map((g) => {
+        const tone = g.tone && VALID_TONES.has(g.tone) ? g.tone : "neutral";
+        const itemsHtml = (g.items || [])
+          .map((it) => {
+            if (typeof it === "string") return `<li>${escapeHtml(it)}</li>`;
+            const lbl = it.label ? `<strong>${escapeHtml(it.label)}:</strong> ` : "";
+            return `<li>${lbl}${escapeHtml(it.text)}</li>`;
+          })
+          .join("");
+        return `<li class="note-group-item"><details class="note-group is-tone-${tone}"${g.collapsed ? "" : " open"}><summary class="note-group-head"><span class="note-group-title">${escapeHtml(g.title)}</span><span class="note-group-count">${(g.items || []).length}</span></summary><ul class="note-group-list">${itemsHtml}</ul></details></li>`;
+      })
+      .join("");
+  }
 
   const toolState = { measure: null, picker: null, sketcher: null };
 
@@ -126,6 +220,7 @@
     const item = state.hoveredItem || state.pinnedItem;
     const floor = FLOORS[state.floorId];
 
+    const nextInspectorId = item ? item.id : null;
     if (!item) {
       if (state.planMode === "sanitary") {
         box.style.borderLeftColor = "#0284c7";
@@ -133,6 +228,8 @@
         <strong>Inspector hidrosanitario — ${floor.shortLabel}</strong>
         <div class="info-note">Pasa el cursor o haz clic sobre cualquier tubería, ducto vertical (DH), bajante pluvial (BP), cisterna, calefón o caja de registro. Atajos: <strong>1 / 2 / 3</strong> cambian de planta · <strong>S</strong> vuelve a Arquitectónico.</div>
       `;
+        state.lastInspectorId = null;
+        box.scrollTop = 0;
         return;
       }
       const isTrans = state.floorId === "p1" && state.transMode !== "proposed";
@@ -146,6 +243,8 @@
         <strong>Inspector — ${floor.shortLabel}</strong>
         <div class="info-note">Pasa el cursor o haz clic sobre cualquier ambiente, columna, escalera o portón para ver detalles. Atajos: <strong>1 / 2 / 3</strong> cambian de planta · <strong>S</strong> plano sanitario · <strong>T</strong> transición P1 · <strong>C</strong> copia X,Y.</div>
       `;
+      state.lastInspectorId = null;
+      box.scrollTop = 0;
       return;
     }
 
@@ -154,16 +253,55 @@
       ? ` · ${item.areaM2} m²${!item.exterior ? ` (${(Number(item.areaM2) * floor.meta.alturaLibreM).toFixed(1)} m³)` : ""}`
       : "";
 
+    const propActions = item.isProposal && isPinned
+      ? (() => {
+          const isApp = proposalsStore.isApproved(item.id);
+          return `<div class="inspector-prop-actions">
+            <button type="button" class="btn-insp-approve${isApp ? " is-active" : ""}" id="btn-insp-approve">${isApp ? "✓ Aprobada" : "✓ Aprobar"}</button>
+            <button type="button" class="btn-insp-reject" id="btn-insp-reject">✕ Rechazar</button>
+          </div>`;
+        })()
+      : "";
+
+    const recBox = item.isProposal && typeof item.recommendationPct === "number" && getRecommendationTier
+      ? (() => {
+          const tier = getRecommendationTier(item.recommendationPct);
+          const reasonHtml = item.recommendationReason
+            ? `<div class="inspector-rec-reason">${escapeHtml(item.recommendationReason)}</div>`
+            : "";
+          return `<div class="inspector-rec-box">
+            <div class="inspector-rec-head">
+              <strong>Recomendación</strong>
+              <span class="prop-rec-badge" style="color:${tier.color};background:${tier.bg};border-color:${tier.border}">${tier.pct}% · ${escapeHtml(tier.shortLabel)}</span>
+            </div>
+            <div class="inspector-rec-track">
+              <div class="inspector-rec-fill" style="width:${tier.pct}%;background:${tier.barColor}"></div>
+            </div>
+            ${reasonHtml}
+          </div>`;
+        })()
+      : "";
+
+    const specsHtml = renderInspectorSpecs(item.specs);
+
     box.style.borderLeftColor = item.badgeColor || "#0f766e";
     box.innerHTML = `
       <div class="info-header">
         <span class="info-badge" style="background:${item.badgeColor || "#0f766e"}">${item.category || "Elemento"}</span>
         ${isPinned ? '<button type="button" class="btn-unpin" id="btn-unpin">Soltar (Esc)</button>' : ""}
       </div>
-      <strong>${item.name}</strong>
-      <div class="info-meta">${item.dimensions || ""}${areaChunk}</div>
-      <div class="info-note">${item.note || ""}</div>
+      <strong>${escapeHtml(item.name)}</strong>
+      <div class="info-meta">${escapeHtml(item.dimensions || "")}${areaChunk}</div>
+      ${recBox}
+      <div class="info-note">${escapeHtml(item.note || "")}</div>
+      ${specsHtml}
+      ${propActions}
     `;
+
+    if (nextInspectorId !== state.lastInspectorId) {
+      state.lastInspectorId = nextInspectorId;
+      box.scrollTop = 0;
+    }
 
     const unpinBtn = document.getElementById("btn-unpin");
     if (unpinBtn) {
@@ -172,6 +310,22 @@
         state.hoveredItem = null;
         syncSelectionHighlight();
         renderInspector();
+      });
+    }
+
+    const approveBtn = document.getElementById("btn-insp-approve");
+    if (approveBtn) {
+      approveBtn.addEventListener("click", () => {
+        proposalsStore.toggleApprove(item.id);
+        syncProposalVisuals();
+        syncSelectionHighlight();
+      });
+    }
+
+    const rejectBtn = document.getElementById("btn-insp-reject");
+    if (rejectBtn) {
+      rejectBtn.addEventListener("click", () => {
+        rejectProposalById(item.id, item.name);
       });
     }
   }
@@ -186,13 +340,18 @@
         floorId,
         name: z.label,
         status: z.status || "pending",
+        recommendationPct: z.recommendationPct,
+        recommendationReason: z.recommendationReason,
         item: {
           id: z.id,
+          isProposal: true,
           category: z.status === "optional" ? "Propuesta IA · Opcional" : "Propuesta IA · Zona",
           badgeColor: z.status === "optional" ? "#a21caf" : "#db2777",
           name: z.label,
           dimensions: `${z.w.toFixed(2)} m × ${z.h.toFixed(2)} m`,
           note: z.note,
+          recommendationPct: z.recommendationPct,
+          recommendationReason: z.recommendationReason,
         },
       });
     }
@@ -202,13 +361,18 @@
         floorId,
         name: b.label,
         status: b.status || "pending",
+        recommendationPct: b.recommendationPct,
+        recommendationReason: b.recommendationReason,
         item: {
           id: b.id,
+          isProposal: true,
           category: b.status === "optional" ? "Propuesta IA · Viga opcional" : "Propuesta IA · Viga",
           badgeColor: b.status === "optional" ? "#a21caf" : "#db2777",
           name: b.label,
           dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
           note: b.note,
+          recommendationPct: b.recommendationPct,
+          recommendationReason: b.recommendationReason,
         },
       });
     }
@@ -218,13 +382,18 @@
         floorId,
         name: c.label,
         status: c.status || "pending",
+        recommendationPct: c.recommendationPct,
+        recommendationReason: c.recommendationReason,
         item: {
           id: c.id,
+          isProposal: true,
           category: c.status === "optional" ? "Propuesta IA · Pilar opcional" : "Propuesta IA · Pilar",
           badgeColor: c.status === "optional" ? "#a21caf" : "#db2777",
           name: c.label,
           dimensions: `Eje: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
           note: c.note,
+          recommendationPct: c.recommendationPct,
+          recommendationReason: c.recommendationReason,
         },
       });
     }
@@ -234,13 +403,18 @@
         floorId,
         name: m.label,
         status: m.status || "pending",
+        recommendationPct: m.recommendationPct,
+        recommendationReason: m.recommendationReason,
         item: {
           id: m.id,
+          isProposal: true,
           category: m.status === "optional" ? "Propuesta IA · Nota opcional" : "Propuesta IA · Nota",
           badgeColor: m.status === "optional" ? "#a21caf" : "#db2777",
           name: m.label,
           dimensions: `Coordenada: X ${m.x.toFixed(2)} m · Y ${m.y.toFixed(2)} m`,
           note: m.note,
+          recommendationPct: m.recommendationPct,
+          recommendationReason: m.recommendationReason,
         },
       });
     }
@@ -253,13 +427,52 @@
       { color: "#fce7f3", border: "#db2777", text: "Propuesta IA (pendiente de aprobación)" },
       { color: "#f3e8ff", border: "#a21caf", text: "Alternativa opcional IA" },
     ];
-    if (state.approvedDraft.size > 0) {
+    if (proposalsStore.getCounts().approved > 0) {
       extras.push({ color: "#d1fae5", border: "#059669", text: "Pre-aprobada (borrador)" });
     }
     legendEl.insertAdjacentHTML(
       "beforeend",
       extras
         .map((item) => `<li><span class="swatch" style="background:${item.color};border-color:${item.border}"></span>${item.text}</li>`)
+        .join("")
+    );
+  }
+
+  function getActiveRefFloorIds(floorId) {
+    const floor = FLOORS[floorId];
+    const list = floor && Array.isArray(floor.refFloors) ? floor.refFloors : [];
+    return list.filter((id) => !!FLOORS[id]);
+  }
+
+  function syncRefFloorControlsVisibility() {
+    const isSanitary = state.planMode === "sanitary";
+    const allowed = new Set(getActiveRefFloorIds(state.floorId));
+    for (const ctrl of REF_FLOOR_CONTROLS) {
+      const wrap = document.getElementById(ctrl.wrapId);
+      if (wrap) {
+        wrap.classList.toggle("is-hidden", isSanitary || !allowed.has(ctrl.floorId));
+      }
+    }
+  }
+
+  function appendRefFloorLegendItems(legendEl) {
+    if (!legendEl) return;
+    const allowed = new Set(getActiveRefFloorIds(state.floorId));
+    const extras = [];
+    for (const ctrl of REF_FLOOR_CONTROLS) {
+      if (!allowed.has(ctrl.floorId)) continue;
+      const input = document.getElementById(ctrl.inputId);
+      if (input && !input.checked) continue;
+      extras.push(ctrl.legendItem);
+    }
+    if (!extras.length) return;
+    legendEl.insertAdjacentHTML(
+      "beforeend",
+      extras
+        .map((item) => {
+          const borderStyle = item.dashed ? `1.5px dashed ${item.border}` : item.border;
+          return `<li><span class="swatch" style="background:${item.color};border:${borderStyle}"></span>${item.text}</li>`;
+        })
         .join("")
     );
   }
@@ -277,6 +490,7 @@
       })
       .join("");
     if (!isSanitary) {
+      appendRefFloorLegendItems(legendEl);
       appendProposalLegendItems(legendEl);
     }
   }
@@ -284,9 +498,142 @@
   function updateCopyApprovedButton() {
     const btn = document.getElementById("btn-copy-approved");
     if (!btn) return;
-    const count = state.approvedDraft.size;
-    btn.textContent = `Copiar aprobadas (${count})`;
-    btn.disabled = count === 0;
+    const { approved, rejected, total } = proposalsStore.getCounts();
+    if (total === 0) {
+      btn.textContent = "Copiar decisiones (0)";
+      btn.disabled = true;
+      return;
+    }
+    btn.disabled = false;
+    if (approved > 0 && rejected === 0) {
+      btn.textContent = `Copiar aprobadas (${approved})`;
+    } else if (approved === 0 && rejected > 0) {
+      btn.textContent = `Copiar descartadas (${rejected})`;
+    } else {
+      btn.textContent = `Copiar decisiones (${approved}✓ / ${rejected}✕)`;
+    }
+  }
+
+  function syncProposalVisuals() {
+    if (syncProposalDraftStyles) {
+      syncProposalDraftStyles(
+        document.getElementById("plan-svg"),
+        proposalsStore.getApprovedSet(),
+        proposalsStore.getRejectedSet()
+      );
+    }
+    renderProposalsSidebar(state.floorId);
+    updateCopyApprovedButton();
+    refreshLegend();
+    renderInspector();
+  }
+
+  function rejectProposalById(id, label) {
+    proposalsStore.reject(id);
+    if (state.pinnedItem && state.pinnedItem.id === id) state.pinnedItem = null;
+    if (state.hoveredItem && state.hoveredItem.id === id) state.hoveredItem = null;
+    syncProposalVisuals();
+    syncSelectionHighlight();
+    const statusEl = document.getElementById("hud-status");
+    if (statusEl) {
+      statusEl.textContent = `Propuesta descartada: ${label || id}.`;
+    }
+  }
+
+  function restoreProposalById(id, label) {
+    proposalsStore.restore(id);
+    syncProposalVisuals();
+    syncSelectionHighlight();
+    const statusEl = document.getElementById("hud-status");
+    if (statusEl) {
+      statusEl.textContent = `Propuesta restaurada: ${label || id}.`;
+    }
+  }
+
+  function restoreAllRejectedProposals() {
+    proposalsStore.restoreAll();
+    state.showRejectedDrawer = false;
+    syncProposalVisuals();
+    syncSelectionHighlight();
+    const statusEl = document.getElementById("hud-status");
+    if (statusEl) {
+      statusEl.textContent = "Se restauraron todas las propuestas descartadas.";
+    }
+  }
+
+  function renderRejectedTray(floorId) {
+    const tray = document.getElementById("proposals-rejected-tray");
+    if (!tray) return;
+
+    const totalRejected = proposalsStore.getCounts().rejected;
+    if (totalRejected === 0) {
+      tray.classList.add("is-hidden");
+      tray.innerHTML = "";
+      return;
+    }
+
+    const rejectedHere = getProposalEntries(floorId).filter((e) => proposalsStore.isRejected(e.id));
+    const listEntries = rejectedHere.length > 0
+      ? rejectedHere.map((e) => ({ ...e, showFloor: false }))
+      : ["p1", "p2", "p3"].flatMap((fid) =>
+          getProposalEntries(fid)
+            .filter((e) => proposalsStore.isRejected(e.id))
+            .map((e) => ({ ...e, showFloor: true }))
+        );
+
+    const countLabel =
+      rejectedHere.length === totalRejected
+        ? `${totalRejected} descartada${totalRejected === 1 ? "" : "s"}`
+        : `${rejectedHere.length} en esta planta · ${totalRejected} total`;
+
+    const listHtml = state.showRejectedDrawer
+      ? `<div class="rejected-list">${listEntries
+          .map((e) => {
+            const prefix = e.showFloor ? `${e.floorId.toUpperCase()} · ` : "";
+            return `<div class="rejected-row"><span class="rejected-row-name" title="${escapeHtml(e.name)}">${escapeHtml(prefix + e.name)}</span><button type="button" class="btn-restore-prop" data-prop-restore="${escapeHtml(e.id)}" data-prop-label="${escapeHtml(e.name)}" title="Restaurar propuesta">↩</button></div>`;
+          })
+          .join("")}</div>`
+      : "";
+
+    tray.classList.remove("is-hidden");
+    tray.innerHTML = `
+      <div class="rejected-tray-head">
+        <span>${countLabel}</span>
+        <span class="rejected-tray-actions">
+          <button type="button" class="btn-rejected-link" id="btn-toggle-rejected">${state.showRejectedDrawer ? "Ocultar" : "Ver"}</button>
+          <button type="button" class="btn-rejected-link is-restore-all" id="btn-restore-all-rejected">Restaurar todas</button>
+        </span>
+      </div>
+      ${listHtml}
+    `;
+
+    const toggleBtn = document.getElementById("btn-toggle-rejected");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        state.showRejectedDrawer = !state.showRejectedDrawer;
+        renderRejectedTray(floorId);
+      });
+    }
+
+    const restoreAllBtn = document.getElementById("btn-restore-all-rejected");
+    if (restoreAllBtn) {
+      restoreAllBtn.addEventListener("click", restoreAllRejectedProposals);
+    }
+
+    tray.querySelectorAll("button[data-prop-restore]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        restoreProposalById(btn.getAttribute("data-prop-restore"), btn.getAttribute("data-prop-label"));
+      });
+    });
+  }
+
+  function renderProposalsScale() {
+    const scaleEl = document.getElementById("proposals-scale");
+    if (!scaleEl || !Array.isArray(PROPOSAL_RECOMMENDATION_SCALE)) return;
+    scaleEl.innerHTML = PROPOSAL_RECOMMENDATION_SCALE.map((tier) => {
+      const tip = `${tier.shortLabel} (${tier.rangeLabel}): ${tier.description}`;
+      return `<span class="proposals-scale-chip" style="color:${tier.color};background:${tier.bg};border-color:${tier.border}" title="${escapeHtml(tip)}"><strong>${escapeHtml(tier.rangeLabel)}</strong> ${escapeHtml(tier.shortLabel)}</span>`;
+    }).join("");
   }
 
   function renderProposalsSidebar(floorId) {
@@ -298,28 +645,50 @@
     }
     if (!tbody) return;
 
-    const entries = getProposalEntries(floorId);
-    if (!entries.length) {
-      tbody.innerHTML = '<tr><td colspan="3" style="color:var(--muted);text-align:center">Sin propuestas en esta planta</td></tr>';
+    const allEntries = getProposalEntries(floorId);
+    const activeEntries = allEntries.filter((e) => !proposalsStore.isRejected(e.id));
+    if (!allEntries.length) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center">Sin propuestas en esta planta</td></tr>';
+      renderRejectedTray(floorId);
       updateCopyApprovedButton();
       return;
     }
 
-    tbody.innerHTML = entries
+    if (!activeEntries.length) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);text-align:center">Todas las propuestas de esta planta fueron descartadas</td></tr>';
+      renderRejectedTray(floorId);
+      updateCopyApprovedButton();
+      return;
+    }
+
+    const sortedActive = activeEntries
+      .map((entry, idx) => ({ entry, idx }))
+      .sort((a, b) => {
+        const pa = typeof a.entry.recommendationPct === "number" ? a.entry.recommendationPct : 50;
+        const pb = typeof b.entry.recommendationPct === "number" ? b.entry.recommendationPct : 50;
+        return pb - pa || a.idx - b.idx;
+      })
+      .map((w) => w.entry);
+
+    tbody.innerHTML = sortedActive
       .map((entry) => {
-        const isApproved = state.approvedDraft.has(entry.id);
-        const tag = isApproved
-          ? '<span class="prop-tag is-approved-draft">Aprobada*</span>'
-          : entry.status === "optional"
-          ? '<span class="prop-tag is-optional">Opcional</span>'
-          : '<span class="prop-tag is-pending">Propuesta</span>';
+        const isApproved = proposalsStore.isApproved(entry.id);
+        const tier = getRecommendationTier
+          ? getRecommendationTier(entry.recommendationPct)
+          : { pct: entry.recommendationPct ?? 50, shortLabel: "Recom.", rangeLabel: "", description: "", color: "#475569", bg: "#f8fafc", border: "#cbd5e1", barColor: "#94a3b8" };
+        const tip = `${tier.shortLabel} (${tier.rangeLabel}): ${tier.description}`;
+        const approvedMini = isApproved
+          ? '<span class="prop-approved-mini" title="Pre-aprobada (borrador)">✓</span>'
+          : "";
+        const recCell = `<div class="prop-rec-cell" title="${escapeHtml(tip)}"><div class="prop-rec-top"><span class="prop-rec-badge" style="color:${tier.color};background:${tier.bg};border-color:${tier.border}">${tier.pct}%</span>${approvedMini}</div><div class="prop-rec-bar"><span style="width:${tier.pct}%;background:${tier.barColor}"></span></div></div>`;
         const rowCls = isApproved ? ' class="is-approved-draft"' : "";
-        return `<tr data-row-id="${entry.id}"${rowCls}><td><input type="checkbox" data-prop-check="${entry.id}"${isApproved ? " checked" : ""} aria-label="Pre-aprobar ${entry.name}" /></td><td>${entry.name}</td><td>${tag}</td></tr>`;
+        const safeName = escapeHtml(entry.name);
+        return `<tr data-row-id="${entry.id}"${rowCls}><td><input type="checkbox" data-prop-check="${entry.id}"${isApproved ? " checked" : ""} aria-label="Pre-aprobar ${safeName}" /></td><td>${safeName}</td><td>${recCell}</td><td><button type="button" class="btn-reject-prop" data-prop-reject="${entry.id}" title="Rechazar y descartar" aria-label="Rechazar ${safeName}">✕</button></td></tr>`;
       })
       .join("");
 
     tbody.querySelectorAll("tr").forEach((tr) => {
-      const entry = entries.find((e) => e.id === tr.dataset.rowId);
+      const entry = sortedActive.find((e) => e.id === tr.dataset.rowId);
       if (!entry) return;
       tr.addEventListener("mouseenter", () => {
         state.hoveredItem = entry.item;
@@ -340,49 +709,29 @@
       chk.addEventListener("click", (e) => e.stopPropagation());
       chk.addEventListener("change", () => {
         const id = chk.getAttribute("data-prop-check");
-        const hadAny = state.approvedDraft.size > 0;
-        if (chk.checked) state.approvedDraft.add(id);
-        else state.approvedDraft.delete(id);
-        const hasAny = state.approvedDraft.size > 0;
-
-        const tr = chk.closest("tr");
-        const entry = entries.find((e) => e.id === id);
-        if (tr && entry) {
-          tr.classList.toggle("is-approved-draft", chk.checked);
-          const statusCell = tr.lastElementChild;
-          if (statusCell) {
-            statusCell.innerHTML = chk.checked
-              ? '<span class="prop-tag is-approved-draft">Aprobada*</span>'
-              : entry.status === "optional"
-              ? '<span class="prop-tag is-optional">Opcional</span>'
-              : '<span class="prop-tag is-pending">Propuesta</span>';
-          }
-        }
-
-        if (syncProposalDraftStyles) {
-          syncProposalDraftStyles(document.getElementById("plan-svg"), state.approvedDraft);
-        }
-        updateCopyApprovedButton();
-        if (hadAny !== hasAny) refreshLegend();
+        proposalsStore.toggleApprove(id, chk.checked);
+        syncProposalVisuals();
+        syncSelectionHighlight();
       });
     });
 
+    tbody.querySelectorAll("button[data-prop-reject]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute("data-prop-reject");
+        const entry = sortedActive.find((en) => en.id === id);
+        rejectProposalById(id, entry ? entry.name : id);
+      });
+    });
+
+    renderRejectedTray(floorId);
     updateCopyApprovedButton();
   }
 
   function copyApprovedProposals() {
-    if (state.approvedDraft.size === 0) return;
-    const batch = (PROTOTIPO_PROPUESTAS_DATA && PROTOTIPO_PROPUESTAS_DATA.meta && PROTOTIPO_PROPUESTAS_DATA.meta.batchTitle) || "Propuestas IA";
-    const lines = [`Propuestas aprobadas para pasar al diseño base (${batch}):`];
-    for (const fid of ["p1", "p2", "p3"]) {
-      const picked = getProposalEntries(fid).filter((e) => state.approvedDraft.has(e.id));
-      if (!picked.length) continue;
-      lines.push(`\n${FLOORS[fid].shortLabel}:`);
-      for (const e of picked) {
-        lines.push(`- [${e.id}] ${e.name}`);
-      }
-    }
-    const text = lines.join("\n");
+    const text = proposalsStore.buildDecisionReport(FLOORS, getProposalEntries);
+    if (!text) return;
+    const { approved, rejected } = proposalsStore.getCounts();
     const statusEl = document.getElementById("hud-status");
     const notify = () => {
       const btn = document.getElementById("btn-copy-approved");
@@ -395,7 +744,7 @@
         }, 1600);
       }
       if (statusEl) {
-        statusEl.textContent = `Copiadas ${state.approvedDraft.size} propuesta(s) aprobada(s) al portapapeles.`;
+        statusEl.textContent = `Decisiones copiadas (${approved} aprobada(s), ${rejected} descartada(s)).`;
       }
     };
 
@@ -431,14 +780,13 @@
       ["toggle-grid", "#layer-grid"],
       ["toggle-cadastre", "#layer-cadastre"],
       ["toggle-proposals", "#layer-proposals"],
-      ["toggle-ref-p1", "#layer-ref-p1"],
     ];
     for (const [inputId, selector] of mapping) {
       const input = document.getElementById(inputId);
       const layer = document.querySelector(selector);
       if (!layer) continue;
       if (isSanitary) {
-        if (selector === "#layer-structure" || selector === "#layer-cadastre" || selector === "#layer-proposals" || selector === "#layer-ref-p1") {
+        if (selector === "#layer-structure" || selector === "#layer-cadastre" || selector === "#layer-proposals") {
           layer.style.display = "none";
           continue;
         }
@@ -449,6 +797,18 @@
       }
       if (input) {
         layer.style.display = input.checked ? "" : "none";
+      }
+    }
+
+    const refFloorsRoot = document.getElementById("layer-ref-floors");
+    if (refFloorsRoot) {
+      refFloorsRoot.style.display = isSanitary ? "none" : "";
+    }
+    for (const ctrl of REF_FLOOR_CONTROLS) {
+      const input = document.getElementById(ctrl.inputId);
+      const layer = document.querySelector(ctrl.layerSelector);
+      if (layer) {
+        layer.style.display = !isSanitary && (!input || input.checked) ? "" : "none";
       }
     }
 
@@ -486,12 +846,54 @@
     const nextVis = propToggle ? propToggle.checked : true;
     state.proposalsVisible = nextVis;
     if (propPanel) propPanel.classList.toggle("is-hidden", isSanitary || !nextVis);
+    const techSpecsPanel = document.getElementById("panel-tech-specs");
+    if (techSpecsPanel) techSpecsPanel.classList.toggle("is-hidden", isSanitary);
     const heightsPanel = document.getElementById("panel-san-heights");
     if (heightsPanel) heightsPanel.classList.toggle("is-hidden", !isSanitary);
     refreshLegend();
   }
 
+  function renderTechSpecs(data) {
+    const heading = document.getElementById("tech-specs-heading");
+    const tbody = document.getElementById("tech-specs-body");
+    if (!tbody || !data || !data.meta) return;
+
+    if (heading) {
+      heading.textContent = `Alturas y Escalera — ${data.shortLabel}`;
+    }
+
+    const m = data.meta;
+    const rows = [
+      ["Nivel piso (NPT)", `+${(m.nivelPisoTerminadoM != null ? m.nivelPisoTerminadoM : 0).toFixed(2)} m`],
+      ["Altura libre (tumbado)", m.alturaLibreRango || `${m.alturaLibreM.toFixed(2)} m`],
+      [
+        "Piso a piso / losa",
+        m.nivelPisoAPisoM != null
+          ? `${m.nivelPisoAPisoM.toFixed(2)} m (~${(m.espesorEntrepisoM != null ? m.espesorEntrepisoM : 0.40).toFixed(2)} m losa+vigas+gypsum)`
+          : "Cubierta metálica liviana",
+      ],
+    ];
+
+    const s = data.stairs && data.stairs.specs;
+    if (s) {
+      rows.push(["Escalera", `${s.tipo} · ancho ${s.anchoLibreM.toFixed(2)} m`]);
+      rows.push(["Peldaños", `${s.contrahuellas}C × ${s.contrahuellaCm} cm · H ${s.huellaCm} cm`]);
+      rows.push(["Blondel (2C+H)", `${s.blondelCm} cm (rango 60–64)`]);
+      rows.push(["Tramos", s.tramos]);
+      rows.push(["Descansos", s.descansos]);
+      const clearance = s.galiboDorm1 || s.galiboEntreTramos || s.llegada;
+      if (clearance) {
+        rows.push(["Gálibo / llegada", clearance]);
+      }
+    }
+
+    tbody.innerHTML = rows
+      .map(([k, v]) => `<tr><td>${escapeHtml(k)}</td><td>${escapeHtml(v)}</td></tr>`)
+      .join("");
+  }
+
   function populateSidebar(data) {
+    renderTechSpecs(data);
     const total3Floors = calcInteriorTotal(FLOORS.p1) + calcInteriorTotal(FLOORS.p2) + calcInteriorTotal(FLOORS.p3);
     const currentInterior = calcInteriorTotal(data);
 
@@ -551,7 +953,7 @@
     refreshLegend();
 
     document.getElementById("notes-heading").textContent = `Notas técnicas — ${data.shortLabel}`;
-    document.getElementById("notes-list").innerHTML = (data.notes || []).map((n) => `<li>${n}</li>`).join("");
+    renderTechnicalNotes(document.getElementById("notes-list"), data.notes || []);
   }
 
   function populateTransicionSidebar() {
@@ -665,7 +1067,7 @@
     refreshLegend();
 
     document.getElementById("notes-heading").textContent = "Cómo conservar sin dañar";
-    document.getElementById("notes-list").innerHTML = (td.notes || []).map((n) => `<li>${n}</li>`).join("");
+    renderTechnicalNotes(document.getElementById("notes-list"), td.notes || []);
   }
 
   function buildSanitaryItem(entry) {
@@ -783,7 +1185,7 @@
     }
 
     document.getElementById("notes-heading").textContent = `Notas sanitarias — ${floor.shortLabel}`;
-    document.getElementById("notes-list").innerHTML = (sanFloor.notes || []).map((n) => `<li>${n}</li>`).join("");
+    renderTechnicalNotes(document.getElementById("notes-list"), sanFloor.notes || []);
   }
 
   function syncTopbarText() {
@@ -820,12 +1222,9 @@
 
     document.querySelectorAll("[data-plan-only]").forEach((el) => {
       const target = el.getAttribute("data-plan-only");
-      if (el.id === "wrap-ref-p1") {
-        el.classList.toggle("is-hidden", isSanitary || state.floorId === "p1");
-      } else {
-        el.classList.toggle("is-hidden", target !== nextMode);
-      }
+      el.classList.toggle("is-hidden", target !== nextMode);
     });
+    syncRefFloorControlsVisibility();
 
     syncTopbarText();
     syncTransitionUI();
@@ -907,7 +1306,8 @@
         renderInspector();
       },
     };
-    renderPrototipoFloor(svgEl, data, callbacks);
+    const refFloors = getActiveRefFloorIds(floorId).map((id) => FLOORS[id]);
+    renderPrototipoFloor(svgEl, data, callbacks, { refFloors });
 
     if (floorId === "p1" && renderTransicionLayer && PROTOTIPO_TRANSICION_DATA) {
       renderTransicionLayer(svgEl.querySelector("#layer-floor-root"), PROTOTIPO_TRANSICION_DATA, callbacks);
@@ -918,7 +1318,8 @@
         svgEl.querySelector("#layer-floor-root"),
         PROTOTIPO_PROPUESTAS_DATA[floorId],
         callbacks,
-        state.approvedDraft
+        proposalsStore.getApprovedSet(),
+        proposalsStore.getRejectedSet()
       );
     }
 
@@ -938,10 +1339,7 @@
     });
 
     syncTopbarText();
-    const refToggleWrap = document.getElementById("wrap-ref-p1");
-    if (refToggleWrap) {
-      refToggleWrap.classList.toggle("is-hidden", state.planMode === "sanitary" || floorId === "p1");
-    }
+    syncRefFloorControlsVisibility();
 
     renderProposalsSidebar(floorId);
     if (toolState.sketcher) toolState.sketcher.setFloor(floorId);
@@ -960,6 +1358,8 @@
 
   function init() {
     const svgEl = document.getElementById("plan-svg");
+
+    renderProposalsScale();
 
     // Primer render para crear shell (#layer-floor-root, #layer-measure, #layer-pins y viewBox)
     switchFloor("p1");
@@ -1012,7 +1412,7 @@
           data: FLOORS[state.floorId],
           proposals:
             state.proposalsVisible && PROTOTIPO_PROPUESTAS_DATA
-              ? PROTOTIPO_PROPUESTAS_DATA[state.floorId]
+              ? proposalsStore.filterFloorProposals(state.floorId)
               : null,
         }),
         getFloorLabel: (fid) => (FLOORS[fid] && FLOORS[fid].shortLabel) || fid,
@@ -1070,7 +1470,7 @@
       "toggle-grid",
       "toggle-cadastre",
       "toggle-proposals",
-      "toggle-ref-p1",
+      ...REF_FLOOR_CONTROLS.map((c) => c.inputId),
       "toggle-san-potable",
       "toggle-san-hotwater",
       "toggle-san-greywater",

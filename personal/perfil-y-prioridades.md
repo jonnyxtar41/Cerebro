@@ -6,22 +6,21 @@
 
 - **Rol principal:** emprendedor/constructor independiente con varios proyectos propios; trabajo dando clases de inglés en un colegio.
 - **Proyectos principales:**
-  - **Eduworld:** completo; próximo paso: subir a Google Play.
-  - **MeTeacher:** en espera.
+  - **Eduworld:** en revisión Google Play (Prueba cerrada - Alpha); faltan 12+ testers en `LISTA DOCENTES` y compartir enlaces al aprobar (usa `central-api-gateway`).
+  - **MeTeacher:** en espera (usa `central-api-gateway`).
+  - **Central API Gateway:** activo; Cloudflare Worker de IA para Eduworld y MeTeacher (falta `git init`).
   - **TraceZones:** en desarrollo con 2 amigos (yo llevo ingeniería de software).
-  - **Zion (v0.1):** centralizar contexto de proyectos (y tablero de tareas/tableros).
   - **The Vault:** terminado (app offline Zero-Knowledge de contraseñas, suscripciones y 2FA).
 - **Herramientas base:**
-  - **Zion (v0.1):** centralizar contexto de proyectos, tablero (Kanban, lista, agenda, Gantt).
-  - **Cerebro:** este repositorio (contexto, decisiones, aprendizaje y realidad).
-  - **Mi cerebro (Google Docs):** resumen móvil mínimo y captura rápida.
+  - **Cerebro:** contexto básico por proyecto (qué es, dónde vive, con qué se conecta y decisiones).
+  - **Mi cerebro (Google Docs):** pendientes móviles y fechas.
   - **Gestor de contraseñas:** para todo secreto, token o llave privada.
   - **Antigravity:** para editar y conversar con contexto.
 
 ## Metas vigentes
 
 - [x] Foto inicial de realidad actual y proyectos base (2026-12-21).
-- [ ] Subir Eduworld a Google Play.
+- [ ] Completar Prueba cerrada (Alpha) y publicar Eduworld en Google Play.
 - [ ] Definir prioridades y foco semanal (clases + proyectos).
 
 ## Preferencias de trabajo y decisión

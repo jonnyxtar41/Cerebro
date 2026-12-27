@@ -10,7 +10,6 @@ App móvil (Android/Web) offline y Zero-Knowledge para guardar contraseñas, sus
 - **Repositorio / carpeta local:** `c:\Users\Usuario\Desktop\Reposites\Javascript\the-vault`
 - **URL / despliegue:** *(por anotar)*
 - **Hosting / infra:** N/A (offline en dispositivo)
-- **Gestión de tareas:** Zion
 
 ## Stack / arquitectura clave
 - React 19 + Vite + Tailwind v4 + Capacitor 8 + SQLite.

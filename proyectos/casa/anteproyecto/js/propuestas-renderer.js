@@ -76,13 +76,16 @@
     }
   }
 
-  function applyNodeStyle(node, approvedSet) {
+  function applyNodeStyle(node, approvedSet, rejectedSet) {
     const id = node.getAttribute("data-item-id");
     const kind = node.getAttribute("data-prop-kind");
     const status = node.getAttribute("data-prop-status") || "pending";
-    const isApproved = approvedSet && approvedSet.has(id);
+    const isRejected = !!(rejectedSet && rejectedSet.has(id));
+    const isApproved = !isRejected && !!(approvedSet && approvedSet.has(id));
     const pal = getVisualState(status, isApproved);
 
+    node.classList.toggle("is-rejected-draft", isRejected);
+    node.style.display = isRejected ? "none" : "";
     node.classList.toggle("is-approved-draft", !!isApproved);
 
     if (kind === "zone") {
@@ -129,14 +132,14 @@
     }
   }
 
-  function syncProposalDraftStyles(svgEl, approvedSet) {
+  function syncProposalDraftStyles(svgEl, approvedSet, rejectedSet) {
     if (!svgEl) return;
     svgEl.querySelectorAll("#layer-proposals [data-prop-kind]").forEach((node) => {
-      applyNodeStyle(node, approvedSet);
+      applyNodeStyle(node, approvedSet, rejectedSet);
     });
   }
 
-  function renderPropuestasLayer(floorRoot, floorProposals, callbacks = {}, approvedSet = new Set()) {
+  function renderPropuestasLayer(floorRoot, floorProposals, callbacks = {}, approvedSet = new Set(), rejectedSet = new Set()) {
     const { SCALE, tx, ty } = window.CasaPlan.COORDS;
     if (!floorRoot) return;
 
@@ -201,16 +204,19 @@
       }, grp);
       lbl.textContent = z.shortLabel || z.label;
 
-      applyNodeStyle(grp, approvedSet);
+      applyNodeStyle(grp, approvedSet, rejectedSet);
       wireInteractive(
         grp,
         {
           id: z.id,
+          isProposal: true,
           category: z.status === "optional" ? "Propuesta IA · Opcional" : "Propuesta IA · Zona",
           badgeColor: z.status === "optional" ? "#a21caf" : "#db2777",
           name: z.label,
           dimensions: `${z.w.toFixed(2)} m × ${z.h.toFixed(2)} m`,
           note: z.note,
+          recommendationPct: z.recommendationPct,
+          recommendationReason: z.recommendationReason,
         },
         callbacks
       );
@@ -269,16 +275,19 @@
         lbl.textContent = b.shortLabel;
       }
 
-      applyNodeStyle(grp, approvedSet);
+      applyNodeStyle(grp, approvedSet, rejectedSet);
       wireInteractive(
         grp,
         {
           id: b.id,
+          isProposal: true,
           category: b.status === "optional" ? "Propuesta IA · Viga opcional" : "Propuesta IA · Viga",
           badgeColor: b.status === "optional" ? "#a21caf" : "#db2777",
           name: b.label,
           dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
           note: b.note,
+          recommendationPct: b.recommendationPct,
+          recommendationReason: b.recommendationReason,
         },
         callbacks
       );
@@ -334,16 +343,19 @@
         lbl.textContent = `${c.shortLabel}${suffix}`;
       }
 
-      applyNodeStyle(grp, approvedSet);
+      applyNodeStyle(grp, approvedSet, rejectedSet);
       wireInteractive(
         grp,
         {
           id: c.id,
+          isProposal: true,
           category: c.status === "optional" ? "Propuesta IA · Pilar opcional" : "Propuesta IA · Pilar",
           badgeColor: c.status === "optional" ? "#a21caf" : "#db2777",
           name: c.label,
           dimensions: `Eje: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
           note: c.note,
+          recommendationPct: c.recommendationPct,
+          recommendationReason: c.recommendationReason,
         },
         callbacks
       );
@@ -391,16 +403,19 @@
       }, grp);
       lbl.textContent = text;
 
-      applyNodeStyle(grp, approvedSet);
+      applyNodeStyle(grp, approvedSet, rejectedSet);
       wireInteractive(
         grp,
         {
           id: m.id,
+          isProposal: true,
           category: m.status === "optional" ? "Propuesta IA · Nota opcional" : "Propuesta IA · Nota",
           badgeColor: m.status === "optional" ? "#a21caf" : "#db2777",
           name: m.label,
           dimensions: `Coordenada: X ${m.x.toFixed(2)} m · Y ${m.y.toFixed(2)} m`,
           note: m.note,
+          recommendationPct: m.recommendationPct,
+          recommendationReason: m.recommendationReason,
         },
         callbacks
       );

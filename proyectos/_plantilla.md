@@ -10,7 +10,6 @@
 - **Repositorio / carpeta local:** 
 - **URL / despliegue:** 
 - **Hosting / infra:** 
-- **Gestión de tareas:** Zion
 
 ## Stack / arquitectura clave
 - 
@@ -21,4 +20,4 @@
 ## Contexto que no debo olvidar
 - 
 
-*(Las tareas diarias y fechas van en **Zion**, no aquí. Secretos y contraseñas van en el gestor de contraseñas.)*
+*(Las tareas diarias y fechas van en **Mi cerebro** en Google Docs, no aquí. Secretos y contraseñas van en el gestor de contraseñas.)*

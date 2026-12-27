@@ -218,23 +218,180 @@
     }
   }
 
-  function drawRefFootprintP1(root, refPoints) {
-    const g = el("g", { id: "layer-ref-p1", "pointer-events": "none" }, root);
-    if (!refPoints || !refPoints.length) return;
-    el("polygon", {
-      points: pointsAttr(refPoints),
-      fill: "none",
-      stroke: "#0ea5e9",
-      "stroke-width": 1.8,
-      "stroke-dasharray": "7 5",
-      opacity: 0.72,
-    }, g);
+  const REF_FLOOR_WATERMARK_OPACITY = 0.44;
+
+  const REF_FLOOR_STYLES = {
+    p1: {
+      tag: "P1",
+      caption: "Proyección 1.ª planta",
+      stroke: "#0284c7",
+      wallStroke: "#0369a1",
+      wallFill: "#0ea5e9",
+      wetFill: "#0284c7",
+      labelFill: "#0369a1",
+      footprintDash: "8 4",
+      wallDash: "4 3",
+      captionPos: { x: 3.55, y: 10.82 },
+      labelOffsetY: 14,
+    },
+    p2: {
+      tag: "P2",
+      caption: "Proyección 2.ª planta",
+      stroke: "#ea580c",
+      wallStroke: "#c2410c",
+      wallFill: "#f97316",
+      wetFill: "#ea580c",
+      labelFill: "#9a3412",
+      footprintDash: "6 3 1.5 3",
+      wallDash: "4 2.5 1.5 2.5",
+      captionPos: { x: 2.95, y: 0.38 },
+      labelOffsetY: -13,
+    },
+  };
+
+  function getRefFloorStyle(refData) {
+    const id = refData && refData.id;
+    if (id && REF_FLOOR_STYLES[id]) return REF_FLOOR_STYLES[id];
+    const upper = String(id || "REF").toUpperCase();
+    return {
+      tag: upper,
+      caption: `Proyección ${refData && refData.shortLabel ? refData.shortLabel : upper}`,
+      stroke: "#64748b",
+      wallStroke: "#475569",
+      wallFill: "#94a3b8",
+      wetFill: "#64748b",
+      labelFill: "#334155",
+      footprintDash: "6 4",
+      wallDash: "3 3",
+      captionPos: { x: 3.5, y: 10.82 },
+      labelOffsetY: 12,
+    };
+  }
+
+  function drawRefFloorLayer(parent, refFloorData) {
+    if (!refFloorData || !refFloorData.id) return;
+    const style = getRefFloorStyle(refFloorData);
+    const g = el(
+      "g",
+      {
+        id: `layer-ref-${refFloorData.id}`,
+        class: "layer-ref-floor",
+        "data-ref-floor": refFloorData.id,
+        "pointer-events": "none",
+        opacity: REF_FLOOR_WATERMARK_OPACITY,
+      },
+      parent
+    );
+
+    // Zonas húmedas (baños) de la planta inferior
+    for (const r of refFloorData.rooms || []) {
+      if (!/bano/i.test(r.id || "")) continue;
+      const wetAttrs = {
+        fill: style.wetFill,
+        "fill-opacity": 0.10,
+        stroke: style.wallStroke,
+        "stroke-width": 0.8,
+        "stroke-dasharray": "3 3",
+        "stroke-opacity": 0.45,
+      };
+      if (r.points) {
+        el("polygon", { ...wetAttrs, points: pointsAttr(r.points) }, g);
+      } else {
+        el("rect", {
+          ...wetAttrs,
+          x: tx(r.x), y: ty(r.y), width: r.w * SCALE, height: r.h * SCALE,
+        }, g);
+      }
+    }
+
+    // Muros de la planta inferior
+    for (const w of refFloorData.walls || []) {
+      if (w.kind === "railing") {
+        el("rect", {
+          x: tx(w.x), y: ty(w.y), width: w.w * SCALE, height: w.h * SCALE,
+          fill: style.wallFill, "fill-opacity": 0.06,
+          stroke: style.wallStroke, "stroke-width": 0.75,
+          "stroke-dasharray": "3 3", "stroke-opacity": 0.40,
+        }, g);
+      } else {
+        el("rect", {
+          x: tx(w.x), y: ty(w.y), width: w.w * SCALE, height: w.h * SCALE,
+          fill: style.wallFill, "fill-opacity": 0.12,
+          stroke: style.wallStroke, "stroke-width": 0.9,
+          "stroke-dasharray": style.wallDash, "stroke-opacity": 0.65,
+        }, g);
+      }
+    }
+
+    // Contorno exterior nítido con sub-trazo blanco para legibilidad
+    if (refFloorData.houseFootprint && refFloorData.houseFootprint.length) {
+      const pts = pointsAttr(refFloorData.houseFootprint);
+      el("polygon", {
+        points: pts,
+        fill: "none",
+        stroke: "rgba(255,255,255,0.55)",
+        "stroke-width": 2.8,
+        "stroke-linejoin": "round",
+      }, g);
+      el("polygon", {
+        points: pts,
+        fill: "none",
+        stroke: style.stroke,
+        "stroke-width": 1.9,
+        "stroke-dasharray": style.footprintDash,
+        "stroke-linejoin": "round",
+        opacity: 0.95,
+      }, g);
+    }
+
+    // Etiquetas discretas de ambientes de la planta inferior
+    for (const r of refFloorData.rooms || []) {
+      const showRoom =
+        (!r.exterior || /cochera|balcon/i.test(r.id || "")) &&
+        (!r.compact || /bano/i.test(r.id || ""));
+      if (!showRoom) continue;
+      const cx = r.labelPos ? tx(r.labelPos.x) : tx(r.x + r.w / 2);
+      const cy =
+        (r.labelPos
+          ? ty(r.labelPos.y)
+          : ty(r.y + r.h / 2) + (r.labelOffsetY ? r.labelOffsetY * SCALE : 0)) +
+        style.labelOffsetY;
+      const t = el("text", {
+        x: cx, y: cy,
+        fill: style.labelFill,
+        "font-size": 7.2, "font-weight": 650, "font-style": "italic",
+        "text-anchor": "middle", opacity: 0.78,
+        "paint-order": "stroke", stroke: "rgba(255,255,255,0.75)",
+        "stroke-width": 2.0, "stroke-linejoin": "round",
+      }, g);
+      t.textContent = `${style.tag} · ${r.name}`;
+    }
+
+    // Rótulo principal de la proyección
     const lbl = el("text", {
-      x: tx(5.55), y: ty(10.82),
-      fill: "#0284c7", "font-size": 8.6, "font-weight": 700,
-      "paint-order": "stroke", stroke: "rgba(255,255,255,0.88)", "stroke-width": 3,
+      x: tx(style.captionPos.x), y: ty(style.captionPos.y),
+      fill: style.stroke, "font-size": 8.2, "font-weight": 700,
+      "text-anchor": "middle", opacity: 0.90,
+      "paint-order": "stroke", stroke: "rgba(255,255,255,0.75)",
+      "stroke-width": 2.2, "stroke-linejoin": "round",
     }, g);
-    lbl.textContent = "Proyección 1.ª planta";
+    lbl.textContent = style.caption;
+  }
+
+  function drawRefFloors(root, refFloors) {
+    const g = el("g", { id: "layer-ref-floors", "pointer-events": "none" }, root);
+    for (const rf of refFloors || []) {
+      if (rf) drawRefFloorLayer(g, rf);
+    }
+  }
+
+  function getRoomLabelAnchor(r) {
+    return {
+      cx: r.labelPos ? tx(r.labelPos.x) : tx(r.x + r.w / 2),
+      cy: r.labelPos
+        ? ty(r.labelPos.y)
+        : ty(r.y + r.h / 2) + (r.labelOffsetY ? r.labelOffsetY * SCALE : 0),
+    };
   }
 
   function drawRooms(root, data, callbacks) {
@@ -281,10 +438,7 @@
         callbacks
       );
 
-      const cx = r.labelPos ? tx(r.labelPos.x) : tx(r.x + r.w / 2);
-      const cy = r.labelPos
-        ? ty(r.labelPos.y)
-        : ty(r.y + r.h / 2) + (r.labelOffsetY ? r.labelOffsetY * SCALE : 0);
+      const { cx, cy } = getRoomLabelAnchor(r);
 
       const halo = { "paint-order": "stroke", stroke: "rgba(255,255,255,0.78)", "stroke-width": 2.6, "stroke-linejoin": "round" };
 
@@ -339,8 +493,13 @@
     if (!stairs) return;
     const grp = el("g", { class: "symbol-item" }, g);
 
-    // En 3.ª planta, marcar claramente el hueco del entrepiso
-    if (stairs.voidBox) {
+    // En 3.ª planta, marcar claramente el hueco del entrepiso (poligonal en C o rectangular)
+    if (stairs.voidPolygon && stairs.voidPolygon.length >= 3) {
+      el("polygon", {
+        points: pointsAttr(stairs.voidPolygon),
+        fill: "url(#void-hatch)", stroke: "#64748b", "stroke-width": 1.2,
+      }, grp);
+    } else if (stairs.voidBox) {
       const vb = stairs.voidBox;
       el("rect", {
         x: tx(vb.x), y: ty(vb.y), width: vb.w * SCALE, height: vb.h * SCALE,
@@ -348,13 +507,58 @@
       }, grp);
     }
 
-    // Descanso
-    if (stairs.landing) {
-      const l = stairs.landing;
+    // Descanso(s)
+    const landings = Array.isArray(stairs.landings)
+      ? stairs.landings
+      : stairs.landing
+      ? [stairs.landing]
+      : [];
+    for (const l of landings) {
       el("rect", {
         x: tx(l.x), y: ty(l.y), width: l.w * SCALE, height: l.h * SCALE,
-        fill: "#e2e8f0", stroke: "#475569", "stroke-width": 1.2,
+        fill: l.winder ? "#eef2f6" : "#e2e8f0", stroke: "#475569", "stroke-width": 1.2,
       }, grp);
+      if (l.winder) {
+        const tan30 = Math.tan(Math.PI / 6);
+        const wLines = [];
+        if (l.winder.pivot === "sw") {
+          const px = l.x;
+          const py = l.y + l.h;
+          if (l.winder.steps === 3) {
+            wLines.push([px, py, l.x + l.h * tan30, l.y]);
+            wLines.push([px, py, l.x + l.w, l.y + l.h - l.w * tan30]);
+          } else if (l.winder.steps === 2) {
+            wLines.push([px, py, l.x + l.w, l.y]);
+          }
+        } else if (l.winder.pivot === "nw") {
+          const px = l.x;
+          const py = l.y;
+          if (l.winder.steps === 3) {
+            wLines.push([px, py, l.x + l.w, l.y + l.w * tan30]);
+            wLines.push([px, py, l.x + l.h * tan30, l.y + l.h]);
+          } else if (l.winder.steps === 2) {
+            wLines.push([px, py, l.x + l.w, l.y + l.h]);
+          }
+        }
+        for (const [x1, y1, x2, y2] of wLines) {
+          el("line", {
+            x1: tx(x1), y1: ty(y1), x2: tx(x2), y2: ty(y2),
+            stroke: "#64748b", "stroke-width": 0.9,
+          }, grp);
+        }
+      }
+      if (l.elevationLabel) {
+        const lx = l.labelPos ? tx(l.labelPos.x) : tx(l.x + l.w - 0.06);
+        const ly = l.labelPos ? ty(l.labelPos.y) : ty(l.y + (l.labelAtBottom ? l.h - 0.08 : 0.19));
+        const elbl = el("text", {
+          x: lx, y: ly,
+          fill: "#334155", "font-size": 7.4, "font-weight": 750,
+          "text-anchor": l.labelPos ? "middle" : "end",
+          "paint-order": "stroke", stroke: "rgba(255,255,255,0.9)", "stroke-width": 2.4,
+          "pointer-events": "none",
+        }, grp);
+        elbl.textContent = l.elevationLabel;
+      }
     }
 
     // Tramos con peldaños
@@ -364,7 +568,7 @@
         fill: stairs.mode === "arrival" ? "#f1f5f9" : "#f8fafc",
         stroke: "#475569", "stroke-width": 1.2,
       }, grp);
-      if (run.dir === "east") {
+      if (run.dir === "east" || run.dir === "west") {
         const stepW = (run.w * SCALE) / run.steps;
         for (let i = 1; i < run.steps; i++) {
           const sx = tx(run.x) + i * stepW;
@@ -391,16 +595,26 @@
       }, grp);
     }
 
-    // Línea de recorrido y flecha
+    // Línea de recorrido y flecha orientada dinámicamente
     if (stairs.arrowPoints && stairs.arrowPoints.length >= 2) {
       const pts = stairs.arrowPoints.map((p) => `${tx(p[0])},${ty(p[1])}`).join(" ");
       el("polyline", {
         points: pts, fill: "none",
         stroke: "#1d4ed8", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round",
       }, grp);
+      const prev = stairs.arrowPoints[stairs.arrowPoints.length - 2];
       const last = stairs.arrowPoints[stairs.arrowPoints.length - 1];
+      const lx = tx(last[0]);
+      const ly = ty(last[1]);
+      const dx = lx - tx(prev[0]);
+      const dy = ly - ty(prev[1]);
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const px = -uy;
+      const py = ux;
       el("polygon", {
-        points: `${tx(last[0])},${ty(last[1]) + 4} ${tx(last[0]) - 5},${ty(last[1]) - 5} ${tx(last[0]) + 5},${ty(last[1]) - 5}`,
+        points: `${lx + ux * 4},${ly + uy * 4} ${lx - ux * 5 + px * 4.5},${ly - uy * 5 + py * 4.5} ${lx - ux * 5 - px * 4.5},${ly - uy * 5 - py * 4.5}`,
         fill: "#1d4ed8",
       }, grp);
     }
@@ -415,6 +629,19 @@
       lbl.textContent = stairs.label.text;
     }
 
+    let stairDims = "Escalera en L · Eje común (x 5.12→7.94 · y 6.26→9.35)";
+    if (stairs.specs) {
+      const s = stairs.specs;
+      stairDims = `Ancho ${s.anchoLibreM.toFixed(2)} m · ${s.contrahuellas}C × ${s.contrahuellaCm} cm · H ${s.huellaCm} cm · Blondel ${s.blondelCm} cm · Caja 2.82×3.09 m`;
+    } else if (stairs.runs && stairs.runs.length >= 2 && landings.length >= 1) {
+      const r1 = stairs.runs[0];
+      const r2 = stairs.runs[1];
+      const ld = landings[0];
+      const totalW = (r1.w + ld.w).toFixed(2);
+      const totalH = (ld.h + r2.h).toFixed(2);
+      stairDims = `Ancho ${r1.h.toFixed(2)} m · Tramo 1: ${r1.w.toFixed(2)} m (${r1.steps}p) · Descanso: ${ld.w.toFixed(2)}×${ld.h.toFixed(2)} m · Tramo 2: ${r2.h.toFixed(2)} m (${r2.steps}p) · Total: ${totalW}×${totalH} m`;
+    }
+
     wireInteractive(
       grp,
       {
@@ -422,7 +649,7 @@
         category: "Circulación vertical",
         badgeColor: "#1d4ed8",
         name: stairs.name,
-        dimensions: "Escalera en L · Eje común (x 5.12→7.94 · y 6.26→9.35)",
+        dimensions: stairDims,
         note: stairs.note,
       },
       callbacks
@@ -504,6 +731,29 @@
       } else if (f.type === "bar-stools") {
         for (let i = 0; i < (f.count || 2); i++) {
           el("circle", { cx: x + i * 24 + 12, cy: y + 8, r: 8, fill: "#ffffff", stroke: "#475569", "stroke-width": 1.2 }, grp);
+        }
+      } else if (f.type === "breakfast-bar") {
+        const r = h / 2;
+        if (f.roundSide === "w" || !f.roundSide) {
+          const d = `M ${x + r} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x + r} ${y + h} A ${r} ${r} 0 0 1 ${x + r} ${y} Z`;
+          el("path", { d, fill: "#1e293b", stroke: "#0f172a", "stroke-width": 1.2, "stroke-linejoin": "round" }, grp);
+        } else {
+          el("rect", { x, y, width: w, height: h, rx: 4, fill: "#1e293b", stroke: "#0f172a", "stroke-width": 1.2 }, grp);
+        }
+        el("circle", { cx: x + r, cy: y + h / 2, r: 2.6, fill: "#cbd5e1", stroke: "#64748b", "stroke-width": 0.9 }, grp);
+        const count = f.stools || 2;
+        const isNorth = f.stoolSide !== "s";
+        const sy = isNorth ? y - 9.5 : y + h + 9.5;
+        for (let i = 0; i < count; i++) {
+          const sx = count === 2 ? x + w * (i === 0 ? 0.28 : 0.72) : x + (w / (count + 1)) * (i + 1);
+          el("circle", { cx: sx, cy: sy, r: 7.5, fill: "#e2e8f0", stroke: "#94a3b8", "stroke-width": 0.8 }, grp);
+          el("circle", { cx: sx, cy: sy, r: 6, fill: "#ffffff", stroke: "#475569", "stroke-width": 1.1 }, grp);
+          const backY = isNorth ? sy - 5.2 : sy + 5.2;
+          const sweep = isNorth ? 1 : 0;
+          el("path", {
+            d: `M ${sx - 4.5} ${backY} A 5.2 5.2 0 0 ${sweep} ${sx + 4.5} ${backY}`,
+            fill: "none", stroke: "#475569", "stroke-width": 1.4, "stroke-linecap": "round",
+          }, grp);
         }
       } else if (f.type === "toilet") {
         el("rect", { x: x + 2, y: f.orient === "s" ? y : y + h * 0.65, width: w - 4, height: h * 0.32, rx: 2, fill: "#ffffff", stroke: "#0284c7", "stroke-width": 1.1 }, grp);
@@ -628,8 +878,9 @@
         }, g);
       } else if (o.type === "l-gate") {
         const grp = el("g", { class: "symbol-item" }, g);
+        const gatePts = [o.p0, o.p1, o.p2, o.p3].filter(Boolean);
         el("polyline", {
-          points: `${tx(o.p1.x)},${ty(o.p1.y)} ${tx(o.p2.x)},${ty(o.p2.y)} ${tx(o.p3.x)},${ty(o.p3.y)}`,
+          points: gatePts.map((p) => `${tx(p.x)},${ty(p.y)}`).join(" "),
           fill: "none", stroke: "#b45309", "stroke-width": 4.2, "stroke-linejoin": "round",
         }, grp);
         // Representación apertura exterior
@@ -702,6 +953,7 @@
           name: b.label,
           dimensions: b.spanM ? `Luz aprox.: ${b.spanM.toFixed(2)} m · Tipo: ${b.kind || "viga"}` : `Tipo: ${b.kind || "viga"}`,
           note: b.note,
+          specs: b.specs,
         },
         callbacks
       );
@@ -755,6 +1007,7 @@
           name: c.label,
           dimensions: `Eje: X ${c.x.toFixed(2)} m · Y ${c.y.toFixed(2)} m`,
           note: c.note,
+          specs: c.specs,
         },
         callbacks
       );
@@ -852,7 +1105,32 @@
     el("line", { x1: x - 3.5, y1: y + 3.5, x2: x + 3.5, y2: y - 3.5, stroke: "#475569", "stroke-width": 1.2 }, parent);
   }
 
-  function drawDimensions(root, dimensions) {
+  function drawRoomSizeDimensions(g, rooms, futureZones) {
+    const halo = { "paint-order": "stroke", stroke: "rgba(255,255,255,0.92)", "stroke-width": 2.8, "stroke-linejoin": "round" };
+    for (const r of rooms || []) {
+      if (r.hideDims) continue;
+      const dimText = r.dimsLabel || (!r.points && r.w && r.h ? `${r.w.toFixed(2)} × ${r.h.toFixed(2)} m` : "");
+      if (!dimText) continue;
+      const { cx, cy } = getRoomLabelAnchor(r);
+      const t = el("text", {
+        x: cx, y: cy + (r.compact ? 17.5 : 19),
+        fill: "#0369a1", "font-size": r.compact ? 7.4 : 8.1, "font-weight": 700,
+        "text-anchor": "middle", "pointer-events": "none", ...halo,
+      }, g);
+      t.textContent = dimText;
+    }
+    for (const fz of futureZones || []) {
+      if (!fz.w || !fz.h) continue;
+      const t = el("text", {
+        x: tx(fz.x + fz.w / 2), y: ty(fz.y + fz.h / 2) + 21,
+        fill: "#0369a1", "font-size": 7.5, "font-weight": 700,
+        "text-anchor": "middle", "pointer-events": "none", ...halo,
+      }, g);
+      t.textContent = `${fz.w.toFixed(2)} × ${fz.h.toFixed(2)} m`;
+    }
+  }
+
+  function drawDimensions(root, dimensions, rooms, futureZones) {
     const g = el("g", { id: "layer-dims", "pointer-events": "none" }, root);
     for (const d of dimensions || []) {
       if (d.axis === "h") {
@@ -884,6 +1162,7 @@
         lbl.textContent = d.text;
       }
     }
+    drawRoomSizeDimensions(g, rooms, futureZones);
   }
 
   function drawAnnotations(root, lot) {
@@ -918,23 +1197,25 @@
   window.CasaPlan = window.CasaPlan || {};
   window.CasaPlan.COORDS = { SCALE, PAD_X, PAD_Y, tx, ty, toMeters };
   window.CasaPlan.svgUtils = { el, addTitle, wireInteractive };
-  window.CasaPlan.renderPrototipoFloor = function renderPrototipoFloor(svgEl, data, callbacks = {}) {
+  window.CasaPlan.renderPrototipoFloor = function renderPrototipoFloor(svgEl, data, callbacks = {}, options = {}) {
     const floorRoot = ensureShell(svgEl, data.lot);
     floorRoot.innerHTML = "";
+
+    const refFloors = Array.isArray(options.refFloors) ? options.refFloors : [];
 
     drawContextStrips(floorRoot, data.lot);
     drawGrid(floorRoot, data.lot.widthM, data.lot.heightM);
     drawLot(floorRoot, data.lot);
-    drawRefFootprintP1(floorRoot, data.refFootprintP1);
     drawRooms(floorRoot, data, callbacks);
     drawFurniture(floorRoot, data.furniture, callbacks);
     drawStairs(floorRoot, data.stairs, callbacks);
     drawWalls(floorRoot, data.walls);
     drawOpenings(floorRoot, data.openings, callbacks);
+    drawRefFloors(floorRoot, refFloors);
     drawOfficialCadastreShadow(floorRoot, data.officialCadastre, callbacks);
     drawColumns(floorRoot, data.columns, data.beams, callbacks);
     drawExteriorObjects(floorRoot, data.exteriorObjects, callbacks);
-    drawDimensions(floorRoot, data.dimensions);
+    drawDimensions(floorRoot, data.dimensions, data.rooms, data.futureZones);
     drawAnnotations(floorRoot, data.lot);
   };
 })();

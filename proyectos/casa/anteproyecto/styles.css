@@ -93,6 +93,37 @@ body {
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
+.suite-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.suite-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.suite-link:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.suite-link.is-current {
+  background: #0f172a;
+  color: #ffffff;
+}
+
 .is-hidden {
   display: none !important;
 }

@@ -6,9 +6,8 @@ Mi cuaderno personal y base de contexto en Markdown (compatible con Obsidian, VS
 
 ## División de responsabilidades
 
-- **Zion (app propia v0.1):** *qué hacer y cuándo* (Kanban, lista, agenda, Gantt).
-- **Cerebro (esta carpeta):** *qué es, cómo funciona, dónde vive, qué decidí y cuál es mi realidad actual*.
-- **Mi cerebro (Google Docs):** resumen móvil a la mínima expresión y captura rápida diaria.
+- **Cerebro (esta carpeta):** *qué es, dónde vive, con qué se conecta y qué decidí*.
+- **Mi cerebro (Google Docs):** pendientes móviles y fechas (a la mínima expresión).
 - **Gestor de contraseñas:** *secretos* (contraseñas, tokens, llaves privadas). **Nunca** se guardan aquí.
 
 ## Mapa del repositorio
@@ -23,9 +22,9 @@ Cerebro/
 │   └── registro-semanal.md      # Revisión semanal corta de avances y enfoque
 ├── proyectos/
 │   ├── _plantilla.md            # Molde para nuevos proyectos
-│   ├── zion.md
 │   ├── meteacher.md
 │   ├── eduworld.md
+│   ├── central-api-gateway.md
 │   ├── tracezones.md
 │   ├── the-vault.md
 │   ├── casa.md                  # Ficha del proyecto de casa (3 plantas)

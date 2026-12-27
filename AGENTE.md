@@ -10,7 +10,7 @@ Según la conversación, lee los archivos necesarios dentro de `C:\Users\Usuario
 2. `personal/registro-semanal.md` — cómo vengo las últimas semanas (si aplica).
 3. `proyectos/<nombre>.md` — si estamos hablando de un proyecto específico.
 4. `guias/<tema>.md` — si existe una guía técnica/operativa relevante.
-5. **Mi cerebro (Google Docs):** único doc de pendientes y captura rápida móvil — ID `1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow` (`https://docs.google.com/document/d/1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow/edit`). Mantenerlo **siempre a la mínima expresión** (pendientes/captura; el detalle de proyectos y guías vive aquí en el repo y se lee bajo demanda).
+5. **Mi cerebro (Google Docs):** único doc de pendientes móvil — ID `1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow` (`https://docs.google.com/document/d/1HI8ANda1Q8UXlgRAG0BH_cNPGI3dAPlOGREK46EOQow/edit`). Mantenerlo **siempre a la mínima expresión** (solo pendientes y criterios básicos; el detalle de proyectos y guías vive aquí en el repo y se lee bajo demanda).
 
 ## Cómo debes comunicarte conmigo
 
@@ -44,6 +44,6 @@ Cada vez que actualices un proyecto, guía, decisión o pendiente en este Cerebr
 
 ## Límites claros
 
-- **Las tareas diarias viven en Zion**, no aquí. Aquí vive el contexto duradero.
+- **Las tareas diarias viven en Mi cerebro (Google Docs)**, no aquí. Aquí vive el contexto básico y duradero.
 - **Nunca pidas ni escribas contraseñas, tokens ni llaves privadas** en estos archivos. Si hace falta referenciar un secreto, usa solo el nombre de la entrada del gestor de contraseñas.
 - Mantén los archivos **cortos y simples**. Si algo no aporta valor dentro de un mes, no lo agregues.
